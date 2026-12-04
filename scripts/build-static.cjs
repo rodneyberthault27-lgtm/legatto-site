@@ -15,7 +15,7 @@ const render=s=>`${head(s.name,s.intro,s.file,s.image)}<body class="service-page
 // dist contains only generated files; a clean build cannot retain retired routes.
 fs.rmSync(dist,{recursive:true,force:true});
 fs.mkdirSync(dist,{recursive:true});
-for(const name of ['index.html','styles.css','instrumento.css','jornada.css','acabamento.css','identidade.css','script.js','jornada.js','acabamento.js','hero.js','scrollcraft.js','movimento.js','sobreviva.html','sobreviva.css','sobreviva.js','sobreviva-data.js'])fs.copyFileSync(path.join(root,name),path.join(dist,name));
+for(const name of ['index.html','styles.css','instrumento.css','jornada.css','acabamento.css','identidade.css','home.css','script.js','jornada.js','acabamento.js','hero.js','scrollcraft.js','movimento.js','sobreviva.html','sobreviva.css','sobreviva.js','sobreviva-data.js'])fs.copyFileSync(path.join(root,name),path.join(dist,name));
 fs.writeFileSync(path.join(dist,'index.html'),fs.readFileSync(path.join(root,'index.html'),'utf8').replaceAll(defaultOrigin,origin));
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 for(const entry of fs.readdirSync(path.join(root,'assets'))){if(['familia-legatto.png','empresa-legatto.png','legatto-auto.webp','legatto-auto-600.webp'].includes(entry))continue;fs.cpSync(path.join(root,'assets',entry),path.join(dist,'assets',entry),{recursive:true});}

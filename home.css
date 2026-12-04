@@ -1,0 +1,73 @@
+/* Home Legatto: uma grade e um ritmo, sem alterar as páginas de serviços. */
+.legatto-home main { --home-space:clamp(38px,6vw,76px); }
+.legatto-home .section-pad { padding-block:var(--home-space); }
+.legatto-home :is(.solutions,.market-brands,.editorial) .section-heading { margin-bottom:clamp(22px,3vw,36px); }
+.legatto-home :is(.section-heading h2,.final-cta h2,.desafio h2) {
+  font-size:clamp(29px,4vw,50px);line-height:1.06;text-wrap:balance;
+}
+.legatto-home .section-heading>p:not(.eyebrow) { margin-top:14px; }
+.legatto-home .protection-journey { padding-block:clamp(20px,3vw,38px); }
+.legatto-home .journey-heading h2 { font-size:clamp(21px,2.5vw,32px); }
+.legatto-home .journey-canvas { margin-top:8px; }
+.legatto-home .journey-drawing { max-height:72px; }
+.legatto-home .journey-areas { gap:8px; }
+.legatto-home .journey-areas>a { min-height:44px;justify-content:center;align-items:center;padding:8px 6px;text-align:center; }
+.legatto-home .journey-link { font-size:15px;margin:0;color:var(--branco); }
+.legatto-home .journey-link>span { color:var(--dourado); }
+.legatto-home :is(.method,.market-brands,.faq) { background:var(--midnight-2); }
+.legatto-home .solutions-grid { grid-template-columns:repeat(6,minmax(0,1fr));gap:16px; }
+.legatto-home .solutions-grid .solution-card:nth-child(n) { grid-column:span 2; }
+.legatto-home .solutions-grid .solution-card:nth-child(4) { grid-column:2 / span 2; }
+.legatto-home .solution-copy { padding:20px;gap:10px; }
+.legatto-home .solution-copy h3 { font-size:clamp(21px,2.2vw,28px);margin:0; }
+.legatto-home .solution-copy>p:not(.category-label) { line-height:1.45; }
+.legatto-home .solution-copy .service-details-link { display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;border:0; }
+.legatto-home .solution-copy .service-details-link:focus-visible,
+.legatto-home .solution-copy .service-details-link:hover { text-decoration:underline;text-underline-offset:.22em; }
+.legatto-home .specialist-grid { grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:clamp(24px,5vw,64px); }
+.legatto-home .specialist-photo { max-width:410px; }
+.legatto-home .specialist-photo img { aspect-ratio:4/4.5; }
+.legatto-home .brand-groups { grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,48px); }
+.legatto-home .brand-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+.legatto-home .brand-card { min-width:0;min-height:82px;flex-direction:column;justify-content:center;padding:10px 6px;gap:5px;text-align:center; }
+.legatto-home .brand-card .official-logo { width:100%;max-width:110px;height:30px;object-fit:contain; }
+.legatto-home .brand-card span { font-size:12px;line-height:1.2; }
+.legatto-home .desafio-card { rotate:0deg; }
+.legatto-home .desafio-note { line-height:1.4; }
+.legatto-home .accordion summary { padding-block:17px; }
+.legatto-home .whatsapp-float { width:50px;height:50px;min-height:50px;justify-content:center;padding:0; }
+.legatto-home .whatsapp-float>span { display:none; }
+.legatto-home .whatsapp-float svg { width:26px;height:26px; }
+@media(max-width:960px) {
+  .legatto-home .solutions-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .legatto-home .solutions-grid .solution-card:nth-child(n) { grid-column:span 2; }
+  .legatto-home .solutions-grid .solution-card:nth-child(5) { grid-column:2 / span 2; }
+  .legatto-home .brand-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+  .legatto-home .hero-grid { padding-bottom:12px; }
+  .legatto-home .journey-areas { grid-template-columns:repeat(4,minmax(0,1fr));gap:2px; }
+  .legatto-home .journey-areas>a { border-top:0;padding-inline:2px; }
+  .legatto-home .journey-link { font-size:13px; }
+  .legatto-home .solutions-grid { grid-template-columns:minmax(0,1fr);gap:10px; }
+  .legatto-home .solutions-grid .solution-card:nth-child(n) {
+    display:grid;grid-template-columns:clamp(82px,23vw,145px) minmax(0,1fr);
+    grid-column:auto;align-items:start;
+  }
+  .legatto-home .solution-card figure { margin:14px 0 0 10px; }
+  .legatto-home .solution-copy { padding:12px 12px 10px;gap:4px; }
+  .legatto-home .solution-copy h3 { font-size:20px; }
+  .legatto-home .solution-copy .service-details-link { min-height:44px; }
+  .legatto-home .specialist-grid,.legatto-home .brand-groups { grid-template-columns:minmax(0,1fr); }
+  .legatto-home .specialist-photo { width:min(100%,270px); }
+  .legatto-home .brand-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .legatto-home .desafio-grid,.legatto-home .faq-grid,.legatto-home .contact-grid { gap:22px; }
+  .legatto-home :is(.faq,.method,.priorities,.specialist) .section-heading { margin-bottom:0; }
+  .legatto-home .desafio .desafio-copy>p:not(.eyebrow):not(.desafio-note) { margin-block:14px 18px; }
+  .legatto-home .desafio-card { padding:20px;gap:14px; }
+}
+@media(max-width:360px) {
+  .legatto-home .journey-areas { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* O traço anima, mas as etapas não saem da grade antes de entrar na tela. */
+.mv-on .legatto-home .method-steps [data-mv="traco"] { translate:none;opacity:1; }

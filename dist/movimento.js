@@ -6,7 +6,6 @@
    - traço   os traços lime do método se desenham
    - crescer o título do fecho cresce até o tamanho final e para
    - frase   a citação se compõe palavra a palavra, uma vez
-   - faixa   as marcas correm em faixa contínua (CSS)
    Cada elemento recebe --mv (0 entrando, 1 assentado) e --mvc (-1 a 1, a
    posição do centro na tela). O CSS lê só transform-like e opacity. Sem JS
    ou com movimento reduzido, nada disso roda e tudo aparece no estado final. */
@@ -18,12 +17,8 @@
 
   const devices = [
     ['.solution-card', 'subir'],
-    ['.confidence-grid article', 'subir'],
     ['.guide-card', 'subir'],
     ['.method-steps li', 'traco'],
-    ['.pillars > div', 'subir'],
-    ['.solution-card figure', 'deriva'],
-    ['.story-copy', 'deriva'],
     ['.specialist-photo', 'panorama'],
     ['.final-cta h2', 'crescer'],
     ['.desafio-meter', 'medidor'],
@@ -97,22 +92,6 @@
       obs.disconnect();
     }, { threshold: .6 }).observe(quote);
   }
-
-  // Faixa de marcas: duplica cada grupo (cópia escondida de leitores de tela)
-  // para a faixa correr sem emenda.
-  document.querySelectorAll('.brand-grid').forEach((grid, i) => {
-    const track = document.createElement('div');
-    track.className = 'mv-track';
-    track.style.setProperty('--dir', i % 2 ? 'reverse' : 'normal');
-    const copy = grid.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    copy.querySelectorAll('img').forEach(img => img.setAttribute('alt', ''));
-    const rail = document.createElement('div');
-    rail.className = 'mv-rail';
-    grid.replaceWith(rail);
-    rail.append(track);
-    track.append(grid, copy);
-  });
 
   reduced.addEventListener('change', () => { if (reduced.matches) location.reload(); });
 })();
