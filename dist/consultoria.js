@@ -38,8 +38,7 @@ showMethodIfTarget();
 // Avança o filme somente em resposta ao scroll; a imagem inicial funciona sem JS.
 (() => {
   const opening = document.querySelector('[data-intro-motion]');
-  const stage = opening.querySelector('.intro-stage');
-  const runway = opening.querySelector('.intro-runway');
+  const header = document.querySelector('.site-header');
   const clip = opening.querySelector('.intro-screen video');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width: 700px)');
@@ -56,9 +55,9 @@ showMethodIfTarget();
     queued = 0;
     if (!opening.classList.contains('intro-motion-on')) return;
     const top = opening.getBoundingClientRect().top;
-    const stickyTop = getComputedStyle(stage).position === 'sticky' ? (parseFloat(getComputedStyle(stage).top) || 0) : 0;
-    const distance = runway.offsetHeight || Math.max(220, stage.offsetHeight * .7);
-    const progress = Math.min(1, Math.max(0, (stickyTop - top) / distance));
+    // Usa a própria rolagem da página: não acrescenta uma faixa vazia à abertura.
+    const distance = Math.min(245, Math.max(150, innerHeight * .26));
+    const progress = Math.min(1, Math.max(0, (header.offsetHeight - top) / distance));
     opening.style.setProperty('--intro-progress', progress.toFixed(3));
     if (!Number.isFinite(clip.duration) || clip.seeking) return;
     const goal = first + progress * Math.max(0, clip.duration - first - .06);
@@ -107,13 +106,7 @@ showMethodIfTarget();
       });
   }
   addEventListener('scroll', refresh, { passive:true });
-  const fitStage = () => {
-    const navHeight = document.querySelector('.site-header').offsetHeight;
-    opening.classList.toggle('intro-motion-flow', stage.offsetHeight + navHeight > innerHeight - 8);
-    refresh();
-  };
-  addEventListener('resize', fitStage);
-  if ('ResizeObserver' in window) new ResizeObserver(fitStage).observe(stage);
+  addEventListener('resize', refresh);
   reduced.addEventListener('change', configure);
   mobile.addEventListener('change', configure);
   clip.addEventListener('loadedmetadata', refresh);
@@ -125,5 +118,4 @@ showMethodIfTarget();
   });
   clip.addEventListener('error', () => { if (clip.hasAttribute('src')) opening.classList.remove('intro-motion-frame','intro-motion-on'); });
   configure();
-  fitStage();
 })();
