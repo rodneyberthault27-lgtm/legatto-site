@@ -93,7 +93,7 @@
 .legatto-home .final-cta :is(h2,p:not(.eyebrow),.contact-action>span,.contact-schedule) { color:#201a12; }
 .legatto-home .final-cta .button { background:var(--night);color:var(--white);border-color:var(--night); }
 .legatto-home .final-cta .button:hover { background:#263a51; }
-.legatto-home.contato-principal-visivel .whatsapp-float { visibility:hidden;pointer-events:none;opacity:0; }
+.legatto-home:is(.contato-principal-visivel,.lendo-duvidas) .whatsapp-float { visibility:hidden;pointer-events:none;opacity:0; }
 .legatto-home .whatsapp-float { width:52px;height:52px;min-height:52px;padding:0;justify-content:center; }
 .legatto-home .whatsapp-float>span { display:none; }
 @media(max-width:960px) {
@@ -133,66 +133,74 @@
 .legatto-home .audience-grid .audience-card:nth-child(n) { grid-column:auto; }
 .legatto-home .audience-card:focus-within { outline:2px solid var(--brown);outline-offset:2px; }
 
-/* A cena faz parte do fundo, sem borda nem controles sobre os personagens. */
-.legatto-home .intro {
-  padding:0;
-  background:#101a28;
+/* Abertura fotográfica contínua. A camada da foto é a única que se move. */
+.legatto-home { --leg-night:#0c1522; --leg-paper:#f8f6f1; --leg-rule:#ded8cc; }
+.legatto-home .intro { padding:0;position:relative;isolation:isolate;background:var(--leg-night); }
+.legatto-home .intro-stage { position:relative;overflow:hidden;border-bottom:1px solid #cba66b80; }
+.legatto-home .intro-grid { display:flex;align-items:center;min-height:clamp(440px,41vw,610px);padding-block:56px; }
+.legatto-home .intro-copy { position:relative;z-index:2;width:54%; }
+.legatto-home .intro #hero-title { max-width:none;font-family:Georgia,serif;font-weight:400;line-height:.99;font-size:clamp(43px,5.1vw,78px);letter-spacing:-.045em;text-wrap:initial;color:white; }
+.legatto-home .intro #hero-title em { font-style:italic;font-weight:400;color:#f1ca8b; }
+.legatto-home .intro .overline { display:flex;align-items:center;gap:12px;margin-bottom:17px; }
+.legatto-home .intro .overline::before { content:"";width:27px;height:1px;background:#d7ae72;flex:none; }
+.legatto-home .intro-lede { color:#e8edf3;margin-top:22px;max-width:35ch; }
+.legatto-home .intro .hero-actions { margin-top:24px; }
+.legatto-home .intro .button-gold { border-radius:3px;background:var(--leg-gold);color:#111a27;border-color:var(--leg-gold); }
+.legatto-home .intro .button-gold:hover { background:#f4d494;border-color:#f4d494; }
+.legatto-home .intro-image { margin:0;position:absolute;inset:0 0 0 24%;z-index:-1;border:0;padding:0;pointer-events:none; }
+.legatto-home .intro-screen,.legatto-home .intro-screen::after { position:absolute;inset:0; }
+.legatto-home .intro-screen { overflow:hidden; }
+.legatto-home .intro-screen img { display:block;width:100%;height:calc(100% + 70px);margin-top:-65px;object-fit:cover;object-position:65% 13%; }
+.legatto-home .intro-screen::after { content:"";background:linear-gradient(90deg,#0c1522 0%,#0c1522f5 12%,#0c1522c7 30%,#0c152260 51%,transparent 75%),linear-gradient(0deg,#0c152281,transparent 38%); }
+
+.legatto-home :is(.audiences,.faq) { background:var(--leg-paper); }
+.legatto-home .audiences { padding-top:clamp(38px,4.8vw,68px); }
+.legatto-home :is(.panel-heading,.faq .section-heading,.consultor-copy,.market-brands .section-heading) h2 { font-family:Georgia,serif;font-weight:400;letter-spacing:-.042em; }
+.legatto-home .audience-grid { gap:clamp(13px,1.7vw,25px); }
+.legatto-home .audience-card { padding:0 18px 9px;border:1px solid var(--leg-rule);border-radius:3px;transition:box-shadow .2s,border-color .2s; }
+.legatto-home .audience-card:hover { border-color:#bfa471;box-shadow:0 12px 26px #16213714; }
+.legatto-home .audience-card header { display:flex;position:relative;align-items:end;margin:0 -18px 5px;padding:16px 18px;min-height:clamp(105px,12vw,165px);overflow:hidden;isolation:isolate;background:#1a2638; }
+.legatto-home .audience-card header::after { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c1522f2,#0c152263 60%,#0c152219); }
+.legatto-home .audience-card .audience-image { position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 44%; }
+.legatto-home .audience-card header h3 { color:#fff;font-family:Georgia,serif;font-weight:400; }
+.legatto-home .audience-card .audience-number { align-self:end;color:#f2ce93; }
+.legatto-home .audience-card a { color:#172535; }
+.legatto-home .audience-card li:first-child a { border-top:0; }
+.legatto-home .consultor { background:#ece6da; }
+.legatto-home .consultor-photo { border:0;box-shadow:8px 8px 0 #a2855840; }
+.legatto-home .explore { background:#ebe5da; }
+.legatto-home .game-feature { background:linear-gradient(135deg,#1c2e43,#0c1522); }
+.legatto-home .faq-grid { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(25px,6vw,86px);align-items:start; }
+.legatto-home .faq .section-heading p:not(.overline) { margin:14px 0 7px;color:#495463;font-size:16px; }
+.legatto-home .faq .text-link { display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;border:0;color:#654821; }
+.legatto-home .faq .accordion { border-top:1px solid var(--leg-rule); }
+.legatto-home .faq .accordion details { padding:0;margin:0;border-bottom:1px solid var(--leg-rule); }
+.legatto-home .faq .accordion summary { min-height:57px;padding:10px 12px;color:#172535;font-size:clamp(15px,1.4vw,18px); }
+.legatto-home .faq .accordion summary span { color:#765322; }
+.legatto-home .faq .accordion :is(summary:hover,details[open] summary) { background:#eee8da; }
+.legatto-home .faq .accordion summary:focus-visible { outline:2px solid #775321;outline-offset:-3px; }
+.legatto-home .faq .accordion p { padding:9px 12px 16px;color:#394759;background:#fffdf8;font-size:16px;line-height:1.6; }
+@media(max-width:960px) and (min-width:701px) {
+  .legatto-home .intro-copy { width:60%; }
+  .legatto-home .intro-screen::after { background:linear-gradient(90deg,#0c1522 0%,#0c1522e6 24%,#0c152277 58%,transparent 86%); }
 }
-.legatto-home .intro-stage {
-  padding-block:clamp(22px,2.6vw,36px) clamp(12px,1.6vw,22px);
-  background:radial-gradient(ellipse at 75% 44%,#1b2b3d 0, #152334 38%, #101a28 75%);
-}
-.legatto-home .intro-grid { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(18px,3vw,40px); }
-.legatto-home .intro-image { margin:0;position:relative;border:0;padding:0;min-width:0; }
-.legatto-home .intro-screen {
-  position:relative;isolation:isolate;aspect-ratio:1.38;
-  display:grid;place-items:center;background:transparent;
-}
-.legatto-home .intro-art {
-  height:100%;max-width:100%;aspect-ratio:760/714;position:relative;
-  -webkit-mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,#000 60%,#000e 69%,#0007 81%,transparent 90%);
-  mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,#000 60%,#000e 69%,#0007 81%,transparent 90%);
-}
-.legatto-home .intro-art picture,.legatto-home .intro-art video { position:absolute;inset:0;display:block;width:100%;height:100%; }
-.legatto-home .intro-art img { display:block;width:100%;height:100%;object-fit:contain; }
-.legatto-home .intro-art video { object-fit:contain;opacity:0;transition:opacity 150ms ease-out; }
-.legatto-home .intro-motion-frame .intro-art video { opacity:1; }
-.legatto-home .intro-film-caption { display:none; }
-.legatto-home .intro-motion-on .intro-film-caption {
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  font-size:12px;color:#ccd4de;margin-top:-5px;
-}
-.legatto-home .intro-scroll-cue { display:inline-flex;align-items:center;gap:9px; }
-.legatto-home .intro-progress { display:block;position:relative;width:28px;height:1px;background:#cba66b50; }
-.legatto-home .intro-progress::after {
-  position:absolute;content:"";inset:0;background:var(--leg-gold);
-  transform:scaleX(var(--intro-progress,0));transform-origin:left;
-}
-.legatto-home .intro-skip {
-  display:inline-flex;min-height:44px;align-items:center;gap:7px;
-  color:#eef1f5;text-decoration:none;text-underline-offset:4px;
-}
-.legatto-home .intro-skip:hover,.legatto-home .intro-skip:focus-visible { text-decoration:underline; }
 @media(max-width:700px) {
-  .legatto-home .intro-stage {
-    padding-block:18px 10px;
-    background:radial-gradient(ellipse at 52% 72%,#1b2b3d 1%, #152334 41%, #101a28 78%);
-  }
-  .legatto-home .intro-grid { grid-template-columns:minmax(0,1fr);gap:6px; }
-  .legatto-home .intro-image { margin-inline:-12px; }
-  .legatto-home .intro-screen { aspect-ratio:1.83; }
-  .legatto-home .intro-art { aspect-ratio:640/438; }
-  .legatto-home .intro-film-caption { padding-inline:12px; }
+  .legatto-home .intro-grid { display:grid;min-height:0;padding-block:0;gap:0; }
+  .legatto-home .intro-copy { width:100%;padding-top:24px; }
+  .legatto-home .intro #hero-title { font-size:clamp(35px,9.7vw,62px); }
+  .legatto-home .intro .overline { font-size:10px;margin-bottom:9px;gap:7px; }
+  .legatto-home .intro .overline::before { width:16px; }
+  .legatto-home .intro-lede { margin-top:11px;font-size:16px; }
+  .legatto-home .intro .hero-actions { margin-top:12px; }
+  .legatto-home .intro-image { position:relative;inset:auto;margin:0 calc(50% - 50vw);height:clamp(158px,49vw,310px);z-index:0; }
+  .legatto-home .intro-screen img { object-position:55% 9%; }
+  .legatto-home .intro .hero-actions .button { margin-inline:0; }
+  .legatto-home .intro-screen::after { background:linear-gradient(180deg,#0c1522 0%,#0c1522a6 16%,transparent 44%),linear-gradient(0deg,#0c152261,transparent 37%); }
+  .legatto-home .audiences { padding-top:29px; }
+  .legatto-home .audience-grid { gap:12px; }
+  .legatto-home .audience-card header { min-height:71px;padding-block:10px; }
+  .legatto-home .faq-grid { grid-template-columns:minmax(0,1fr);gap:16px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .legatto-home .intro-art video { transition:none; }
-}
-
-/* Em celulares estreitos, a legenda não deve quebrar em duas colunas. */
-@media(max-width:360px) {
-  .legatto-home .intro .overline { font-size:10px;letter-spacing:.09em; }
-  .legatto-home .intro-screen { aspect-ratio:2; }
-  .legatto-home .intro-motion-on .intro-film-caption { justify-content:flex-end; }
-  .legatto-home .intro-scroll-cue { display:none; }
-  .legatto-home .intro-skip { white-space:nowrap; }
+  .legatto-home .intro-screen img { transform:none !important; }
 }

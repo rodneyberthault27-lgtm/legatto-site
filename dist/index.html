@@ -23,12 +23,12 @@
   <link rel="stylesheet" href="instrumento.css?v=20261019-jornada">
   <link rel="stylesheet" href="acabamento.css?v=20261204-assinatura">
   <link rel="stylesheet" href="identidade.css?v=20261204-marca">
-  <link rel="stylesheet" href="consultoria.css?v=20261204-spacing">
+  <link rel="stylesheet" href="consultoria.css?v=20261204-editorial">
   <link rel="stylesheet" href="ux.css?v=20261204-ux">
   <script src="script.js?v=20261204-ux" defer></script>
   <script src="assets/vendor/gsap-3.15.0.min.js" defer></script>
   <script src="acabamento.js?v=20261204-assinatura" defer></script>
-  <script src="consultoria.js?v=20261204-spacing" defer></script>
+  <script src="consultoria.js?v=20261204-editorial" defer></script>
   <noscript><style>[data-play]{display:none!important}@media(max-width:960px){.menu-toggle{display:none!important}.legatto-home .main-nav{position:static;display:flex;flex-direction:row;gap:12px;padding:6px 0;max-height:none;overflow:visible}.legatto-home .main-nav>a:not(.button){font-size:13px;padding:4px 0;border:0}.legatto-home .main-nav .button{display:none}.legatto-home .site-header{position:relative}.legatto-home .header-inner{height:auto;flex-wrap:wrap}}</style></noscript>
   <script type="application/ld+json">
 {
@@ -98,7 +98,7 @@
       "name": "Preciso saber qual seguro quero contratar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Não. Você pode começar pelo que quer proteger: sua família, renda, patrimônio, saúde ou empresa. A consultoria ajuda a organizar as prioridades e explica as alternativas."
+        "text": "Não. Você pode começar pelo que quer proteger: sua família, renda, saúde ou equipe. A consultoria ajuda a organizar as prioridades e explica as alternativas."
       }
     },
     {
@@ -171,7 +171,7 @@
       <div class="intro-stage"><div class="container intro-grid">
         <div class="intro-copy">
           <p class="overline">Planejamento e proteção financeira</p>
-          <h1 id="hero-title">Proteja quem conta <em class="keep-together">com você.</em></h1>
+          <h1 id="hero-title">Proteja quem conta<br><em class="keep-together">com você.</em></h1>
           <p class="intro-lede">Orientação para escolher seguro de vida, plano de saúde e proteção de renda.</p>
           <div class="hero-actions">
             <a class="button button-gold" data-cta="hero-primario" data-whatsapp="Olá, quero conversar com a Legatto sobre proteção financeira." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Falar no WhatsApp <span aria-hidden="true">↗</span></a>
@@ -181,15 +181,8 @@
         </div>
         <figure class="intro-image">
           <div class="intro-screen">
-            <div class="intro-art">
-            <picture><source media="(max-width: 700px)" srcset="assets/legatto-abertura-motion-m.webp" width="640" height="438"><img src="assets/legatto-abertura-motion.webp" width="760" height="714" alt="Uma família caminha de mãos dadas, envolvida por um traço dourado." fetchpriority="high"></picture>
-            <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-motion-wide="assets/legatto-abertura-motion.mp4" data-motion-mobile="assets/legatto-abertura-motion-m.mp4"></video>
-            </div>
+            <img src="assets/legatto-familia.webp" srcset="assets/legatto-familia-600.webp 600w, assets/legatto-familia.webp 1200w" sizes="(max-width:700px) 100vw, 74vw" width="1200" height="800" alt="Pai ajudando a filha a se preparar para a escola" fetchpriority="high">
           </div>
-          <figcaption class="intro-film-caption">
-            <span class="intro-scroll-cue" aria-hidden="true"><span class="intro-progress"></span> A cena acompanha a rolagem</span>
-            <a class="intro-skip" href="#solucoes">Pular animação <span aria-hidden="true">↓</span></a>
-          </figcaption>
         </figure>
       </div></div>
     </section>
@@ -202,21 +195,21 @@
         </header>
         <div class="audience-grid">
           <article class="audience-card solution-card">
-            <header><span class="audience-number" aria-hidden="true">01</span><h3>Para você</h3></header>
+            <header><img class="audience-image" src="assets/legatto-saude-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><span class="audience-number" aria-hidden="true">01</span><h3>Para você</h3></header>
             <ul>
               <li><a data-service-details data-service="saude" data-cta="servico-detalhe" data-cta-id="saude" id="saude" href="plano-saude.html">Plano de saúde <span aria-hidden="true">↗</span></a></li>
               <li><a data-service-details data-service="profissao" data-cta="servico-detalhe" data-cta-id="profissao" id="profissao" href="seguro-profissional.html">Proteção de renda <span aria-hidden="true">↗</span></a></li>
             </ul>
           </article>
           <article class="audience-card solution-card">
-            <header><span class="audience-number" aria-hidden="true">02</span><h3>Para sua família</h3></header>
+            <header><img class="audience-image" src="assets/legatto-patrimonio-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><span class="audience-number" aria-hidden="true">02</span><h3>Para sua família</h3></header>
             <ul>
               <li><a data-service-details data-service="familia" data-cta="servico-detalhe" data-cta-id="familia" id="familia" href="seguro-vida.html">Seguro de vida <span aria-hidden="true">↗</span></a></li>
               <li><a data-service-details data-service="patrimonio" data-cta="servico-detalhe" data-cta-id="patrimonio" id="patrimonio" href="seguro-patrimonio.html">Planejamento de legado <span aria-hidden="true">↗</span></a></li>
             </ul>
           </article>
           <article class="audience-card solution-card">
-            <header><span class="audience-number" aria-hidden="true">03</span><h3>Para sua empresa</h3></header>
+            <header><img class="audience-image" src="assets/legatto-empresa-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"><span class="audience-number" aria-hidden="true">03</span><h3>Para sua empresa</h3></header>
             <ul><li><a data-service-details data-service="empresa" data-cta="servico-detalhe" data-cta-id="empresa" id="empresa" href="seguro-empresarial.html">Saúde e benefícios da equipe <span aria-hidden="true">↗</span></a></li></ul>
           </article>
         </div>
@@ -291,16 +284,16 @@
     </section>
 
     <section class="faq panel-space" id="duvidas" aria-labelledby="faq-title">
-      <div class="container faq-grid"><div class="section-heading reveal"><h2 id="faq-title">Perguntas frequentes</h2><a class="text-link" data-cta="servico-whatsapp" data-whatsapp="Olá, tenho uma dúvida sobre as soluções da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a></div>
-      <div class="accordion reveal">
-        <details><summary>Como começa o atendimento?<span aria-hidden="true">+</span></summary><p>Começa por uma conversa sobre seu momento, seus objetivos e o que você já tem contratado. A partir disso, definimos as informações necessárias e quais soluções vale analisar.</p></details>
-        <details><summary>Preciso saber qual seguro quero contratar?<span aria-hidden="true">+</span></summary><p>Não. Você pode começar pelo que quer proteger: sua família, renda, patrimônio, saúde ou empresa. A consultoria ajuda a organizar as prioridades e explica as alternativas.</p></details>
-        <details><summary>Já tenho seguros ou plano de saúde. Posso revisar?<span aria-hidden="true">+</span></summary><p>Sim. Podemos conversar sobre suas coberturas atuais e o que mudou na sua vida. A análise considera condições, necessidades e eventuais lacunas antes de avaliar alternativas.</p></details>
-        <details><summary>A Legatto também atende empresas?<span aria-hidden="true">+</span></summary><p>Sim. A conversa é voltada a saúde, vida coletiva e benefícios, conforme o perfil e as necessidades da equipe.</p></details>
-        <details><summary>Como vocês avaliam um plano de saúde?<span aria-hidden="true">+</span></summary><p>A avaliação considera perfil, região, rede desejada, abrangência, coberturas, carências, coparticipação e orçamento. A disponibilidade e as condições variam conforme o produto e o caso.</p></details>
-        <details><summary>Vocês ajudam a entender coberturas e condições?<span aria-hidden="true">+</span></summary><p>Sim. Explicamos o que está sendo proposto, os limites, as condições e os pontos de atenção, para que a decisão seja feita com compreensão. As condições contratuais do produto orientam a análise.</p></details>
-        <details><summary>O atendimento continua após a contratação?<span aria-hidden="true">+</span></summary><p>O acompanhamento faz parte da proposta da Legatto. Mudanças na família, no patrimônio ou no negócio podem indicar a necessidade de rever a proteção ao longo do tempo.</p></details>
-        <details><summary>Quais informações levo para a primeira conversa?<span aria-hidden="true">+</span></summary><p>Comece pelos seus objetivos e pelas proteções que já possui. O consultor explica quais dados e documentos serão necessários para a análise. Você não precisa enviar documentos pessoais para navegar neste site.</p></details>
+      <div class="container faq-grid"><div class="section-heading"><p class="overline">Antes de conversar</p><h2 id="faq-title">Perguntas frequentes</h2><p>Toque ou clique em uma pergunta para ver a resposta.</p><a class="text-link" data-cta="servico-whatsapp" data-whatsapp="Olá, tenho uma dúvida sobre as soluções da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a></div>
+      <div class="accordion">
+        <details name="duvidas-legatto"><summary>Como começa o atendimento?<span aria-hidden="true">+</span></summary><p>Começa por uma conversa sobre seu momento, seus objetivos e o que você já tem contratado. A partir disso, definimos as informações necessárias e quais soluções vale analisar.</p></details>
+        <details name="duvidas-legatto"><summary>Preciso saber qual seguro quero contratar?<span aria-hidden="true">+</span></summary><p>Não. Você pode começar pelo que quer proteger: sua família, renda, saúde ou equipe. A consultoria ajuda a organizar as prioridades e explica as alternativas.</p></details>
+        <details name="duvidas-legatto"><summary>Já tenho seguros ou plano de saúde. Posso revisar?<span aria-hidden="true">+</span></summary><p>Sim. Podemos conversar sobre suas coberturas atuais e o que mudou na sua vida. A análise considera condições, necessidades e eventuais lacunas antes de avaliar alternativas.</p></details>
+        <details name="duvidas-legatto"><summary>A Legatto também atende empresas?<span aria-hidden="true">+</span></summary><p>Sim. A conversa é voltada a saúde, vida coletiva e benefícios, conforme o perfil e as necessidades da equipe.</p></details>
+        <details name="duvidas-legatto"><summary>Como vocês avaliam um plano de saúde?<span aria-hidden="true">+</span></summary><p>A avaliação considera perfil, região, rede desejada, abrangência, coberturas, carências, coparticipação e orçamento. A disponibilidade e as condições variam conforme o produto e o caso.</p></details>
+        <details name="duvidas-legatto"><summary>Vocês ajudam a entender coberturas e condições?<span aria-hidden="true">+</span></summary><p>Sim. Explicamos o que está sendo proposto, os limites, as condições e os pontos de atenção, para que a decisão seja feita com compreensão. As condições contratuais do produto orientam a análise.</p></details>
+        <details name="duvidas-legatto"><summary>O atendimento continua após a contratação?<span aria-hidden="true">+</span></summary><p>O acompanhamento faz parte da proposta da Legatto. Mudanças na família, no patrimônio ou no negócio podem indicar a necessidade de rever a proteção ao longo do tempo.</p></details>
+        <details name="duvidas-legatto"><summary>Quais informações levo para a primeira conversa?<span aria-hidden="true">+</span></summary><p>Comece pelos seus objetivos e pelas proteções que já possui. O consultor explica quais dados e documentos serão necessários para a análise. Você não precisa enviar documentos pessoais para navegar neste site.</p></details>
       </div></div>
     </section>
 

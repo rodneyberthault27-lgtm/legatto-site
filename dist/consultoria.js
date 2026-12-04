@@ -25,6 +25,13 @@ if (float && 'IntersectionObserver' in window) {
     document.body.classList.toggle('contato-principal-visivel', visible.size > 0);
   }, { threshold: .45 });
   guardedContacts.forEach(link => observer.observe(link));
+  const faq = document.querySelector('#duvidas .accordion');
+  if (faq) {
+    const faqObserver = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('lendo-duvidas', entry.isIntersecting);
+    });
+    faqObserver.observe(faq);
+  }
 }
 const method = document.querySelector('#como-funciona');
 const onDesktop = matchMedia('(min-width: 961px)');
@@ -35,87 +42,49 @@ addEventListener('hashchange', showMethodIfTarget);
 showMethodIfTarget();
 
 
-// Avança o filme somente em resposta ao scroll; a imagem inicial funciona sem JS.
+// A imagem acompanha apenas a rolagem natural, sem fixar a página nem buscar quadros de vídeo.
 (() => {
   const opening = document.querySelector('[data-intro-motion]');
-  const header = document.querySelector('.site-header');
-  const clip = opening.querySelector('.intro-screen video');
+  const image = opening?.querySelector('.intro-screen img');
+  if (!image) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = matchMedia('(max-width: 700px)');
-  const saveData = navigator.connection?.saveData === true;
+  const dataSaver = navigator.connection?.saveData === true;
   const staticPreview = new URLSearchParams(location.search).get('reduce') === '1';
-  const first = .46;
   let queued = 0;
-  let last = -1;
-  let activeSource = '';
-  let objectURL = '';
-  let loading;
+  let maxTravel = 1;
+  let distance = 0;
+  let previous = -1;
 
   function paint() {
     queued = 0;
-    if (!opening.classList.contains('intro-motion-on')) return;
-    const top = opening.getBoundingClientRect().top;
-    // Usa a própria rolagem da página: não acrescenta uma faixa vazia à abertura.
-    const distance = Math.min(245, Math.max(150, innerHeight * .26));
-    const progress = Math.min(1, Math.max(0, (header.offsetHeight - top) / distance));
-    opening.style.setProperty('--intro-progress', progress.toFixed(3));
-    if (!Number.isFinite(clip.duration) || clip.seeking) return;
-    const goal = first + progress * Math.max(0, clip.duration - first - .06);
-    if (Math.abs(goal - last) < .035) return;
-    // Suaviza saltos grandes da roda; cada seek libera o próximo quadro.
-    const next = last < 0 || Math.abs(goal - last) < .09 ? goal : last + (goal - last) * .48;
-    last = next;
-    clip.currentTime = next;
+    const progress = Math.max(0, Math.min(1, window.scrollY / maxTravel));
+    if (progress === previous) return;
+    previous = progress;
+    image.style.transform = 'translate3d(0,' + (progress * distance).toFixed(2)
+      + 'px,0) scale(' + (1 + progress * .022).toFixed(4) + ')';
   }
-  const refresh = () => { if (!queued) queued = requestAnimationFrame(paint); };
-  function discardClip() {
-    loading?.abort();
-    loading = undefined;
-    opening.classList.remove('intro-motion-frame');
-    if (clip.hasAttribute('src')) { clip.removeAttribute('src'); clip.load(); }
-    if (objectURL) URL.revokeObjectURL(objectURL);
-    objectURL = '';
-    activeSource = '';
-    last = -1;
+  function queue() {
+    if (!queued) queued = requestAnimationFrame(paint);
+  }
+  function measure() {
+    maxTravel = Math.max(1, opening.offsetHeight);
+    distance = Math.min(56, maxTravel * .105);
+    previous = -1;
+    queue();
   }
   function configure() {
-    const enabled = !reduced.matches && !saveData && !staticPreview;
-    opening.classList.toggle('intro-motion-on', enabled);
-    if (!enabled) { discardClip(); return; }
-    const source = mobile.matches ? clip.dataset.motionMobile : clip.dataset.motionWide;
-    if (activeSource === source) return;
-    discardClip();
-    activeSource = source;
-    const controller = new AbortController();
-    loading = controller;
-    // O arquivo inteiro é buscado uma vez para poder retroceder também em
-    // hospedagens que não respondem a intervalos de bytes no arquivo.
-    fetch(source, { signal:controller.signal })
-      .then(response => {
-        if (!response.ok) throw new Error('Filme indisponível');
-        return response.blob();
-      }).then(blob => {
-        if (controller.signal.aborted) return;
-        objectURL = URL.createObjectURL(new Blob([blob], { type:'video/mp4' }));
-        clip.preload = 'auto';
-        clip.src = objectURL;
-        refresh();
-      }).catch(() => {
-        if (controller.signal.aborted) return;
-        opening.classList.remove('intro-motion-on','intro-motion-frame');
-      });
+    removeEventListener('scroll', queue);
+    removeEventListener('resize', measure);
+    if (queued) cancelAnimationFrame(queued);
+    queued = 0;
+    if (reduced.matches || dataSaver || staticPreview) {
+      image.style.removeProperty('transform');
+      return;
+    }
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', measure);
+    measure();
   }
-  addEventListener('scroll', refresh, { passive:true });
-  addEventListener('resize', refresh);
   reduced.addEventListener('change', configure);
-  mobile.addEventListener('change', configure);
-  clip.addEventListener('loadedmetadata', refresh);
-  clip.addEventListener('loadeddata', refresh);
-  clip.addEventListener('seeked', () => {
-    if (!opening.classList.contains('intro-motion-on')) return;
-    opening.classList.add('intro-motion-frame');
-    refresh();
-  });
-  clip.addEventListener('error', () => { if (clip.hasAttribute('src')) opening.classList.remove('intro-motion-frame','intro-motion-on'); });
   configure();
 })();
