@@ -16,7 +16,7 @@ if (!url) throw new Error('Set SITE_TEST_URL to the published or built site.');
       assert.ok(await photo.evaluate(img => img.complete && img.naturalWidth > 0));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
       assert.ok(await page.locator('[data-cta=hero-primario]').evaluate(e => e.getBoundingClientRect().bottom < innerHeight));
-      assert.ok(await page.locator('#solucoes').evaluate(e => e.getBoundingClientRect().top < innerHeight));
+      assert.ok(await page.locator('#sobre').evaluate(e => e.getBoundingClientRect().top < innerHeight));
       if (process.env.MOTION_SHOTS) await page.screenshot({path:process.env.MOTION_SHOTS+'/'+width+'-hero.png'});
       const getTranslation = () => {
         const raw = document.querySelector('.intro-screen img').style.transform;

@@ -204,3 +204,31 @@
 @media(prefers-reduced-motion:reduce) {
   .legatto-home .intro-screen img { transform:none !important; }
 }
+
+/* A conversa vem antes do produto. */
+.legatto-home .consultor.panel-space { padding-block:clamp(24px,3.6vw,48px); }
+.legatto-home .consultor-grid { grid-template-columns:minmax(78px,148px) minmax(0,1.25fr) minmax(0,1fr); }
+.legatto-home .consultor-copy .consultor-first { max-width:43ch; }
+.legatto-home .audience-card header { flex-direction:column;align-items:start;justify-content:end;gap:5px;min-height:clamp(122px,14vw,186px); }
+.legatto-home .audience-card .audience-number { align-self:start;font-weight:650;text-transform:uppercase;letter-spacing:.09em;margin:0; }
+.legatto-home .audience-card header h3 { max-width:18ch;font-size:clamp(25px,2.4vw,34px);line-height:1.08; }
+.legatto-home .audience-card .audience-contact { justify-content:space-between;text-align:left;margin:10px 0 4px;padding:9px 12px;border:1px solid #cba66b;border-radius:3px;background:#cba66b;color:#111b2a;font-size:15px;line-height:1.3; }
+.legatto-home .audience-card .audience-contact span { color:inherit; }
+.legatto-home .audience-card .audience-contact:hover { background:#dfbd87;text-decoration:none; }
+.legatto-home .audience-services summary { display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;color:#553c1c;font-size:14px;cursor:pointer;list-style:none; }
+.legatto-home .audience-services summary::-webkit-details-marker { display:none; }
+.legatto-home .audience-services summary span { font-size:18px; }
+.legatto-home .audience-services[open] summary span { transform:rotate(45deg); }
+.legatto-home .audience-services ul { border-top:1px solid var(--leg-rule); }
+@media(max-width:960px) {
+  .legatto-home .consultor-grid { grid-template-columns:clamp(78px,22vw,125px) minmax(0,1fr); }
+}
+@media(max-width:700px) {
+  .legatto-home .audience-card header { min-height:105px; }
+  .legatto-home .audience-card header h3 { font-size:25px; }
+  .legatto-home .consultor-first { font-size:14px; }
+}
+
+.legatto-home .intro [data-cta=hero-primario] { inline-size:250px;max-inline-size:100%;padding-inline:12px;font-size:15px;line-height:1.3;flex-wrap:nowrap; }
+.legatto-home .intro [data-hero-contact-label] { white-space:nowrap; }
+@media(max-width:290px) { .legatto-home .intro [data-hero-contact-label] { white-space:normal; } }

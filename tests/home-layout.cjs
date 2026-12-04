@@ -11,9 +11,29 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       const errors = [];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base,{waitUntil:'load'});
-      assert.equal(await page.locator('main>section[id]').evaluateAll(xs=>xs.map(x=>x.id).join(',')),'inicio,solucoes,sobre,conteudo-editorial,duvidas,prioridades,contato');
-      assert.deepEqual(await page.locator('.audience-card h3').allTextContents(),['Para você','Para sua família','Para sua empresa']);
+      assert.equal(await page.locator('main>section[id]').evaluateAll(xs=>xs.map(x=>x.id).join(',')),'inicio,sobre,solucoes,conteudo-editorial,duvidas,prioridades,contato');
+      assert.deepEqual(await page.locator('.audience-card h3').allTextContents(),['Quero rever meu plano ou proteger minha renda','Minha família depende da minha renda','Quero cuidar da saúde da minha equipe']);
       assert.equal(await page.locator('[data-service-details]').count(),5);
+      assert.match(await page.locator('#sobre').innerText(),/Na primeira conversa/);
+      const contacts = await page.locator('[data-cta=solucao-whatsapp]').evaluateAll(links => links.map(link => {
+        const url = new URL(link.href);
+        return [link.dataset.ctaId, url.hostname, url.pathname, url.searchParams.get('text'), link.target];
+      }));
+      assert.deepEqual(contacts.map(([id])=>id), ['pessoal','familia','empresa','orientacao']);
+      const topics = [/meu plano de saúde/, /financeiramente minha família/, /benefícios para minha equipe/, /não sei por onde começar/i];
+      for (let i = 0; i < contacts.length; i++) {
+        const [,host,path,message,target] = contacts[i];
+        assert.equal(host,'wa.me');
+        assert.equal(path,'/5511971371823');
+        assert.match(message,topics[i]);
+        assert.equal(target,'_blank');
+      }
+      if(process.env.HOME_SHOTS && (width===390 || width===1440)){
+        await page.locator('#sobre').scrollIntoViewIfNeeded();
+        await page.locator('#sobre').screenshot({path:process.env.HOME_SHOTS+'/'+width+'-vagner.png'});
+        await page.locator('#solucoes').screenshot({path:process.env.HOME_SHOTS+'/'+width+'-solucoes.png'});
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      }
       const logos = page.locator('.market-brands img.official-logo');
       assert.equal(await logos.count(),9);
       await logos.evaluateAll(images=>images.forEach(img=>img.loading='eager'));
@@ -23,13 +43,13 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       assert.ok(await cta.evaluate(el=>el.getBoundingClientRect().bottom<innerHeight));
       assert.equal(new URL(await cta.getAttribute('href')).hostname,'wa.me');
       await page.locator('.whatsapp-float').waitFor({state:'hidden',timeout:8000});
-      assert.ok(await page.locator('#solucoes').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
+      assert.ok(await page.locator('#sobre').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
       const mobile = width<=700;
       const columns=await page.locator('.audience-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
       assert.equal(columns,mobile?1:3);
       assert.equal(await page.locator('#como-funciona').evaluate(el=>el.open),width>=961);
       if(mobile){
-        assert.ok((await page.locator('main').innerText()).trim().split(/\s+/).length < 310);
+        assert.ok((await page.locator('main').innerText()).trim().split(/\s+/).length < 360);
         assert.equal(await page.locator('.intro-secondary').isVisible(),false);
         const toggle=page.locator('.menu-toggle');
         await toggle.click();
@@ -43,15 +63,33 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
         assert.ok(await page.locator('#guia-familia[open]').isVisible());
         await page.keyboard.press('Escape');
         await page.waitForFunction(()=>!document.querySelector('#guia-familia').open);
+        await page.locator('.audience-services summary').nth(1).click();
         await page.getByRole('link',{name:'Seguro de vida',exact:true}).click();
         assert.ok(new URL(page.url()).pathname.endsWith('/seguro-vida.html'));
       }
       assert.deepEqual(errors,[]);
       await page.close();
     }
+    for(const width of [320,1440]){
+      const compare=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+      const versions=[];
+      for(const variant of ['a','b']){
+        const address=new URL(base);address.searchParams.set('teste',variant);
+        await compare.goto(address.href);
+        const contact=compare.locator('[data-cta=hero-primario]');
+        versions.push({label:await contact.locator('[data-hero-contact-label]').innerText(),url:await contact.getAttribute('href'),box:await contact.boundingBox()});
+      }
+      assert.deepEqual(versions.map(x=>x.label),['Falar no WhatsApp','Conversar com o Vagner']);
+      assert.equal(versions[0].url,versions[1].url);
+      assert.equal(versions[0].box.width,versions[1].box.width);
+      assert.equal(versions[0].box.height,versions[1].box.height);
+      await compare.close();
+    }
     const plain=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
     await plain.goto(base);
     assert.equal(await plain.locator('.main-nav a[href="#solucoes"]').isVisible(),true);
+    assert.equal(await plain.locator('.audience-contact:visible').count(),3);
+    for(const summary of await plain.locator('.audience-services summary').all()) await summary.click();
     assert.equal(await plain.locator('[data-service-details]:visible').count(),5);
     await plain.locator('.film-fold summary').click();
     assert.equal(await plain.getByRole('link',{name:'Abrir o filme'}).isVisible(),true);

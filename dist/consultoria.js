@@ -42,6 +42,12 @@ addEventListener('hashchange', showMethodIfTarget);
 showMethodIfTarget();
 
 
+// Variantes explícitas para um teste moderado; sem sorteio, cookies ou coletor novo.
+const contactLabel = document.querySelector('[data-hero-contact-label]');
+if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
+  contactLabel.textContent = 'Conversar com o Vagner';
+}
+
 // A imagem acompanha apenas a rolagem natural, sem fixar a página nem buscar quadros de vídeo.
 (() => {
   const opening = document.querySelector('[data-intro-motion]');
