@@ -71,3 +71,55 @@
 }
 /* O traço anima, mas as etapas não saem da grade antes de entrar na tela. */
 .mv-on .legatto-home .method-steps [data-mv="traco"] { translate:none;opacity:1; }
+
+/* Leitura rápida no celular: categorias, ações e detalhes sob demanda. */
+.legatto-home .mobile-copy { display:none; }
+@media(max-width:700px) {
+  .legatto-home main { --home-space:32px; }
+  .legatto-home :is(.desktop-copy,.protection-journey,.solution-copy>p,
+    .solutions .section-heading>p,.method .section-heading>p,.market-brands .section-heading>p,
+    .desafio-copy>p:not(.eyebrow):not(.desafio-note),.desafio-card,
+    .editorial .section-heading>p,.guide-card>p,.faq .section-heading>p,
+    .priority-question,.priority-result:not(:has(+.active))) { display:none; }
+  .legatto-home .mobile-copy { display:inline; }
+  .legatto-home .hero-description { margin-block:12px 14px; }
+  .legatto-home .solutions-grid .solution-card:nth-child(n) {
+    position:relative;grid-template-columns:76px minmax(0,1fr);align-items:center;min-height:68px;
+  }
+  .legatto-home .solution-card figure { margin:8px 0 8px 9px; }
+  .legatto-home .solution-copy { padding:10px 40px 10px 12px; }
+  .legatto-home .solution-copy h3 { font-size:19px; }
+  .legatto-home .solution-copy .service-details-link {
+    position:absolute;z-index:2;inset:0;justify-content:flex-end;padding:0 15px;font-size:18px;
+    color:var(--dourado);text-decoration:none;transform:none;
+  }
+  .legatto-home .solution-copy .service-details-link:hover { text-decoration:none; }
+  .legatto-home .solution-copy .service-details-link::after { display:none; }
+  .legatto-home .method-grid { gap:16px; }
+  .legatto-home .home-disclosure { display:block;border-block:1px solid var(--linha); }
+  .legatto-home .home-disclosure summary {
+    display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;
+  }
+  .legatto-home .home-disclosure summary::-webkit-details-marker { display:none; }
+  .legatto-home .home-disclosure summary span { color:var(--dourado);font-size:22px; }
+  .legatto-home .home-disclosure[open] summary span { rotate:45deg; }
+  .legatto-home .home-disclosure ol { margin:0;padding:0 16px 16px 24px;color:var(--tinta-suave); }
+  .legatto-home .home-disclosure li+li { margin-top:7px; }
+  .legatto-home .specialist-grid { grid-template-columns:minmax(72px,24%) minmax(0,1fr);align-items:start;gap:16px; }
+  .legatto-home .specialist-photo figcaption { display:none; }
+  .legatto-home .specialist .section-heading h2 { font-size:25px;text-wrap:initial; }
+  .legatto-home .specialist .section-heading .text-link { margin-top:12px; }
+  .legatto-home .desafio .button { margin-top:16px; }
+  .legatto-home .guides-grid { gap:8px; }
+  .legatto-home .guide-card { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-top-width:1px; }
+  .legatto-home .guide-card h3 { font-size:17px;line-height:1.3;margin:0; }
+  .legatto-home .guide-card .text-link { min-height:44px;align-items:center;margin:0;white-space:nowrap; }
+  .legatto-home .faq .section-heading>.text-link { margin-top:10px; }
+  .legatto-home .accordion summary { padding-block:11px;min-height:44px; }
+  .legatto-home .priorities-grid { gap:14px; }
+  .legatto-home .priorities-panel { padding:12px; }
+  .legatto-home .priority-options { grid-template-columns:repeat(2,minmax(0,1fr));gap:6px; }
+  .legatto-home .priority-options button { min-height:56px;padding:8px 8px 8px 27px; }
+  .legatto-home .priority-options button::before { left:8px; }
+  .legatto-home .priority-feedback:has(.priority-link:not(.active)) { margin-top:0; }
+}

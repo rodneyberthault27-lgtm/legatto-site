@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
       if ([1440, 390].includes(width)) {
         await page.screenshot({ path: path.join(shots, 'jornada-hero-' + width + '.png') });
         await page.locator('.solutions-grid').screenshot({ path: path.join(shots, 'jornada-solutions-' + width + '.png'), style: '.site-header,.whatsapp-float{visibility:hidden}' });
-        await page.locator('.protection-journey').screenshot({ path: path.join(shots, 'jornada-map-' + width + '.png'), style: '.site-header,.whatsapp-float{visibility:hidden}' });
+        if (await page.locator('.protection-journey').isVisible()) await page.locator('.protection-journey').screenshot({ path: path.join(shots, 'jornada-map-' + width + '.png'), style: '.site-header,.whatsapp-float{visibility:hidden}' });
       }
       await page.close();
     }
