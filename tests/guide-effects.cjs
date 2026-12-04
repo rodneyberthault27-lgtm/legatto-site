@@ -3,7 +3,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const sharp = require('C:/Users/rodne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
 const root = path.resolve(__dirname, process.env.TEST_DIST ? '../dist' : '..');
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
@@ -62,8 +61,9 @@ const server = http.createServer((req, res) => {
         };
       });
       await footer.goto(base, { waitUntil: 'networkidle' });
-      assert.equal(await footer.locator('.particle-word .particle-label').count(), 1, 'Footer needs a semantic brand word beside its decorative canvas');
-      assert.equal(await footer.locator('.particle-label').innerText(), 'LEGATTO');
+      assert.equal(await footer.locator('.particle-word .particle-label').count(), 1, 'Footer needs the original brand artwork beside its decorative canvas');
+      assert.match(await footer.locator('.particle-label').getAttribute('alt'), /^LEGATTO/);
+      assert.equal(await footer.locator('.particle-label').getAttribute('src'), 'assets/legatto-assinatura.webp');
       assert.equal(await footer.locator('.particle-canvas[aria-hidden="true"]').count(), 1);
       await footer.locator('.particle-word').scrollIntoViewIfNeeded();
       if (preference === 'no-preference') {
@@ -84,7 +84,7 @@ const server = http.createServer((req, res) => {
         }
       }
       await footer.waitForFunction(() => document.querySelector('.particle-word').dataset.state === 'complete');
-      assert.equal(await footer.locator('.particle-label').evaluate(el => Number(getComputedStyle(el).opacity)), 1, 'Finished word must be crisp HTML, including reduced motion');
+      assert.equal(await footer.locator('.particle-label').evaluate(el => Number(getComputedStyle(el).opacity)), 1, 'Finished artwork must be the crisp original, including reduced motion');
       const stopped = await footer.evaluate(() => window.particleDraws);
       await footer.waitForTimeout(180);
       assert.equal(await footer.evaluate(() => window.particleDraws), stopped, 'Finished effect must not keep a render loop running');
@@ -136,6 +136,7 @@ const server = http.createServer((req, res) => {
     const staticPage = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
     await staticPage.goto(base, { waitUntil: 'networkidle' });
     assert.equal(await staticPage.locator('.particle-label').evaluate(el => getComputedStyle(el).opacity), '1');
+    assert.equal(await staticPage.locator('.particle-label').evaluate(img => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= img.parentElement.clientHeight), true);
     assert.equal(await staticPage.locator('.hero-film-poster').evaluate(el => el.complete && el.naturalWidth > 0), true);
     await staticPage.close();
     console.log('PASS: touch stays static, keyboard menu/FAQ work, and hero/footer remain useful without JavaScript.');

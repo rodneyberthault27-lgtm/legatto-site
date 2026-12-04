@@ -34,7 +34,7 @@ Verificação: `node tests/visual-motion.cjs`. Para inspecionar quadros determin
 
 Os títulos das seções entram uma única vez com deslocamento de 12px, sem ocultar permanentemente conteúdo. Os cards ganham uma luz discreta acompanhando o mouse e contorno equivalente ao focar links pelo teclado. No toque e com movimento reduzido, não há rastreamento do cursor.
 
-No rodapé, partículas em Canvas 2D formam LEGATTO em 1,5s e terminam em texto HTML nítido. O efeito pausa fora da tela ou com a aba oculta, limita partículas/DPR e não mantém loop após concluir. Não foram adicionados React, Three.js, Motion ou Lenis. O GSAP local existente cuida das entradas; sem ele, o conteúdo segue visível.
+No rodapé, partículas em Canvas 2D formam a assinatura oficial em 1,5 s, terminando na própria arte original, sem tipografia reconstruída. O efeito pausa fora da tela ou com a aba oculta, limita partículas/DPR e não mantém loop após concluir. Não foram adicionados React, Three.js, Motion ou Lenis. O GSAP local existente cuida das entradas; sem ele, o conteúdo segue visível.
 
 A família tem entrada própria de 1,25s quando pelo menos 20% do palco ficam visíveis. Um invólucro separado responde ao cursor e à rolagem, inclusive em telas de toque, sem disputar o transform da entrada. A foto não perde opacidade e o fade antigo do banner não a oculta. O movimento é limitado ao espaço de segurança da composição, para na redução de movimento e não mantém renderização contínua. Regressão específica: `node tests/family-motion.cjs`.
 

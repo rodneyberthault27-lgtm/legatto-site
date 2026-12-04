@@ -254,7 +254,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
    ========================================================================== */
 footer{background:#05070C;color:var(--tinta-suave);border-top:1px solid var(--linha)}
 footer a:hover{color:var(--dourado)}
-.particle-label{color:var(--branco);font-family:var(--display)}
 
 /* flutuante do WhatsApp: mantém a cor do canal, com anel dourado no foco */
 .whatsapp-float:focus-visible{outline:3px solid var(--dourado);outline-offset:4px}

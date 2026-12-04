@@ -26,6 +26,7 @@ try {
   for (const file of fs.readdirSync(path.join(root, 'dist')).filter(x => /\.(html|js)$/.test(x))) {
     assert.doesNotMatch(read(file), /seguro[\s%-]+auto|meu carro|data-priority="auto"/i, file);
   }
+  assert.match(read('index.html'), /class="particle-label" src="assets\/legatto-assinatura\.webp"/);
   const market = read('index.html').match(/<section class="market-brands[\s\S]*?<\/section>/)?.[0] || '';
   const logos = [...market.matchAll(/<img class="official-logo" src="([^"]+)"/g)].map(x => x[1]);
   assert.equal(new Set(logos).size, 9, 'All nine listed brands must have distinct logo files');
