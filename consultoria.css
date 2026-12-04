@@ -136,3 +136,34 @@
 /* Neutraliza a grade editorial antiga e mantém foco visível até no fundo claro. */
 .legatto-home .audience-grid .audience-card:nth-child(n) { grid-column:auto; }
 .legatto-home .audience-card:focus-within { outline:2px solid var(--brown);outline-offset:2px; }
+
+/* O filme acompanha a mão de quem rola; o texto permanece à parte. */
+.legatto-home .intro { padding:0; }
+.legatto-home .intro-stage { padding-block:clamp(32px,4.1vw,60px);background:var(--night); }
+.legatto-home .intro-runway { display:none; }
+.legatto-home .intro-motion-on .intro-stage { position:sticky;top:var(--header-h); }
+.legatto-home .intro-motion-on .intro-runway { display:block;height:clamp(200px,34svh,350px); }
+.legatto-home .intro-screen { position:relative;isolation:isolate;overflow:hidden;background:#17283d; }
+.legatto-home .intro-screen img,.legatto-home .intro-screen video { width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;display:block; }
+.legatto-home .intro-screen video { position:absolute;inset:0;height:100%;visibility:hidden; }
+.legatto-home .intro-motion-frame video { visibility:visible; }
+.legatto-home .intro-skip { display:none; }
+.legatto-home .intro-motion-on .intro-skip {
+  position:absolute;right:7px;bottom:7px;z-index:2;min-height:44px;padding:5px 11px;
+  display:flex;align-items:center;gap:6px;color:#fff;background:#0a0e15f5;border:1px solid #ffffff60;
+  font-size:12px;text-decoration:none;
+}
+.legatto-home .intro-skip:hover,.legatto-home .intro-skip:focus-visible { text-decoration:underline; }
+.legatto-home .intro-progress { position:absolute;inset:auto 0 0;height:3px;background:var(--leg-gold);transform:scaleX(var(--intro-progress,0));transform-origin:left; }
+@media(max-width:700px) {
+  .legatto-home .intro-stage { padding-block:22px; }
+  .legatto-home .intro-motion-on .intro-runway { height:clamp(145px,23svh,220px); }
+  .legatto-home .intro-screen :is(img,video) { aspect-ratio:1.86; }
+}
+@media(max-height:610px) {
+  .legatto-home .intro-motion-on .intro-stage { position:relative;top:auto; }
+  .legatto-home .intro-motion-on .intro-runway { display:none; }
+}
+
+.legatto-home .intro-motion-on.intro-motion-flow .intro-stage { position:relative;top:auto; }
+.legatto-home .intro-motion-on.intro-motion-flow .intro-runway { display:none; }

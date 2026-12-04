@@ -23,11 +23,11 @@
   <link rel="stylesheet" href="instrumento.css?v=20261019-jornada">
   <link rel="stylesheet" href="acabamento.css?v=20261204-assinatura">
   <link rel="stylesheet" href="identidade.css?v=20261204-marca">
-  <link rel="stylesheet" href="consultoria.css?v=20261204-editorial">
+  <link rel="stylesheet" href="consultoria.css?v=20261204-motion">
   <script src="script.js?v=20261204-marca" defer></script>
   <script src="assets/vendor/gsap-3.15.0.min.js" defer></script>
   <script src="acabamento.js?v=20261204-assinatura" defer></script>
-  <script src="consultoria.js?v=20261204-editorial" defer></script>
+  <script src="consultoria.js?v=20261204-motion" defer></script>
   <noscript><style>[data-play]{display:none!important}@media(max-width:960px){.menu-toggle{display:none!important}.legatto-home .main-nav{position:static;display:flex;flex-direction:row;gap:12px;padding:6px 0;max-height:none;overflow:visible}.legatto-home .main-nav>a:not(.button){font-size:13px;padding:4px 0;border:0}.legatto-home .main-nav .button{display:none}.legatto-home .site-header{position:relative}.legatto-home .header-inner{height:auto;flex-wrap:wrap}}</style></noscript>
   <script type="application/ld+json">
 {
@@ -166,8 +166,8 @@
     </div>
   </header>
   <main id="conteudo">
-    <section class="intro" id="inicio" aria-labelledby="hero-title">
-      <div class="container intro-grid">
+    <section class="intro" id="inicio" aria-labelledby="hero-title" data-intro-motion>
+      <div class="intro-stage"><div class="container intro-grid">
         <div class="intro-copy">
           <p class="overline">Planejamento e proteção financeira</p>
           <h1 id="hero-title">Proteja quem conta <em class="keep-together">com você.</em></h1>
@@ -179,9 +179,15 @@
           <p class="intro-proof"><a href="#sobre">Atendimento direto com Vagner Junior</a></p>
         </div>
         <figure class="intro-image">
-          <img src="assets/legatto-familia-600.webp" srcset="assets/legatto-familia-600.webp 600w, assets/legatto-familia.webp 1200w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:1280px) 49vw, 620px" width="1200" height="800" alt="Pai ajudando a filha a se preparar para a escola" fetchpriority="high">
+          <div class="intro-screen">
+            <picture><source media="(max-width: 700px)" srcset="assets/legatto-abertura-motion-m.webp" width="640" height="438"><img src="assets/legatto-abertura-motion.webp" width="760" height="714" alt="Uma família caminha de mãos dadas, envolvida por um traço dourado." fetchpriority="high"></picture>
+            <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-motion-wide="assets/legatto-abertura-motion.mp4" data-motion-mobile="assets/legatto-abertura-motion-m.mp4"></video>
+            <a class="intro-skip" href="#solucoes">Pular animação <span aria-hidden="true">↓</span></a>
+            <span class="intro-progress" aria-hidden="true"></span>
+          </div>
         </figure>
-      </div>
+      </div></div>
+      <div class="intro-runway" aria-hidden="true"></div>
     </section>
     <section class="audiences panel-space" id="solucoes" aria-labelledby="solutions-title">
       <div class="container">

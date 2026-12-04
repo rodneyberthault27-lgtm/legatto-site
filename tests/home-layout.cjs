@@ -7,7 +7,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
   const browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE, headless: true });
   try {
     for (const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1440,900]]) {
-      const page = await browser.newPage({viewport:{width,height},isMobile:width<=700,hasTouch:width<=700});
+      const page = await browser.newPage({viewport:{width,height},isMobile:width<=700,hasTouch:width<=700,reducedMotion:'reduce'});
       const errors = [];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base,{waitUntil:'load'});

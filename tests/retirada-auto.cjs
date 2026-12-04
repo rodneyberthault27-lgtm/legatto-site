@@ -36,7 +36,7 @@ const contrast=([foreground,background])=>{const a=luminance(foreground),b=lumin
       assert.equal(logo.source,'assets/legatto-assinatura.webp');assert.equal(logo.width,804);assert.equal(logo.filter,'none');assert.match(logo.alternate,/Planejamento e Proteção Financeira/);
       const colors=await page.locator('.hero-actions .button').evaluate(x=>[getComputedStyle(x).color,getComputedStyle(x).backgroundColor]);
       assert.equal(colors[1],'rgb(203, 166, 107)');assert.ok(contrast(colors)>=4.5);
-      assert.equal(await page.locator('video').evaluate(x=>x.currentSrc),'');
+      assert.ok(await page.locator('video').evaluateAll(xs=>xs.every(x=>!x.currentSrc)));
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
       const links=await page.locator('[data-service-details]').evaluateAll(xs=>xs.map(x=>x.href));
       assert.equal(links.length,5);
