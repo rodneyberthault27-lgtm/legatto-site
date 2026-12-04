@@ -60,7 +60,12 @@ Arquivos públicos de cabeçalhos oficiais, consultados em 13/10/2026:
 - Porto: https://www.portoseguro.com.br/
 - Zurich Santander: https://www.zurich-santander.com.br/
 
-Bradesco Saúde, Unimed Nacional e BB Seguros permanecem textuais: não foi obtido arquivo inequívoco nas consultas. Não substituir seus logos por marcas de grupos diferentes.
+Três arquivos oficiais complementares, verificados em 04/12/2026:
+- Bradesco Saúde: assinatura em bordô extraída da capa do [manual oficial da área do beneficiário](https://www.bradescoseguros.com.br/wcm/connect/f001fad7-e2d0-4915-a9dd-220d909a48d9/SAUD0081_Manual_Area_Logada_V06_170425.pdf?MOD=AJPERES), sem o fundo neutro da capa.
+- Unimed Nacional: assinatura Unimed CNU, publicada no cabeçalho do [portal institucional](https://unimedcnu.coop.br/) (imagem institucional de ID 4972206).
+- BB Seguros: [SVG usado no portal oficial de Vida](https://www.vida.bbseguros.com.br/images/bb-seguros-atual.svg).
+
+São referências de mercado. As imagens não comprovam parceria, autorização de intermediação nem oferta de produto.
 
 ## Identidade e catálogo | 04/12/2026
 

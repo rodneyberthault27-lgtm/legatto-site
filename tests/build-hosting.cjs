@@ -26,6 +26,11 @@ try {
   for (const file of fs.readdirSync(path.join(root, 'dist')).filter(x => /\.(html|js)$/.test(x))) {
     assert.doesNotMatch(read(file), /seguro[\s%-]+auto|meu carro|data-priority="auto"/i, file);
   }
+  const market = read('index.html').match(/<section class="market-brands[\s\S]*?<\/section>/)?.[0] || '';
+  const logos = [...market.matchAll(/<img class="official-logo" src="([^"]+)"/g)].map(x => x[1]);
+  assert.equal(new Set(logos).size, 9, 'All nine listed brands must have distinct logo files');
+  for (const logo of logos) assert.ok(fs.statSync(path.join(root, 'dist', logo)).size > 0, logo);
+  assert.match(market, /não indica vínculo comercial específico/);
   const errorPage = read('404.html');
   assert.ok(errorPage.includes('href="/legatto-site/styles.css?'));
   assert.ok(errorPage.includes('href="/legatto-site/index.html#solucoes"'));
