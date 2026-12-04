@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { chromium } = require('C:/Users/rodne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, process.env.TEST_DIST ? '../dist' : '..');
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
   let browser;
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   try {
-    browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+    browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined), headless: true });
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     await page.goto(process.env.SITE_TEST_URL || 'http://127.0.0.1:' + server.address().port + '/', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);

@@ -8,27 +8,27 @@
       /* Legatto: a vida em órbita. Sem texto no quadro: título e CTA são HTML
          no site. A metade esquerda fica livre (preto) até o azul tomar. */
       :root {
-        --midnight: #080b12;
-        --cobalt: #2450ff;
-        --lime: #d6ff3f;
+        --midnight: #0a0e15;
+        --marinho: #17283d;
+        --dourado: #cba66b;
         --branco: #f5f7fa;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--midnight); }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--midnight); }
       #plane {
-        position: absolute; inset: 0; background: var(--cobalt);
+        position: absolute; inset: 0; background: var(--marinho);
         clip-path: polygon(58% 0%, 100% 0%, 100% 100%, 50% 100%);
       }
       #cam { position: absolute; inset: 0; transform-origin: 1440px 620px; }
       .orbit { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
-      .orbit path { fill: none; stroke: var(--lime); stroke-width: 7; stroke-linecap: round; }
+      .orbit path { fill: none; stroke: var(--dourado); stroke-width: 7; stroke-linecap: round; }
       #orbit-back { z-index: 1; }
       #orbit-back path { opacity: 0.75; }
       #family { position: absolute; left: 475px; top: 160px; width: 1344px; height: 896px; z-index: 3; }
       #orbit-front { z-index: 5; }
       #ring { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 6; }
-      #ring circle { fill: none; stroke: var(--lime); stroke-width: 7; stroke-linecap: round; }
+      #ring circle { fill: none; stroke: var(--dourado); stroke-width: 7; stroke-linecap: round; }
       .card {
         position: absolute; left: 0; top: 0; width: 330px; height: 220px;
         border: 3px solid var(--branco); border-radius: 4px; overflow: hidden;
@@ -44,7 +44,6 @@
         <svg id="orbit-back" class="orbit" viewBox="0 0 1920 1080"><path id="orbit-back-path" d="M1030 640 A410 120 0 0 1 1850 640" pathLength="1" /></svg>
         <div id="card-familia" class="card"><img src="assets/legatto-familia.webp" alt="" /></div>
         <div id="card-saude" class="card"><img src="assets/legatto-saude.webp" alt="" /></div>
-        <div id="card-auto" class="card"><img src="assets/legatto-auto.webp" alt="" /></div>
         <img id="family" src="assets/familia-hd.png" alt="" />
         <div id="card-patrimonio" class="card"><img src="assets/legatto-patrimonio.webp" alt="" /></div>
         <div id="card-empresa" class="card"><img src="assets/legatto-empresa.webp" alt="" /></div>
@@ -59,7 +58,6 @@
       const cards = [
         { id: "card-familia", a: -2.55, born: 1.2 },
         { id: "card-saude", a: -0.75, born: 1.5 },
-        { id: "card-auto", a: -1.65, born: 1.8 },
         { id: "card-patrimonio", a: 0.55, born: 2.1 },
         { id: "card-empresa", a: 2.45, born: 2.4 },
       ];
@@ -93,7 +91,7 @@
         tl.fromTo(st, { exit: 0 }, { exit: 1, duration: 1.1 + i * 0.12, ease: "power2.in", immediateRender: false, onUpdate: draw }, 4.4);
       });
 
-      // 4,4-5,8 s: o cobalto ocupa o quadro.
+      // 4,4-5,8 s: o marinho ocupa o quadro.
       tl.fromTo("#plane", { clipPath: "polygon(58% 0%, 100% 0%, 100% 100%, 50% 100%)" }, { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", duration: 1.4, ease: "power2.inOut" }, 4.4);
       tl.fromTo("#cam", { scale: 1.1, y: -10 }, { scale: 0.92, y: 20, duration: 1.8, ease: "power2.inOut", immediateRender: false }, 4.4);
       tl.fromTo(["#orbit-back path", "#orbit-front path"], { strokeDashoffset: 0, strokeDasharray: 1 }, { strokeDashoffset: 1, duration: 0.9, ease: "power2.in", immediateRender: false }, 4.7);

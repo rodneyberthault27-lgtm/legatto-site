@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { chromium } = require('C:/Users/rodne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '../dist');
 const prefix = '/legatto-site/';
 const server = http.createServer((req, res) => {
@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
   if (!remote) await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = remote || 'http://127.0.0.1:' + server.address().port + prefix;
   try {
-    browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+    browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined), headless: true });
     for (const width of [1440, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
       const errors = [];
@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
       page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().includes('missing/test')) errors.push(r.status() + ': ' + r.url()); });
       assert.equal((await page.goto(base, { waitUntil: 'networkidle' })).status(), 200);
       const services = await page.locator('[data-service-details]').evaluateAll(links => links.map(a => a.href));
-      assert.equal(new Set(services).size, 6);
+      assert.equal(new Set(services).size, 5);
       for (const url of [base, ...services]) {
         assert.equal((await page.goto(url, { waitUntil: 'networkidle' })).status(), 200);
         assert.equal(await page.locator('h1').count(), 1);
@@ -54,7 +54,7 @@ const server = http.createServer((req, res) => {
       assert.deepEqual(errors, []);
       await page.close();
     }
-    console.log('PASS: GitHub project path, home + six services, images, WhatsApp, FAQ, mobile, and nested 404: ' + base);
+    console.log('PASS: GitHub project path, home + five services, images, WhatsApp, FAQ, mobile, and nested 404: ' + base);
   } finally {
     if (browser) await browser.close();
     if (server.listening) await new Promise(resolve => server.close(resolve));

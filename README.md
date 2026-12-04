@@ -1,10 +1,10 @@
 # Legatto — site institucional
 
-Site estático em português. A home é editada em `index.html`; conteúdo das seis páginas em `data/services.cjs`; layout em `styles.css`.
+Site estático em português. A home é editada em `index.html`; conteúdo das cinco páginas em `data/services.cjs`; layout em `styles.css` e paleta em `identidade.css`.
 
 ## Preparar publicação
 
-Execute `node scripts/build-static.cjs`. O resultado em `dist/` inclui os serviços, privacidade, sitemap, robots e 404. O projeto Sites permanece identificado em `.openai/hosting.json`.
+Execute `node scripts/build-static.cjs`. O resultado em `dist/` é gerado do zero e inclui os serviços, privacidade, sitemap, robots e 404. Não coloque arquivos manuais em `dist/`. O projeto Sites permanece identificado em `.openai/hosting.json`.
 
 ### GitHub Pages
 
@@ -16,7 +16,7 @@ O build aceita `SITE_URL` para gerar canonical, imagens de compartilhamento, sit
 
 Para reverter uma publicação com falhas, reverta o commit correspondente e aguarde o workflow, ou execute novamente um workflow do último commit aprovado. Verifique home, páginas de serviços, imagens e abertura do WhatsApp antes de considerar o deploy concluído. Nenhum banco ou migração está envolvido.
 
-Os testes de navegador estão em `tests/seguro-auto.cjs`, `tests/service-pages.cjs` e `tests/game-privacy.cjs`; usam o Playwright e o Chrome disponíveis no ambiente local de desenvolvimento. Não ativam analytics nem enviam dados de clientes.
+Os testes de navegador incluem `tests/retirada-auto.cjs`, `tests/hero-film.cjs`, `tests/service-pages.cjs` e `tests/game-privacy.cjs`. Use `PLAYWRIGHT_MODULE` e `CHROME_EXECUTABLE` quando precisar apontar para instalações locais. Não ativam analytics nem enviam dados de clientes.
 
 ## Fotografia e movimento — 19/10/2026
 
@@ -61,3 +61,9 @@ Arquivos públicos de cabeçalhos oficiais, consultados em 13/10/2026:
 - Zurich Santander: https://www.zurich-santander.com.br/
 
 Bradesco Saúde, Unimed Nacional e BB Seguros permanecem textuais: não foi obtido arquivo inequívoco nas consultas. Não substituir seus logos por marcas de grupos diferentes.
+
+## Identidade e catálogo | 04/12/2026
+
+A assinatura no cabeçalho, rodapé e simulador vem da referência visual da marca, com o lettering intacto e os detalhes dourados. O filme da abertura conserva a interação por rolagem e agora usa marinho, preto e dourado. As versões desktop e mobile podem ser refeitas a partir das composições em `filme/`.
+
+Seguro Auto não integra mais o site. O pacote não inclui a rota anterior; ao atualizar hospedagem por cópia de arquivos, substitua o pacote antigo em vez de mesclar, para que o HTML aposentado não permaneça disponível. Os temas de legado, profissão e equipes foram limitados a planejamento, proteção de renda e benefícios, sem oferta de seguros patrimoniais ou de responsabilidade profissional. Não aplique mudanças de DNS nem substitua outro site sem confirmar o domínio e o diretório de publicação.

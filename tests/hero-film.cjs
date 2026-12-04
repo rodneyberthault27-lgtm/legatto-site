@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { chromium } = require('C:/Users/rodne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, process.env.TEST_DIST ? '../dist' : '..');
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
@@ -14,7 +14,7 @@ const server = http.createServer((req, res) => {
     res.end(data);
   });
 });
-const launch = { executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true };
+const launch = { executablePath: process.env.CHROME_EXECUTABLE || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined), headless: true };
 const clipTime = page => page.evaluate(() => document.querySelector('video[data-sc-scrub]').currentTime);
 const scrollHero = (page, f) => page.evaluate(f => {
   const hero = document.querySelector('[data-hero]');

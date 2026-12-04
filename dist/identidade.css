@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IDENTIDADE 2026-11: Midnight Black, Electric Cobalt, Acid Lime.
+   IDENTIDADE LEGATTO: preto, grafite, marinho, branco e dourado.
    Carregada por último. Os tokens abaixo são a fonte das cores; as folhas
    anteriores já consomem --fundo, --acento, --tinta e companhia, então
    remapear os tokens leva a nova paleta ao site inteiro. O que vem depois
@@ -8,36 +8,34 @@
    ========================================================================== */
 :root{
   /* --- paleta de referência --- */
-  --midnight:      #080B12;
-  --cobalt:        #2450FF;
-  --lime:          #D6FF3F;
+  --midnight:      #0a0e15;
+  --marinho:        #17283d;
+  --dourado:          #cba66b;
   --branco:        #F5F7FA;
 
-  /* --- derivados ---
-     Cobalto sobre o preto dá 3,4:1: serve para planos e traços, não para
-     texto pequeno. Texto de acento usa o cobalto claro (8,5:1). */
-  --cobalt-claro:  #8FA6FF;
-  --cobalt-fundo:  #1C3FD1;   /* cobalto um passo abaixo, para hover sobre cobalto */
-  --midnight-2:    #0D111B;   /* chão alternado */
-  --superficie-1:  #121827;   /* cartões */
-  --superficie-2b: #1A2133;   /* um passo acima */
+  /* --- derivados da paleta Legatto --- */
+  --marinho-claro:  #dfc18b;
+  --marinho-fundo:  #20364e;   /* marinho um passo abaixo, para hover sobre marinho */
+  --midnight-2:    #101720;   /* chão alternado */
+  --superficie-1:  #19222d;   /* cartões */
+  --superficie-2b: #242c36;   /* um passo acima */
   --linha:         rgba(245,247,250,.09);
-  --tinta-suave:   #A9B1C2;   /* 8,9:1 sobre midnight */
+  --tinta-suave:   #b6bec8;   /* 8,9:1 sobre midnight */
 
   /* --- tokens que o site já usa, remapeados --- */
   --fundo:        var(--midnight);
   --fundo-alt:    var(--midnight-2);
   --superficie:   var(--superficie-1);
   --superficie-2: var(--superficie-2b);
-  --acento:       var(--cobalt);
-  --acento-claro: var(--cobalt-claro);
+  --acento:       var(--marinho);
+  --acento-claro: var(--marinho-claro);
   --tinta:        var(--branco);
   --tinta-media:  var(--tinta-suave);
   --navy:         var(--branco);
   --graphite:     var(--tinta-suave);
   --paper:        var(--midnight);
   --blue:         var(--superficie-1);
-  --gold:         var(--cobalt-claro);
+  --gold:         var(--marinho-claro);
 
   /* --- tipografia --- */
   --display: 'Bricolage Grotesque', 'Jost', system-ui, sans-serif;
@@ -55,42 +53,42 @@
 
 html{color-scheme:dark}
 body{background:var(--midnight);color:var(--branco)}
-::selection{background:var(--lime);color:var(--midnight)}
+::selection{background:var(--dourado);color:var(--midnight)}
 
 h1,h2,h3,.priority-question,blockquote,.guide-dialog h2{font-family:var(--display);font-weight:600;letter-spacing:-.025em}
 h2{letter-spacing:-.03em}
 em{font-style:normal}
-.solutions em,.priorities em,.specialist em,.editorial em,.faq em,.market-brands em,.confidence em,.hero em{color:var(--cobalt-claro)}
+.solutions em,.priorities em,.specialist em,.editorial em,.faq em,.market-brands em,.confidence em,.hero em{color:var(--marinho-claro)}
 
-/* --- foco: um anel lime em tudo que recebe teclado --- */
+/* --- foco: um anel dourado em tudo que recebe teclado --- */
 a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
-  outline:3px solid var(--lime);outline-offset:4px;border-radius:2px;
+  outline:3px solid var(--dourado);outline-offset:4px;border-radius:2px;
 }
 
-/* --- olhos (eyebrow): lime, pequeno, raro --- */
-.eyebrow,.category-label,.journey-heading .eyebrow{color:var(--lime);letter-spacing:.14em}
+/* --- olhos (eyebrow): dourado, pequeno, raro --- */
+.eyebrow,.category-label,.journey-heading .eyebrow{color:var(--dourado);letter-spacing:.14em}
 
 /* ==========================================================================
    BOTÕES E LINKS
    ========================================================================== */
 .button{border-radius:2px;font-weight:600;letter-spacing:.01em;transition:background-color var(--dur-1) ease,color var(--dur-1) ease,transform var(--dur-1) ease}
-.button-gold{background:var(--lime);color:var(--midnight);border-color:var(--lime)}
+.button-gold{background:var(--dourado);color:var(--midnight);border-color:var(--dourado)}
 .button-gold:hover{background:var(--branco);color:var(--midnight);box-shadow:none}
 .button-gold:active{transform:translateY(0) scale(.98)}
 /* No cabeçalho o botão é contorno: o CTA cheio da primeira dobra é o do hero. */
-.site-header .button-gold{background:transparent;color:var(--lime);border:1px solid var(--lime)}
-.site-header .button-gold:hover{background:var(--lime);color:var(--midnight)}
-.text-link,.service-details-link,.hero-secondary,.journey-link{text-decoration-color:var(--lime)}
-.text-link,.service-details-link{border-bottom-color:var(--lime)}
-.text-link:hover,.service-details-link:hover,.hero-secondary:hover{color:var(--lime)}
+.site-header .button-gold{background:transparent;color:var(--dourado);border:1px solid var(--dourado)}
+.site-header .button-gold:hover{background:var(--dourado);color:var(--midnight)}
+.text-link,.service-details-link,.hero-secondary,.journey-link{text-decoration-color:var(--dourado)}
+.text-link,.service-details-link{border-bottom-color:var(--dourado)}
+.text-link:hover,.service-details-link:hover,.hero-secondary:hover{color:var(--dourado)}
 
 /* ==========================================================================
    CABEÇALHO
    ========================================================================== */
-.site-header{background:rgba(8,11,18,.92);border-bottom:1px solid var(--linha);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.site-header{background:rgba(10,14,21,.92);border-bottom:1px solid var(--linha);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .main-nav>a:not(.button){color:var(--branco)}
-.main-nav>a:not(.button):hover{color:var(--lime)}
-.scroll-progress span{background:var(--lime)}
+.main-nav>a:not(.button):hover{color:var(--dourado)}
+.scroll-progress span{background:var(--dourado)}
 @media(max-width:960px){.main-nav{background:var(--midnight)}}
 
 /* ==========================================================================
@@ -123,7 +121,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 }
 #hero-title .hero-line{display:block}
 #hero-title .hero-line+.hero-line{margin-top:.08em}
-.hero-mark{color:var(--lime)}
+.hero-mark{color:var(--dourado)}
 .hero-description{margin:28px 0 32px;max-width:40ch;font-size:clamp(17px,1.25vw,20px);line-height:1.55;color:var(--tinta-suave);transition:color 300ms ease}
 .hero-actions{gap:24px}
 .hero-actions .button{min-height:56px;padding:16px 28px;font-size:16px}
@@ -134,11 +132,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   font-size:13px;color:var(--tinta-suave);transition:color 300ms ease;
 }
 .hero-trust span{display:inline-flex;align-items:center;gap:10px}
-.hero-trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.hero-trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dourado)}
 .hero-trust span+span{border:0;padding:0}
 @media(min-width:861px){.hero-trust{max-width:min(46%,560px);margin-left:max(40px,calc((100% - var(--max)) / 2));margin-right:0;width:auto}}
 /* Quando o azul toma o quadro, o texto secundário clareia para seguir legível. */
-.hero.is-flooded .hero-description,.hero.is-flooded .hero-note,.hero.is-flooded .hero-trust{color:#EEF2FF}
+.hero.is-flooded .hero-description,.hero.is-flooded .hero-note,.hero.is-flooded .hero-trust{color:#eef0f2}
 
 /* Celular e telas em pé (tablet vertical) usam o filme vertical. */
 @media(max-width:860px),(max-aspect-ratio:1/1){
@@ -162,46 +160,46 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 }
 
 /* ==========================================================================
-   SAÍDA DO HERO: a jornada começa em cobalto, emendando com o fim do filme.
+   SAÍDA DO HERO: a jornada começa em marinho, emendando com o fim do filme.
    ========================================================================== */
-.protection-journey{background:var(--cobalt);color:var(--branco)}
-.protection-journey .journey-heading .eyebrow{color:var(--lime)}
+.protection-journey{background:var(--marinho);color:var(--branco)}
+.protection-journey .journey-heading .eyebrow{color:var(--dourado)}
 .protection-journey .journey-heading h2{font-size:clamp(30px,3.4vw,52px);line-height:1.05}
-.protection-journey .journey-heading>p:last-child,.protection-journey .journey-areas p{color:#EEF2FF}
-.protection-journey .journey-index{color:var(--lime)}
+.protection-journey .journey-heading>p:last-child,.protection-journey .journey-areas p{color:#eef0f2}
+.protection-journey .journey-index{color:var(--dourado)}
 .protection-journey .journey-track{stroke:#FFFFFF;opacity:.35}
-.protection-journey .journey-trace{background:var(--lime)}
-.protection-journey .journey-dot circle{fill:var(--lime);stroke:var(--cobalt)}
+.protection-journey .journey-trace{background:var(--dourado)}
+.protection-journey .journey-dot circle{fill:var(--dourado);stroke:var(--marinho)}
 .protection-journey .journey-dot path{stroke:var(--midnight)}
 .protection-journey .journey-link{color:var(--branco)}
-.protection-journey .journey-areas>a:hover h3{color:var(--lime)}
-.protection-journey .journey-footnote{color:#EEF2FF;border-top-color:rgba(245,247,250,.28)}
-.protection-journey a:focus-visible{outline-color:var(--lime)}
-@media(max-width:700px){.protection-journey .journey-areas>a{border-top-color:var(--lime)}}
+.protection-journey .journey-areas>a:hover h3{color:var(--dourado)}
+.protection-journey .journey-footnote{color:#eef0f2;border-top-color:rgba(245,247,250,.28)}
+.protection-journey a:focus-visible{outline-color:var(--dourado)}
+@media(max-width:700px){.protection-journey .journey-areas>a{border-top-color:var(--dourado)}}
 
 /* ==========================================================================
-   SEÇÕES: ritmo de chão (preto, preto 2, cobalto, lime no fecho).
+   SEÇÕES: ritmo de chão (preto, preto 2, marinho, dourado no fecho).
    ========================================================================== */
 .solutions,.specialist,.editorial,.method,.market-brands{background:var(--midnight)}
 .confidence,.priorities,.story,.faq{background:var(--midnight-2)}
 .section-heading h2,.priority-question{color:var(--branco)}
 .section-heading>p:not(.eyebrow){color:var(--tinta-suave)}
 
-/* cartões: superfície, borda fina, cobalto no hover */
+/* cartões: superfície, borda fina, marinho no hover */
 .solution-card,.guide-card,.confidence-grid article,.priorities-panel{
   background:var(--superficie-1);border:1px solid var(--linha);border-radius:2px;
   transition:border-color var(--dur-2) ease;
 }
-.solution-card:hover,.guide-card:hover{border-color:rgba(36,80,255,.75)}
-.solution-card::before{background:radial-gradient(circle,rgba(36,80,255,.18),transparent 68%)}
-.solution-card:focus-within{outline:2px solid var(--lime)}
+.solution-card:hover,.guide-card:hover{border-color:rgba(203,166,107,.75)}
+.solution-card::before{background:radial-gradient(circle,rgba(203,166,107,.18),transparent 68%)}
+.solution-card:focus-within{outline:2px solid var(--dourado)}
 .solution-copy h3,.guide-card h3,.confidence-grid h3{color:var(--branco)}
-.solution-copy li::marker{color:var(--lime)}
-.guide-card{border-top:3px solid var(--cobalt);border-radius:0}
+.solution-copy li::marker{color:var(--dourado)}
+.guide-card{border-top:3px solid var(--marinho);border-radius:0}
 
-/* método: passos numerados por traço lime */
+/* método: passos numerados por traço dourado */
 .method-steps li{border-top-color:var(--linha)}
-.method-steps li>div::before{content:"";display:block;width:28px;height:3px;margin-bottom:16px;background:var(--lime)}
+.method-steps li>div::before{content:"";display:block;width:28px;height:3px;margin-bottom:16px;background:var(--dourado)}
 .method-steps p{color:var(--tinta-suave)}
 
 /* marcas: cartões claros, para os logos oficiais lerem nas cores reais */
@@ -215,51 +213,51 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 /* prioridades */
 .priority-options button{background:var(--superficie-2b);color:var(--branco);border:1px solid transparent;border-radius:2px}
-.priority-options button:hover{background:#222B42;border-color:rgba(36,80,255,.6)}
-.priority-options button[aria-pressed="true"]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.priority-options button:hover{background:#293746;border-color:rgba(203,166,107,.6)}
+.priority-options button[aria-pressed="true"]{background:var(--marinho);color:#fff;border-color:var(--marinho)}
 
 /* especialista */
 .specialist-photo{background:var(--superficie-1)}
 .specialist-photo img{object-position:64% 40%}
 .specialist-photo figcaption{background:var(--superficie-1);color:var(--branco)}
-.specialist blockquote{border-left-color:var(--lime);color:var(--branco)}
+.specialist blockquote{border-left-color:var(--dourado);color:var(--branco)}
 
 /* história e pilares */
 .pillars{border-top-color:var(--linha)}
-.pillars strong{color:var(--lime)}
+.pillars strong{color:var(--dourado)}
 
 /* FAQ */
 .accordion,.accordion details{border-color:var(--linha)}
 .accordion summary{color:var(--branco)}
-.accordion summary span{color:var(--lime)}
+.accordion summary span{color:var(--dourado)}
 .accordion details p{color:var(--tinta-suave)}
 
 /* guias (diálogos) */
 .guide-dialog{background:var(--superficie-1);color:var(--branco);border:1px solid var(--linha)}
-.guide-dialog::backdrop{background:rgba(8,11,18,.78)}
+.guide-dialog::backdrop{background:rgba(10,14,21,.78)}
 
 /* ==========================================================================
-   FECHO: o único chão lime da página. Resolve e fica parado.
+   FECHO: o único chão dourado da página. Resolve e fica parado.
    ========================================================================== */
-.final-cta{background:var(--lime);color:var(--midnight)}
-.final-cta h2{color:var(--midnight);font-size:clamp(36px,4.6vw,68px);line-height:1}
-.final-cta h2 em{color:var(--midnight);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-color:var(--cobalt)}
-.final-cta p:not(.eyebrow){color:#1C2230}
-.final-cta .button-gold{background:var(--midnight);color:var(--lime);border-color:var(--midnight)}
-.final-cta .button-gold:hover{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
-.final-cta .contact-action>span{color:var(--midnight);font-weight:500}
-.final-cta .contact-schedule{color:var(--midnight);text-decoration-color:var(--midnight)}
-.final-cta a:focus-visible{outline-color:var(--midnight)}
+.final-cta{background:var(--marinho);color:var(--branco);border-top:1px solid var(--linha)}
+.final-cta h2{color:var(--branco);font-size:clamp(36px,4.6vw,68px);line-height:1}
+.final-cta h2 em{color:var(--marinho-claro);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-color:var(--dourado)}
+.final-cta p:not(.eyebrow){color:var(--tinta-suave)}
+.final-cta .button-gold{background:var(--dourado);color:var(--midnight);border-color:var(--dourado)}
+.final-cta .button-gold:hover{background:var(--branco);color:var(--midnight);border-color:var(--branco)}
+.final-cta .contact-action>span{color:var(--branco);font-weight:500}
+.final-cta .contact-schedule{color:var(--branco);text-decoration-color:var(--dourado)}
+.final-cta a:focus-visible{outline-color:var(--dourado)}
 
 /* ==========================================================================
    RODAPÉ
    ========================================================================== */
 footer{background:#05070C;color:var(--tinta-suave);border-top:1px solid var(--linha)}
-footer a:hover{color:var(--lime)}
+footer a:hover{color:var(--dourado)}
 .particle-label{color:var(--branco);font-family:var(--display)}
 
-/* flutuante do WhatsApp: mantém a cor do canal, com anel lime no foco */
-.whatsapp-float:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+/* flutuante do WhatsApp: mantém a cor do canal, com anel dourado no foco */
+.whatsapp-float:focus-visible{outline:3px solid var(--dourado);outline-offset:4px}
 
 /* ==========================================================================
    PÁGINAS DE SERVIÇO (mesmo sistema; o build passa a carregar esta folha)
@@ -271,14 +269,14 @@ footer a:hover{color:var(--lime)}
 .service-intro,.service-note,.product-note,.service-audience p{color:var(--tinta-suave)}
 .service-scope-grid article,.prepare-list{background:var(--superficie-1);border:1px solid var(--linha);color:var(--branco)}
 .service-scope-grid p,.prepare-list li{color:var(--tinta-suave)}
-.step-number{color:var(--lime)}
+.step-number{color:var(--dourado)}
 .breadcrumb{color:var(--tinta-suave)}
-.breadcrumb:hover,.related-services a:hover{color:var(--lime)}
+.breadcrumb:hover,.related-services a:hover{color:var(--dourado)}
 .related-services a{color:var(--branco);border-color:var(--linha)}
-.service-page .final-cta{background:var(--lime)}
+.service-page .final-cta{background:var(--marinho)}
 
-/* eyebrow sobre o chão lime do fecho */
-.final-cta .eyebrow{color:var(--midnight)}
+/* eyebrow sobre o chão dourado do fecho */
+.final-cta .eyebrow{color:var(--dourado)}
 
 /* ==========================================================================
    MOVIMENTO PELA PÁGINA (movimento.js)
@@ -318,7 +316,7 @@ footer a:hover{color:var(--lime)}
 
 /* ==========================================================================
    CABEÇALHO SÓLIDO
-   Translúcido, ele ficava esverdeado sobre o fecho lime enquanto o menu
+   Translúcido, ele ficava esverdeado sobre o fecho dourado enquanto o menu
    (fundo sólido) aparecia como um retângulo preto. Sólido, os dois somem
    num mesmo chão.
    ========================================================================== */
@@ -331,22 +329,22 @@ footer a:hover{color:var(--lime)}
 .desafio{background:var(--midnight-2);overflow:clip}
 .desafio-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
 .desafio h2{font-size:clamp(38px,4.6vw,72px);line-height:.98;letter-spacing:-.04em;max-width:13ch;color:var(--branco)}
-.desafio h2 em{color:var(--lime)}
+.desafio h2 em{color:var(--dourado)}
 .desafio-copy>p:not(.eyebrow):not(.desafio-note){margin:24px 0 32px;max-width:44ch;font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:var(--tinta-suave)}
 .desafio .button{min-height:56px;padding:16px 28px;font-size:16px;gap:10px}
 .desafio-note{margin-top:16px;font-size:13px;color:var(--tinta-suave)}
 .desafio-card{
   position:relative;display:flex;flex-direction:column;gap:18px;padding:clamp(28px,3vw,44px);
-  background:var(--cobalt);color:var(--branco);text-decoration:none;border-radius:2px;
+  background:var(--marinho);color:var(--branco);text-decoration:none;border-radius:2px;
   rotate:-2deg;transition:rotate var(--dur-2) var(--ease-out),translate var(--dur-2) var(--ease-out);
 }
 .desafio-card:hover{rotate:0deg;translate:0 -4px}
-.desafio-day{font-family:var(--display);font-weight:650;font-size:clamp(56px,7vw,112px);line-height:.9;letter-spacing:-.04em;color:var(--lime)}
+.desafio-day{font-family:var(--display);font-weight:650;font-size:clamp(56px,7vw,112px);line-height:.9;letter-spacing:-.04em;color:var(--dourado)}
 .desafio-line{font-family:var(--display);font-weight:600;font-size:clamp(22px,2vw,30px);line-height:1.15}
 .desafio-meter{display:block;height:8px;background:rgba(245,247,250,.25)}
-.desafio-meter span{display:block;height:100%;width:62%;background:var(--lime);transform-origin:0 50%;transform:scaleX(var(--mv,1))}
-.desafio-steps{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#EEF2FF}
-.desafio-steps span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--lime);vertical-align:middle}
+.desafio-meter span{display:block;height:100%;width:62%;background:var(--dourado);transform-origin:0 50%;transform:scaleX(var(--mv,1))}
+.desafio-steps{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#eef0f2}
+.desafio-steps span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--dourado);vertical-align:middle}
 @media(max-width:860px){
   .desafio-grid{grid-template-columns:minmax(0,1fr)}
   .desafio .button{width:100%}
@@ -360,3 +358,11 @@ footer a:hover{color:var(--lime)}
   .whatsapp-float{transition:opacity .25s ease,transform .25s ease,visibility 0s linear 0s}
   .hero-cta-visivel .whatsapp-float{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
 }
+
+/* A assinatura enviada pela marca é uma imagem única, sem reconstruir o lettering. */
+.site-header .brand img{width:auto;height:calc(var(--header-h) - 12px);max-width:145px;object-fit:contain;filter:none}
+footer .footer-brand img{width:148px;height:auto;max-width:100%;filter:none}
+.whatsapp-float,.whatsapp-float:hover{background:#19222d;color:var(--branco);border:1px solid var(--dourado)}
+.whatsapp-float svg{color:var(--dourado)}
+.priority-options button[aria-pressed="true"]{border-color:var(--dourado)}
+.guide-card{border-top-color:var(--dourado)}

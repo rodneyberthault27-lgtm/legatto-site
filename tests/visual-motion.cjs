@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { chromium } = require('C:/Users/rodne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..');
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
   const base = 'http://127.0.0.1:' + server.address().port;
   let browser;
   try {
-    browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+    browser = await chromium.launch({ executablePath: process.env.CHROME_EXECUTABLE || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined), headless: true });
     const shots = path.resolve(root, '../legatto-visual-qa');
     fs.mkdirSync(shots, { recursive: true });
     for (const width of [1920, 1440, 1024, 768, 390, 320]) {
@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
         const box = img.getBoundingClientRect();
         return { src: img.currentSrc, natural: img.naturalWidth / img.naturalHeight, rendered: box.width / box.height, loaded: img.naturalWidth > 0 };
       }));
-      assert.equal(photos.length, 6);
+      assert.equal(photos.length, 5);
       for (const photo of photos) {
         assert.ok(photo.loaded, 'Image loads: ' + photo.src);
         assert.ok(Math.abs(photo.natural - photo.rendered) < .015, 'Photo must retain full composition without cutting people: ' + width + ' ' + photo.src);
@@ -93,7 +93,7 @@ const server = http.createServer((req, res) => {
     assert.ok(await page.locator('.scroll-progress span').evaluate(el => el.getBoundingClientRect().width) > 1400, 'Progress must keep working after a live reduced-motion switch');
     await page.close();
     const service = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
-    await service.goto(base + '/dist/seguro-auto.html', { waitUntil: 'networkidle' });
+    await service.goto(base + '/dist/seguro-vida.html', { waitUntil: 'networkidle' });
     await service.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await service.waitForTimeout(100);
     assert.ok(await service.locator('.scroll-progress span').evaluate(el => el.getBoundingClientRect().width) > 1400, 'Service pages without native timeline CSS must use a working fallback');

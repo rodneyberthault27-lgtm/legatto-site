@@ -1,9 +1,9 @@
 const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');const http=require('node:http');
-const {chromium}=require('C:/Users/rodne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root=path.resolve(__dirname,'..');
 const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost');const file=path.resolve(root,'.'+(url.pathname==='/'?'/sobreviva.html':url.pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}fs.readFile(file,(err,data)=>{if(err){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'})[path.extname(file)]||'application/octet-stream');res.end(data);});});
 (async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;
-try{browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const page=await browser.newPage();const posts=[];page.on('request',req=>{if(req.method()==='POST')posts.push(req.url());});
+try{browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined),headless:true});const page=await browser.newPage();const posts=[];page.on('request',req=>{if(req.method()==='POST')posts.push(req.url());});
 await page.goto('http://127.0.0.1:'+server.address().port+'/sobreviva.html',{waitUntil:'networkidle'});
 await page.locator('[data-next]').click();await page.locator('[data-budget="1500"]').click();await page.locator('[data-next]').click();
 for(let step=0;step<3;step++)await page.locator('[data-next]').click();
