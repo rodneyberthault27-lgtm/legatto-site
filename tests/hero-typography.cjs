@@ -28,18 +28,18 @@ const server = http.createServer((req, res) => {
         const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = nodes.nextNode())) {
-          const start = node.textContent.indexOf('protegê-la.');
+          const start = node.textContent.indexOf('com você.');
           if (start < 0) continue;
           const range = document.createRange();
-          range.setStart(node, start); range.setEnd(node, start + 'protegê-la.'.length);
+          range.setStart(node, start); range.setEnd(node, start + 'com você.'.length);
           return [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top));
         }
         return [];
       });
-      assert.equal(new Set(lines).size, 1, 'The word protegê-la must stay together at width ' + width + ': ' + JSON.stringify(lines));
+      assert.equal(new Set(lines).size, 1, 'The word com você must stay together at width ' + width + ': ' + JSON.stringify(lines));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'No horizontal overflow at ' + width);
     }
-    console.log('PASS: protegê-la stays together without overflow at 14 responsive widths.');
+    console.log('PASS: com você stays together without overflow at 14 responsive widths.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

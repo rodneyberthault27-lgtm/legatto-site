@@ -21,17 +21,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261019-jornada">
   <link rel="stylesheet" href="instrumento.css?v=20261019-jornada">
-  <link rel="stylesheet" href="jornada.css?v=20261019-motion">
   <link rel="stylesheet" href="acabamento.css?v=20261204-assinatura">
   <link rel="stylesheet" href="identidade.css?v=20261204-marca">
-  <link rel="stylesheet" href="home.css?v=20261204-mobile">
+  <link rel="stylesheet" href="consultoria.css?v=20261204-editorial">
   <script src="script.js?v=20261204-marca" defer></script>
   <script src="assets/vendor/gsap-3.15.0.min.js" defer></script>
-  <script src="jornada.js?v=20261020-family" defer></script>
   <script src="acabamento.js?v=20261204-assinatura" defer></script>
-  <script src="scrollcraft.js?v=20261101-filme" defer></script>
-  <script src="hero.js?v=20261102-mobile" defer></script>
-  <script src="movimento.js?v=20261204-layout" defer></script>
+  <script src="consultoria.js?v=20261204-editorial" defer></script>
+  <noscript><style>[data-play]{display:none!important}@media(max-width:960px){.menu-toggle{display:none!important}.legatto-home .main-nav{position:static;display:flex;flex-direction:row;gap:12px;padding:6px 0;max-height:none;overflow:visible}.legatto-home .main-nav>a:not(.button){font-size:13px;padding:4px 0;border:0}.legatto-home .main-nav .button{display:none}.legatto-home .site-header{position:relative}.legatto-home .header-inner{height:auto;flex-wrap:wrap}}</style></noscript>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -169,104 +166,71 @@
     </div>
   </header>
   <main id="conteudo">
-    <section class="hero hero-film" id="inicio" aria-labelledby="hero-title" data-hero data-sc-act="scrub" data-sc-span="1.9" data-sc-dwell="0.2">
-      <div class="hero-film-stage" data-sc-stage>
-        <picture>
-          <source media="(max-width: 860px), (max-aspect-ratio: 1/1)" srcset="assets/hero-filme-poster-m.webp?v=20261204-marca" width="1080" height="1920">
-          <img class="sc-stage__poster hero-film-poster" src="assets/hero-filme-poster.webp?v=20261204-marca" width="1920" height="1080" alt="Pai, mãe e filha caminhando de mãos dadas, envolvidos por uma órbita dourada sobre um fundo azul-marinho" fetchpriority="high">
-        </picture>
-        <video class="hero-film-video" data-sc-scrub data-sc-src="assets/hero-filme.mp4?v=hd" data-sc-src-mobile="assets/hero-filme-m.mp4?v=20261204-marca" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title" class="hero-entrance"><span class="hero-line">Você constrói uma história.</span> <span class="hero-line">Nós ajudamos a <span class="keep-together hero-mark">protegê-la.</span></span></h1>
-          <p class="hero-description hero-entrance"><span class="desktop-copy">Vida, saúde e planejamento financeiro com um consultor que explica cada escolha antes de você decidir.</span><span class="mobile-copy">Vida, saúde e planejamento financeiro.</span></p>
-          <div class="hero-actions hero-entrance">
-            <a class="button button-gold" data-cta="hero-primario" data-whatsapp="Olá, gostaria de solicitar orientação sobre proteção para mim, minha família ou minha empresa." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Falar com um consultor</a>
-            <a class="hero-secondary" data-cta="hero-secundario" href="#solucoes">Conhecer soluções</a>
+    <section class="intro" id="inicio" aria-labelledby="hero-title">
+      <div class="container intro-grid">
+        <div class="intro-copy">
+          <p class="overline">Planejamento e proteção financeira</p>
+          <h1 id="hero-title">Proteja quem conta <em class="keep-together">com você.</em></h1>
+          <p class="intro-lede">Orientação para escolher seguro de vida, plano de saúde e proteção de renda.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" data-cta="hero-primario" data-whatsapp="Olá, quero conversar com a Legatto sobre proteção financeira." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Falar no WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="intro-secondary" data-cta="hero-secundario" href="#solucoes">Ver soluções <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="hero-note">Atendimento pelo WhatsApp, sem formulário.</p>
+          <p class="intro-proof"><a href="#sobre">Atendimento direto com Vagner Junior</a></p>
         </div>
-      </div>
+        <figure class="intro-image">
+          <img src="assets/legatto-familia-600.webp" srcset="assets/legatto-familia-600.webp 600w, assets/legatto-familia.webp 1200w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:1280px) 49vw, 620px" width="1200" height="800" alt="Pai ajudando a filha a se preparar para a escola" fetchpriority="high">
+        </figure>
       </div>
     </section>
-
-    <section class="protection-journey" aria-labelledby="journey-title">
+    <section class="audiences panel-space" id="solucoes" aria-labelledby="solutions-title">
       <div class="container">
-        <div class="journey-heading"><h2 id="journey-title">Por onde você quer começar?</h2></div>
-        <div class="journey-canvas">
-          <div class="journey-drawing" aria-hidden="true">
-          <div class="journey-trace"></div>
-          <svg class="journey-line" viewBox="0 0 1000 80" fill="none" focusable="false">
-            <path class="journey-track" d="M125 40H875"/>
-            <g class="journey-dot"><circle cx="125" cy="40" r="14"/><path d="m119 40 4 4 8-8"/></g>
-            <g class="journey-dot"><circle cx="375" cy="40" r="14"/><path d="m369 40 4 4 8-8"/></g>
-            <g class="journey-dot"><circle cx="625" cy="40" r="14"/><path d="m619 40 4 4 8-8"/></g>
-            <g class="journey-dot"><circle cx="875" cy="40" r="14"/><path d="m869 40 4 4 8-8"/></g>
-          </svg>
-          </div>
-          <div class="journey-areas">
-            <a href="seguro-vida.html"><span class="journey-link">Família <span aria-hidden="true">↗</span></span></a>
-            <a href="plano-saude.html"><span class="journey-link">Saúde <span aria-hidden="true">↗</span></span></a>
-            <a href="seguro-patrimonio.html"><span class="journey-link">Patrimônio <span aria-hidden="true">↗</span></span></a>
-            <a href="seguro-empresarial.html"><span class="journey-link">Empresa <span aria-hidden="true">↗</span></span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="solutions section-pad" id="solucoes" aria-labelledby="solutions-title">
-      <div class="container">
-        <div class="section-heading reveal"><h2 id="solutions-title"><span class="desktop-copy">Proteção para o que <em>importa</em></span><span class="mobile-copy">Soluções</span></h2><p>Conheça as soluções e veja quais fazem sentido para o seu momento.</p></div>
-        <div class="solutions-grid">
-          <article class="solution-card reveal" id="familia">
-            <figure><img src="assets/legatto-familia-600.webp" srcset="assets/legatto-familia-600.webp 600w, assets/legatto-familia.webp 1200w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc((100vw - 72px) / 2), 384px" width="1200" height="800" loading="lazy" alt="Pai ajudando a filha a se preparar para a escola" decoding="async"></figure>
-            <div class="solution-copy"><h3>Família e renda</h3><p>Para quem quer manter a rotina de quem ama, mesmo quando um imprevisto afeta a renda.</p><a class="service-details-link" data-cta="servico-detalhe" data-cta-id="familia" data-service-details data-service="familia" href="seguro-vida.html" aria-label="Ver detalhes: Família e renda"><span class="desktop-copy">Ver detalhes</span> <span aria-hidden="true">→</span></a></div>
+        <header class="panel-heading">
+          <p class="overline">Soluções</p>
+          <h2 id="solutions-title">O que você quer cuidar?</h2>
+          <p class="desktop-copy">Comece pela sua prioridade. Não precisa saber de antemão qual seguro contratar.</p>
+        </header>
+        <div class="audience-grid">
+          <article class="audience-card solution-card">
+            <header><span class="audience-number" aria-hidden="true">01</span><h3>Para você</h3></header>
+            <ul>
+              <li><a data-service-details data-service="saude" data-cta="servico-detalhe" data-cta-id="saude" id="saude" href="plano-saude.html">Plano de saúde <span aria-hidden="true">↗</span></a></li>
+              <li><a data-service-details data-service="profissao" data-cta="servico-detalhe" data-cta-id="profissao" id="profissao" href="seguro-profissional.html">Proteção de renda <span aria-hidden="true">↗</span></a></li>
+            </ul>
           </article>
-          <article class="solution-card reveal" id="saude">
-            <figure><img src="assets/legatto-saude-600.webp" srcset="assets/legatto-saude-600.webp 600w, assets/legatto-saude.webp 1200w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc((100vw - 72px) / 2), 384px" width="1200" height="800" loading="lazy" alt="Mulher conversando com uma médica em consultório" decoding="async"></figure>
-            <div class="solution-copy"><h3>Saúde e cuidado</h3><p>Escolher um plano vai além da mensalidade. A rede e as condições precisam atender à sua rotina.</p><a class="service-details-link" data-cta="servico-detalhe" data-cta-id="saude" data-service-details data-service="saude" href="plano-saude.html" aria-label="Ver detalhes: Saúde e cuidado"><span class="desktop-copy">Ver detalhes</span> <span aria-hidden="true">→</span></a></div>
+          <article class="audience-card solution-card">
+            <header><span class="audience-number" aria-hidden="true">02</span><h3>Para sua família</h3></header>
+            <ul>
+              <li><a data-service-details data-service="familia" data-cta="servico-detalhe" data-cta-id="familia" id="familia" href="seguro-vida.html">Seguro de vida <span aria-hidden="true">↗</span></a></li>
+              <li><a data-service-details data-service="patrimonio" data-cta="servico-detalhe" data-cta-id="patrimonio" id="patrimonio" href="seguro-patrimonio.html">Planejamento de legado <span aria-hidden="true">↗</span></a></li>
+            </ul>
           </article>
-          <article class="solution-card reveal" id="patrimonio">
-            <figure><img src="assets/legatto-patrimonio-600.webp" srcset="assets/legatto-patrimonio-600.webp 600w, assets/legatto-patrimonio.webp 1200w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc((100vw - 72px) / 2), 384px" width="1200" height="800" loading="lazy" alt="Casa contemporânea com jardim e uma árvore madura" decoding="async"></figure>
-            <div class="solution-copy"><h3>Patrimônio e legado</h3><p>O que levou tempo para construir merece um plano de proteção e de continuidade.</p><a class="service-details-link" data-cta="servico-detalhe" data-cta-id="patrimonio" data-service-details data-service="patrimonio" href="seguro-patrimonio.html" aria-label="Ver detalhes: Patrimônio e legado"><span class="desktop-copy">Ver detalhes</span> <span aria-hidden="true">→</span></a></div>
-          </article>
-          <article class="solution-card reveal" id="empresa">
-            <figure><img src="assets/legatto-empresa-600.webp" srcset="assets/legatto-empresa-600.webp 600w, assets/legatto-empresa.webp 1200w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc((100vw - 72px) / 2), 384px" width="1200" height="800" loading="lazy" alt="Empresária conversando com uma colega em seu ateliê de produção" decoding="async"></figure>
-            <div class="solution-copy"><h3>Empresas e pessoas</h3><p>Orientação em saúde e benefícios para quem faz a empresa acontecer.</p><a class="service-details-link" data-cta="servico-detalhe" data-cta-id="empresa" data-service-details data-service="empresa" href="seguro-empresarial.html" aria-label="Ver detalhes: Empresas e pessoas"><span class="desktop-copy">Ver detalhes</span> <span aria-hidden="true">→</span></a></div>
-          </article>
-          <article class="solution-card reveal" id="profissao">
-            <figure><img src="assets/legatto-profissao-600.webp" srcset="assets/legatto-profissao-600.webp 600w, assets/legatto-profissao.webp 1200w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc((100vw - 72px) / 2), 384px" width="1200" height="800" loading="lazy" alt="Arquiteta trabalhando em desenhos no seu escritório" decoding="async"></figure>
-            <div class="solution-copy"><h3>Profissão e futuro</h3><p>Para quem transforma conhecimento em renda e quer planejar com mais previsibilidade.</p><a class="service-details-link" data-cta="servico-detalhe" data-cta-id="profissao" data-service-details data-service="profissao" href="seguro-profissional.html" aria-label="Ver detalhes: Profissão e futuro"><span class="desktop-copy">Ver detalhes</span> <span aria-hidden="true">→</span></a></div>
+          <article class="audience-card solution-card">
+            <header><span class="audience-number" aria-hidden="true">03</span><h3>Para sua empresa</h3></header>
+            <ul><li><a data-service-details data-service="empresa" data-cta="servico-detalhe" data-cta-id="empresa" id="empresa" href="seguro-empresarial.html">Saúde e benefícios da equipe <span aria-hidden="true">↗</span></a></li></ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="method section-pad" id="como-funciona" aria-labelledby="method-title">
-      <div class="container method-grid">
-        <div class="section-heading reveal"><h2 id="method-title">Como funciona o atendimento</h2><p>Você não precisa chegar sabendo qual seguro contratar. Nosso trabalho é organizar essa escolha com você.</p></div>
-        <ol class="method-steps desktop-copy">
-          <li class="reveal"><div><h3>Entender sua realidade</h3><p>Ouvimos seus planos, responsabilidades e o que já está protegido. Cada história tem um ponto de partida.</p></div></li>
-          <li class="reveal"><div><h3>Organizar suas prioridades</h3><p>Identificamos necessidades, lacunas e pontos de atenção para dimensionar a proteção.</p></div></li>
-          <li class="reveal"><div><h3>Explicar as alternativas</h3><p>Apresentamos opções e esclarecemos coberturas, condições e custos para você decidir com mais segurança.</p></div></li>
-          <li class="reveal"><div><h3>Acompanhar o próximo capítulo</h3><p>Orientamos a contratação e as revisões quando a família, a profissão ou a empresa mudam.</p></div></li>
-        </ol>
-        <details class="home-disclosure mobile-copy">
-          <summary>Ver as 4 etapas <span aria-hidden="true">+</span></summary>
-          <ol><li>Ouvimos suas necessidades.</li><li>Organizamos suas prioridades.</li><li>Explicamos opções, condições e custos.</li><li>Acompanhamos a contratação e as revisões.</li></ol>
+    <section class="consultor panel-space" id="sobre" aria-labelledby="specialist-title">
+      <div class="container consultor-grid">
+        <figure class="consultor-photo"><img src="assets/vagner-junior-hero.webp" width="960" height="1080" loading="lazy" decoding="async" alt="Retrato de Vagner Junior"></figure>
+        <div class="consultor-copy">
+          <p class="overline">Quem atende você</p>
+          <h2 id="specialist-title">Vagner Junior</h2>
+          <p>Fundador da Legatto, com mais de 20 anos no mercado de seguros.</p>
+          <a class="inline-link" data-cta="servico-whatsapp" data-whatsapp="Olá, Vagner! Quero conhecer o atendimento da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Conversar com o Vagner <span aria-hidden="true">↗</span></a>
+        </div>
+        <details class="fold consultor-method" id="como-funciona">
+          <summary>Como funciona o atendimento <span aria-hidden="true">+</span></summary>
+          <ol><li><strong>Escutamos.</strong> Entendemos seu momento e o que você já tem protegido.</li><li><strong>Comparamos.</strong> Explicamos coberturas, custos e condições.</li><li><strong>Acompanhamos.</strong> Orientamos a contratação e futuras revisões.</li></ol>
         </details>
       </div>
     </section>
 
-    <section class="specialist section-pad" id="sobre" aria-labelledby="specialist-title">
-      <div class="container specialist-grid">
-        <figure class="specialist-photo reveal"><img src="assets/vagner-junior-hero.webp" width="960" height="1080" loading="lazy" alt="Vagner Junior, fundador da Legatto" decoding="async"><figcaption>Vagner Junior <span>Fundador da Legatto</span></figcaption></figure>
-        <div class="section-heading reveal"><h2 id="specialist-title"><span class="desktop-copy">Conheça quem orienta você</span><span class="mobile-copy">Vagner Junior</span></h2><p><span class="desktop-copy">Com mais de duas décadas de trajetória no mercado segurador, Vagner Junior criou a Legatto para aproximar o conhecimento técnico das decisões que fazem parte da vida.</span><span class="mobile-copy">Fundador da Legatto. Mais de 20 anos no mercado de seguros.</span></p><p class="desktop-copy">Isso significa ouvir antes de recomendar, explicar cada escolha e acompanhar as mudanças. A consultoria conecta seguros, saúde e planejamento ao que você deseja preservar.</p><blockquote class="desktop-copy">Protegendo histórias. Construindo legados.</blockquote><a class="text-link" data-cta="servico-whatsapp" data-whatsapp="Olá, quero conhecer o atendimento da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Conheça nosso atendimento</a></div>
-      </div>
-    </section>
-
-    <section class="market-brands section-pad" aria-labelledby="market-title">
-      <div class="container"><div class="section-heading reveal"><h2 id="market-title">Marcas de referência</h2><p>Comparamos rede, coberturas e condições de acordo com o seu perfil.</p></div>
+    <section class="market-brands panel-space" aria-labelledby="market-title">
+      <div class="container"><div class="section-heading reveal"><h2 id="market-title">Marcas de referência</h2></div>
       <div class="brand-groups reveal"><div><h3>Saúde</h3><div class="brand-grid">
       <div class="brand-card"><img class="official-logo" src="assets/brands/hapvida.png" width="160" height="48" loading="lazy" alt="" decoding="async"><span>Hapvida</span></div>
       <div class="brand-card"><img class="official-logo" src="assets/brands/bradesco-saude.png" width="160" height="48" loading="lazy" alt="" decoding="async"><span>Bradesco Saúde</span></div>
@@ -278,38 +242,45 @@
       <div class="brand-card"><img class="official-logo" src="assets/brands/porto.svg" width="160" height="48" loading="lazy" alt="" decoding="async"><span>Porto</span></div>
       <div class="brand-card"><img class="official-logo" src="assets/brands/bb-seguros.svg" width="160" height="48" loading="lazy" alt="" decoding="async"><span>BB Seguros</span></div>
       <div class="brand-card"><img class="official-logo" src="assets/brands/zurich-santander-web.png" width="160" height="48" loading="lazy" alt="" decoding="async"><span>Zurich Santander</span></div></div></div></div>
-      <p class="brands-disclaimer"><span class="desktop-copy">Marcas apresentadas como referências de mercado. A disponibilidade e as condições dependem da análise de cada caso; a presença nesta página não indica vínculo comercial específico.</span><span class="mobile-copy">Referências de mercado. Sem indicação de parceria; disponibilidade a confirmar.</span></p></div>
+      <p class="brands-disclaimer">A presença das marcas não indica vínculo comercial específico. Disponibilidade e condições sob consulta.</p></div>
     </section>
 
-    <section class="desafio section-pad" id="desafio" aria-labelledby="desafio-title">
-      <div class="container desafio-grid">
-        <div class="desafio-copy">
-          <p class="eyebrow"><span class="desktop-copy">Sobreviva ao Mês · uma experiência Legatto</span><span class="mobile-copy">Sobreviva ao Mês</span></p>
-          <h2 id="desafio-title"><span class="desktop-copy">Seu dinheiro sobreviveria a um <em>imprevisto?</em></span><span class="mobile-copy">Seu orçamento aguenta um imprevisto?</span></h2>
-          <p>Monte um orçamento e descubra como pequenas decisões fazem diferença quando surge um imprevisto.</p>
-          <a class="button button-gold" data-cta="desafio-home" href="sobreviva.html">Começar o desafio <span aria-hidden="true">↘</span></a>
-          <p class="desafio-note"><span class="desktop-copy">Leva menos de 1 minuto. Sem cadastro. Os valores do jogo são ilustrativos.</span><span class="mobile-copy">1 minuto · Sem cadastro · Valores ilustrativos</span></p>
+    <section class="explore panel-space" id="conteudo-editorial" aria-labelledby="editorial-title">
+      <div class="container">
+        <header class="panel-heading"><p class="overline">Conteúdos e ferramentas</p><h2 id="editorial-title">Explore no seu ritmo</h2></header>
+        <div class="explore-grid">
+          <article class="game-feature" id="desafio">
+            <p class="overline">Experiência interativa</p>
+            <h3>Sobreviva ao Mês</h3>
+            <p>Seu orçamento aguenta um imprevisto?</p>
+            <a class="button button-gold" data-cta="desafio-home" href="sobreviva.html">Jogar agora <span aria-hidden="true">↗</span></a>
+            <small>1 minuto · Sem cadastro · Valores ilustrativos</small>
+          </article>
+          <div class="explore-options">
+            <details class="fold">
+              <summary>Guias para escolher melhor <span aria-hidden="true">+</span></summary>
+              <ul class="guide-list">
+                <li><button type="button" data-guide="guia-familia">Família e renda <span aria-hidden="true">↗</span></button></li>
+                <li><button type="button" data-guide="guia-patrimonio">Patrimônio e legado <span aria-hidden="true">↗</span></button></li>
+                <li><button type="button" data-guide="guia-saude">Como comparar planos de saúde <span aria-hidden="true">↗</span></button></li>
+              </ul>
+            </details>
+            <details class="fold film-fold">
+              <summary>Ver o filme da Legatto <span aria-hidden="true">+</span></summary>
+              <div class="film-player" data-film>
+                <img src="assets/hero-filme-poster.webp" width="1920" height="1080" alt="Uma família caminha de mãos dadas, cercada por um traço dourado." loading="lazy">
+                <button type="button" class="button button-gold" data-play>Reproduzir filme <span aria-hidden="true">▶</span></button>
+                <noscript><a class="button button-gold" href="assets/hero-filme.mp4">Abrir o filme</a></noscript>
+                <video controls playsinline muted preload="none" aria-label="Filme ilustrativo da Legatto, sem fala" data-landscape="assets/hero-filme.mp4" data-portrait="assets/hero-filme-m.mp4" hidden></video>
+              </div>
+            </details>
+          </div>
         </div>
-        <a class="desafio-card" href="sobreviva.html" tabindex="-1" aria-hidden="true">
-          <span class="desafio-day">Dia 19</span>
-          <span class="desafio-line">Isso não estava no orçamento.</span>
-          <span class="desafio-meter"><span></span></span>
-          <span class="desafio-steps"><span>Monte seu mês</span><span>Enfrente o imprevisto</span><span>Veja seu índice</span></span>
-        </a>
       </div>
     </section>
 
-    <section class="editorial section-pad" id="conteudo-editorial" aria-labelledby="editorial-title">
-      <div class="container"><div class="section-heading reveal"><h2 id="editorial-title">Guias para decidir melhor</h2><p>Guias curtos para você chegar à próxima decisão sabendo o que perguntar.</p></div>
-      <div class="guides-grid">
-        <article class="guide-card reveal"><h3>O que sua renda mantém de pé?</h3><p>Da rotina da casa à escola dos filhos, entender os compromissos é o primeiro passo para planejar.</p><button class="text-link" type="button" data-guide="guia-familia">Ler o guia</button></article>
-        <article class="guide-card reveal"><h3>Sua proteção acompanhou suas conquistas?</h3><p>Novos bens, novos planos e mudanças na família podem pedir uma revisão do que já está contratado.</p><button class="text-link" type="button" data-guide="guia-patrimonio">Ler o guia</button></article>
-        <article class="guide-card reveal"><h3>Além do preço, o que comparar?</h3><p>Rede, abrangência e condições de uso ajudam a entender o plano que você está escolhendo.</p><button class="text-link" type="button" data-guide="guia-saude">Ler o guia</button></article>
-      </div></div>
-    </section>
-
-    <section class="faq section-pad" id="duvidas" aria-labelledby="faq-title">
-      <div class="container faq-grid"><div class="section-heading reveal"><h2 id="faq-title">Perguntas frequentes</h2><p>Aqui estão algumas dúvidas comuns. Se a sua for diferente, fale com a gente.</p><a class="text-link" data-cta="servico-whatsapp" data-whatsapp="Olá, tenho uma dúvida sobre as soluções da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a></div>
+    <section class="faq panel-space" id="duvidas" aria-labelledby="faq-title">
+      <div class="container faq-grid"><div class="section-heading reveal"><h2 id="faq-title">Perguntas frequentes</h2><a class="text-link" data-cta="servico-whatsapp" data-whatsapp="Olá, tenho uma dúvida sobre as soluções da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a></div>
       <div class="accordion reveal">
         <details><summary>Como começa o atendimento?<span aria-hidden="true">+</span></summary><p>Começa por uma conversa sobre seu momento, seus objetivos e o que você já tem contratado. A partir disso, definimos as informações necessárias e quais soluções vale analisar.</p></details>
         <details><summary>Preciso saber qual seguro quero contratar?<span aria-hidden="true">+</span></summary><p>Não. Você pode começar pelo que quer proteger: sua família, renda, patrimônio, saúde ou empresa. A consultoria ajuda a organizar as prioridades e explica as alternativas.</p></details>
@@ -322,14 +293,14 @@
       </div></div>
     </section>
 
-    <section class="priorities section-pad" id="prioridades" aria-labelledby="priorities-title">
+    <section class="priorities panel-space" id="prioridades" aria-labelledby="priorities-title">
       <div class="container priorities-grid">
-        <div class="section-heading reveal"><h2 id="priorities-title">Quer ajuda para começar?</h2><p><span class="desktop-copy">Selecione uma prioridade e veja como podemos iniciar a conversa. A escolha fica salva neste navegador; ao abrir o WhatsApp, você decide se quer enviar a mensagem.</span><span class="mobile-copy">Sua escolha fica neste navegador.</span></p></div>
-        <div class="priorities-panel reveal"><p class="priority-question">O que pede atenção hoje?</p><div class="priority-options" role="group" aria-label="Escolha uma prioridade"><button type="button" data-priority="familia" aria-pressed="false">Minha família e minha renda</button><button type="button" data-priority="patrimonio" aria-pressed="false">Meu patrimônio e legado</button><button type="button" data-priority="saude" aria-pressed="false">Minha saúde e meu cuidado</button><button type="button" data-priority="empresa" aria-pressed="false">Minha empresa e minha equipe</button></div><div class="priority-feedback"><p class="priority-result" id="priority-result" aria-live="polite">Sua escolha ajuda a dar contexto ao primeiro contato.</p><a class="button button-gold priority-link" id="priority-link" href="https://wa.me/5511971371823" target="_blank" rel="noopener">Conversar sobre minha prioridade</a></div></div>
+        <div class="section-heading reveal"><p class="overline">Primeiro contato</p><h2 id="priorities-title">Não sabe por onde começar?</h2><p class="desktop-copy">Escolha um assunto para abrir uma conversa com a Legatto.</p></div>
+        <div class="priorities-panel reveal"><p class="priority-question">O que pede atenção hoje?</p><div class="priority-options" role="group" aria-label="Escolha uma prioridade"><button type="button" data-priority="familia" aria-pressed="false">Família e renda</button><button type="button" data-priority="patrimonio" aria-pressed="false">Patrimônio e legado</button><button type="button" data-priority="saude" aria-pressed="false">Saúde</button><button type="button" data-priority="empresa" aria-pressed="false">Empresa</button></div><div class="priority-feedback"><p class="priority-result" id="priority-result" aria-live="polite">Sua escolha ajuda a dar contexto ao primeiro contato.</p><a class="button button-gold priority-link" id="priority-link" href="https://wa.me/5511971371823" target="_blank" rel="noopener">Conversar sobre minha prioridade</a></div></div>
       </div>
     </section>
 
-    <section class="final-cta section-pad" id="contato" aria-labelledby="contact-title"><div class="container contact-grid"><div class="reveal"><h2 id="contact-title">Vamos conversar?</h2><p class="desktop-copy">Ao abrir o WhatsApp, você conta sua necessidade. O consultor orienta quais informações serão necessárias e combina os próximos passos. Você decide quando enviar a mensagem.</p></div><div class="contact-action reveal"><a class="button button-gold" data-cta="cta-final" data-whatsapp="Olá, quero conversar com a Legatto sobre minhas prioridades de proteção." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Falar com um consultor no WhatsApp</a><span>+55 11 97137-1823</span><a class="contact-schedule" data-whatsapp="Olá, quero combinar um horário para conversar com um consultor da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Prefiro combinar um horário</a></div></div></section>
+    <section class="final-cta panel-space" id="contato" aria-labelledby="contact-title"><div class="container contact-grid"><div class="reveal"><h2 id="contact-title">Vamos conversar?</h2><p>Conte o que precisa. A gente ajuda você a decidir o próximo passo.</p></div><div class="contact-action reveal"><a class="button button-gold" data-cta="cta-final" data-whatsapp="Olá, quero conversar com a Legatto sobre minhas prioridades de proteção." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Falar com um consultor no WhatsApp</a><span>+55 11 97137-1823</span><a class="contact-schedule" data-whatsapp="Olá, quero combinar um horário para conversar com um consultor da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Prefiro combinar um horário</a></div></div></section>
   </main>
   <footer>
     <div class="container particle-word" data-state="idle"><img class="particle-label" src="assets/legatto-assinatura.webp" width="804" height="581" decoding="async" alt="LEGATTO, Planejamento e Proteção Financeira"><canvas class="particle-canvas" aria-hidden="true"></canvas></div>

@@ -1,0 +1,138 @@
+/* Identidade Legatto: fundo claro editorial e blocos de marca marinho/dourado. */
+.legatto-home {
+  --ink:#121d2a; --smoke:#475160; --ivory:#f7f5f0; --white:#fff;
+  --paper-line:#dcd9d0; --leg-gold:#cba66b; --brown:#62471f; --night:#111b2a;
+  --panel-gap:clamp(46px,6.2vw,88px);
+}
+.legatto-home .container { max-width:1180px; }
+.legatto-home .panel-space { padding-block:var(--panel-gap); }
+.legatto-home .overline {
+  color:var(--brown);font-size:12px;font-weight:650;letter-spacing:.12em;line-height:1.4;
+  text-transform:uppercase;margin:0 0 10px;
+}
+.legatto-home .panel-heading { margin-bottom:clamp(18px,3vw,32px); }
+.legatto-home .panel-heading p:not(.overline) { color:var(--smoke);margin-top:12px;font-size:17px; }
+.legatto-home main h2 { font-size:clamp(30px,4vw,51px);line-height:1.08;letter-spacing:-.04em; }
+.legatto-home .panel-heading h2 { text-wrap:balance; }
+.legatto-home .site-header .main-nav { gap:clamp(16px,2.4vw,36px); }
+.legatto-home .site-header .main-nav>a:not(.button) { font-size:15px; }
+.legatto-home .intro { background:var(--night);padding:clamp(32px,4.1vw,60px) 0;color:var(--white); }
+.legatto-home .intro-grid { display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center; }
+.legatto-home .intro .overline { color:#e1bd81; }
+.legatto-home .intro h1 { font-size:clamp(49px,6.1vw,92px);max-width:12ch;margin:0;line-height:.97;letter-spacing:-.065em; }
+.legatto-home .intro h1 em { color:#e7bf81; }
+.legatto-home .intro-lede { max-width:33ch;margin-top:20px;color:#e4e8ec;font-size:clamp(17px,1.6vw,22px);line-height:1.4; }
+.legatto-home .intro .hero-actions { display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:24px; }
+.legatto-home .intro .button { min-height:52px;gap:9px; }
+.legatto-home :is(.intro-secondary,.intro-proof a,.inline-link) { min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:550;text-underline-offset:4px; }
+.legatto-home .intro-secondary { color:var(--white); }
+.legatto-home .intro-proof { margin-top:9px;font-size:14px;color:#d5dce7; }
+.legatto-home .intro-image { position:relative;border:1px solid #ffffff2c;margin:0;padding:8px; }
+.legatto-home .intro-image img { width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 48%;display:block; }
+.legatto-home :is(.audiences,.consultor,.market-brands,.explore,.faq) { background:var(--ivory);color:var(--ink);color-scheme:light; }
+.legatto-home .audiences { padding-top:clamp(32px,4vw,52px); }
+.legatto-home .audience-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
+.legatto-home .audience-card { background:var(--white);border:1px solid var(--paper-line);border-top:3px solid var(--leg-gold);padding:22px;transition:border-color .2s; }
+.legatto-home .audience-card header { display:flex;align-items:center;gap:12px;margin-bottom:14px; }
+.legatto-home .audience-number { color:var(--brown);font-size:12px;letter-spacing:.08em; }
+.legatto-home .audience-card h3 { font-size:clamp(21px,2.4vw,31px);line-height:1.1;color:var(--ink); }
+.legatto-home :is(.audience-card,.guide-list) ul,.legatto-home .guide-list { list-style:none;padding:0;margin:0; }
+.legatto-home .audience-card a,.legatto-home .guide-list button {
+  min-height:47px;display:flex;align-items:center;justify-content:space-between;gap:9px;
+  border-top:1px solid var(--paper-line);color:inherit;text-decoration:none;font-size:16px;font-weight:550;
+}
+.legatto-home :is(.audience-card a,.guide-list button) span { color:var(--brown); }
+.legatto-home :is(.audience-card a,.guide-list button):hover { text-decoration:underline;text-underline-offset:4px; }
+.legatto-home .consultor { background:#eeeae1; }
+.legatto-home .consultor-grid { display:grid;grid-template-columns:minmax(100px,.55fr) minmax(0,.94fr) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,52px); }
+.legatto-home .consultor-photo { margin:0;overflow:hidden;border:1px solid #ffffff; }
+.legatto-home .consultor-photo img { width:100%;height:auto;display:block;aspect-ratio:1;object-fit:cover;object-position:50% 28%; }
+.legatto-home .consultor-copy p:not(.overline) { margin-top:9px;color:var(--smoke);line-height:1.4;font-size:17px; }
+.legatto-home .inline-link { margin-top:8px;color:#3b2913; }
+.legatto-home .fold { border-block:1px solid var(--paper-line); }
+.legatto-home .fold+.fold { border-top:0; }
+.legatto-home .fold summary { display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding-block:6px;cursor:pointer;list-style:none;font-weight:600; }
+.legatto-home .fold summary::-webkit-details-marker { display:none; }
+.legatto-home .fold summary span { color:var(--brown);font-size:22px; }
+.legatto-home .fold[open] summary span { transform:rotate(45deg); }
+.legatto-home .fold ol { padding:0 0 16px 20px;margin:0;color:var(--smoke);font-size:15px; }
+.legatto-home .fold li+li { margin-top:7px; }
+.legatto-home .market-brands .section-heading h2,.legatto-home .faq .section-heading h2 { color:var(--ink); }
+.legatto-home .market-brands .brand-groups { grid-template-columns:repeat(2,minmax(0,1fr));gap:24px; }
+.legatto-home .brand-groups h3 { color:var(--smoke);margin-bottom:12px; }
+.legatto-home .brand-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+.legatto-home .brand-card { border:1px solid var(--paper-line);background:var(--white);min-height:76px;min-width:0;padding:8px 4px;gap:5px; }
+.legatto-home .brand-card img.official-logo { width:90px;height:28px; }
+.legatto-home .brands-disclaimer { color:var(--smoke);margin-top:16px; }
+.legatto-home .explore { background:#eeeae1; }
+.legatto-home .explore-grid { display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:start; }
+.legatto-home .game-feature { background:var(--night);color:var(--white);padding:clamp(18px,3vw,32px);border-left:3px solid var(--leg-gold); }
+.legatto-home .game-feature .overline { color:#e7bf81; }
+.legatto-home .game-feature h3 { font-size:clamp(24px,3.2vw,38px);line-height:1.12; }
+.legatto-home .game-feature p:not(.overline) { margin-block:8px 12px; }
+.legatto-home .game-feature small { display:block;margin-top:8px;color:#d5dce7; }
+.legatto-home .explore-options { padding-inline:14px; }
+.legatto-home .guide-list { padding-bottom:12px; }
+.legatto-home .guide-list li+li { margin-top:0; }
+.legatto-home .guide-list button { width:100%;background:none;cursor:pointer;text-align:left; }
+.legatto-home .film-player { position:relative;background:var(--night);margin-bottom:14px; }
+.legatto-home .film-player img { width:100%;height:auto;display:block; }
+.legatto-home .film-player .button { position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);white-space:nowrap; }
+.legatto-home .film-player video { width:100%;max-height:62svh;display:block; }
+.legatto-home .film-player video[hidden],.legatto-home .film-playing :is(img,[data-play]) { display:none; }
+.legatto-home .film-player video.film-portrait { aspect-ratio:9/16; }
+.legatto-home .faq .accordion { border-color:var(--paper-line); }
+.legatto-home .faq .accordion details { border-color:var(--paper-line); }
+.legatto-home .faq .accordion summary { min-height:48px;padding-block:12px; }
+.legatto-home .faq .accordion p { color:var(--smoke); }
+.legatto-home .faq .text-link { color:var(--brown);border-color:var(--brown); }
+.legatto-home .priorities { background:var(--night); }
+.legatto-home .priorities .overline { color:#e7bf81; }
+.legatto-home .priority-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.legatto-home .priority-question { display:none; }
+.legatto-home .priority-feedback:not(:has(.priority-link.active)) { display:none; }
+.legatto-home .final-cta { background:#dfbd87;color:#201a12; }
+.legatto-home .final-cta :is(h2,p:not(.eyebrow),.contact-action>span,.contact-schedule) { color:#201a12; }
+.legatto-home .final-cta .button { background:var(--night);color:var(--white);border-color:var(--night); }
+.legatto-home .final-cta .button:hover { background:#263a51; }
+.legatto-home.contato-principal-visivel .whatsapp-float { visibility:hidden;pointer-events:none;opacity:0; }
+.legatto-home .whatsapp-float { width:52px;height:52px;min-height:52px;padding:0;justify-content:center; }
+.legatto-home .whatsapp-float>span { display:none; }
+@media(max-width:960px) {
+  .legatto-home .site-header .main-nav { gap:0; }
+  .legatto-home .consultor-grid { grid-template-columns:minmax(85px,.52fr) minmax(0,1fr); }
+  .legatto-home .consultor-method { grid-column:1/-1; }
+}
+@media(max-width:700px) {
+  .legatto-home { --panel-gap:34px; }
+  .legatto-home .desktop-copy,.legatto-home .intro-proof,.legatto-home .intro-secondary { display:none; }
+  .legatto-home .intro { padding-block:24px; }
+  .legatto-home .intro-grid { grid-template-columns:minmax(0,1fr);gap:17px; }
+  .legatto-home .intro h1 { font-size:clamp(38px,11vw,57px);max-width:14ch; }
+  .legatto-home .intro-lede { margin-top:10px;font-size:16px;max-width:31ch; }
+  .legatto-home .intro .hero-actions { justify-content:flex-start;margin-top:12px; }
+  .legatto-home .intro .intro-secondary { display:none; }
+  .legatto-home .intro .button { width:auto;min-height:46px;padding:8px 17px; }
+  .legatto-home .intro-image { padding:4px; }
+  .legatto-home .intro-image img { aspect-ratio:2.35;object-position:50% 12%; }
+  .legatto-home .panel-heading { margin-bottom:16px; }
+  .legatto-home .audience-grid { grid-template-columns:minmax(0,1fr);gap:9px; }
+  .legatto-home .audience-card { padding:10px 12px;border-top:1px solid var(--paper-line);border-left:3px solid var(--leg-gold); }
+  .legatto-home .audience-card header { margin-bottom:4px; }
+  .legatto-home .audience-card a { min-height:44px;font-size:15px; }
+  .legatto-home .consultor-grid { grid-template-columns:clamp(76px,24vw,110px) minmax(0,1fr);gap:14px; }
+  .legatto-home .consultor-copy .overline { margin-bottom:4px; }
+  .legatto-home .consultor-copy h2 { font-size:26px; }
+  .legatto-home .consultor-copy p:not(.overline) { font-size:15px; }
+  .legatto-home .consultor-copy .inline-link { font-size:14px;margin-top:0; }
+  .legatto-home .market-brands .brand-groups,.legatto-home .explore-grid { grid-template-columns:minmax(0,1fr);gap:14px; }
+  .legatto-home .explore-options { padding-inline:0; }
+  .legatto-home .faq-grid,.legatto-home .priorities-grid,.legatto-home .contact-grid { gap:16px; }
+  .legatto-home .faq .section-heading,.legatto-home .priorities .section-heading { margin:0; }
+  .legatto-home .priorities-panel { padding:12px; }
+  .legatto-home .priority-options button { min-height:50px;padding:6px 8px 6px 31px; }
+  .legatto-home .priority-options button::before { left:11px; }
+}
+/* Neutraliza a grade editorial antiga e mantém foco visível até no fundo claro. */
+.legatto-home .audience-grid .audience-card:nth-child(n) { grid-column:auto; }
+.legatto-home .audience-card:focus-within { outline:2px solid var(--brown);outline-offset:2px; }

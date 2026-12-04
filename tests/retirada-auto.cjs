@@ -41,7 +41,7 @@ const contrast=([foreground,background])=>{const a=luminance(foreground),b=lumin
       const links=await page.locator('[data-service-details]').evaluateAll(xs=>xs.map(x=>x.href));
       assert.equal(links.length,5);
       if(process.env.QA_SHOTS)await page.screenshot({path:path.join(process.env.QA_SHOTS,'home-'+width+'.png')});
-      const priority=page.getByRole('button',{name:'Minha família e minha renda'});
+      const priority=page.getByRole('button',{name:'Família e renda'});
       await priority.click();
       assert.equal(await priority.getAttribute('aria-pressed'),'true');
       const wa=new URL(await page.locator('#priority-link').getAttribute('href'));

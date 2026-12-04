@@ -105,21 +105,21 @@ const server = http.createServer((req, res) => {
     assert.equal(await heading.getAttribute('data-reveal-state'), 'complete', 'Section entrance must not repeat');
     await sections.close();
     console.log('PASS: subtle section entrance remains readable, settles and runs once.');
-    // The film hero (tests/hero-film.cjs covers its motion) keeps a complete static poster.
+    // The editorial hero keeps its image with reduced motion.
     for (const width of [1440, 768, 390, 320]) {
       const hero = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
       await hero.goto(base, { waitUntil: 'networkidle' });
-      assert.equal(await hero.locator('.hero-film-stage').count(), 1, 'Opening needs the composed film stage');
+      assert.equal(await hero.locator('.intro-grid').count(), 1, 'Opening needs the two-part introduction');
       assert.ok(await hero.locator('#hero-title').evaluate(el => parseFloat(getComputedStyle(el).fontSize)) >= 34, 'Hero typography should remain prominent');
-      assert.ok(await hero.locator('.hero-film-poster').evaluate(el => el.complete && el.naturalWidth > 0), 'Poster loads: ' + width);
+      assert.ok(await hero.locator('.intro-image img').evaluate(el => el.complete && el.naturalWidth > 0), 'Poster loads: ' + width);
       assert.equal(await hero.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       await hero.close();
     }
-    console.log('PASS: film hero poster, prominent type and no overflow across four widths.');
+    console.log('PASS: editorial image, prominent type and no overflow across four widths.');
     const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     await touch.goto(base, { waitUntil: 'networkidle' });
     const touchCard = touch.locator('.solution-card').first();
-    await touchCard.locator('figure').tap();
+    await touchCard.locator('h3').tap();
     assert.equal(await touchCard.evaluate(el => getComputedStyle(el, '::before').opacity), '0', 'Touch interaction must not activate mouse-follow illumination');
     await touch.close();
     const keyboard = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
@@ -137,7 +137,7 @@ const server = http.createServer((req, res) => {
     await staticPage.goto(base, { waitUntil: 'networkidle' });
     assert.equal(await staticPage.locator('.particle-label').evaluate(el => getComputedStyle(el).opacity), '1');
     assert.equal(await staticPage.locator('.particle-label').evaluate(img => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= img.parentElement.clientHeight), true);
-    assert.equal(await staticPage.locator('.hero-film-poster').evaluate(el => el.complete && el.naturalWidth > 0), true);
+    assert.equal(await staticPage.locator('.intro-image img').evaluate(el => el.complete && el.naturalWidth > 0), true);
     await staticPage.close();
     console.log('PASS: touch stays static, keyboard menu/FAQ work, and hero/footer remain useful without JavaScript.');
   } finally {
