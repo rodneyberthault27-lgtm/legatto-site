@@ -1,0 +1,77 @@
+/* Padrões da jornada Legatto: marinho para entrada/contato, fundo claro para leitura. */
+.site-page {
+  --ux-ink:#121d2a; --ux-text:#475160; --ux-paper:#f7f5f0; --ux-muted:#eeeae1;
+  --ux-edge:#d5d0c5; --ux-gold:#cba66b; --ux-link:#67471e; --ux-night:#111b2a;
+  --ux-space:clamp(36px,5.1vw,72px);
+}
+.site-page .container { max-width:1180px; }
+.site-page [id]:is(main,section,details,nav) { scroll-margin-top:4px; }
+.site-page .main-nav>a:focus-visible,.site-page .button:focus-visible { outline-offset:4px; }
+.site-page .audience-help { margin-top:14px; }
+.site-page .audience-help a { color:var(--ux-link);font-weight:600;text-underline-offset:4px;display:inline-flex;min-height:44px;align-items:center;gap:7px; }
+.site-page .priority-options button:focus-visible { outline-color:#efd495; }
+.service-page .section-pad { padding-block:var(--ux-space); }
+.service-page .service-hero { background:var(--ux-night);color:white; }
+.service-page .service-hero-grid { gap:clamp(18px,4vw,54px);align-items:center; }
+.service-page .service-hero .eyebrow { margin:8px 0; }
+.service-page .service-hero h1 { font-size:clamp(34px,4.7vw,66px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance;color:#fafbfc;margin:0; }
+.service-page .service-hero figure { border:1px solid #fff2;padding:6px;margin:0; }
+.service-page .service-hero figure img { display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain; }
+.service-page .service-intro { color:#e1e6ec;margin:14px 0 18px;max-width:47ch; }
+.service-page .service-note { color:#d4dde8;margin-top:10px; }
+.service-page .breadcrumb { min-height:44px;display:inline-flex;align-items:center; }
+.service-page [data-service-contact] { display:inline-flex;align-items:center;gap:8px;min-height:50px; }
+.service-page .service-index { background:#1b2a3c;color:#fff;border-bottom:1px solid #ffffff28; }
+.service-page .service-index .container { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px; }
+.service-page .service-index a { min-height:50px;padding:8px 4px;display:flex;align-items:center;text-decoration:none;text-underline-offset:4px;font-weight:550; }
+.service-page .service-index a:hover,.service-page .service-index a:focus-visible { text-decoration:underline; }
+.service-page :is(.service-audience,.service-scope,.service-faq,.related-services),.site-page.legal-page main,.site-page.error-page main { color:var(--ux-ink);background:var(--ux-paper);color-scheme:light; }
+.service-page :is(.service-audience,.related-services) { background:var(--ux-muted); }
+.service-page .service-audience-grid { display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:22px;align-items:center; }
+.service-page .service-audience p { color:var(--ux-text);font-size:18px;max-width:60ch; }
+.service-page main h2,.site-page.legal-page main h1,.site-page.error-page main h1 { font-size:clamp(30px,4.1vw,52px);line-height:1.1;letter-spacing:-.035em;color:inherit; }
+.service-page .section-heading { margin-bottom:20px; }
+.service-page .service-scope-grid { gap:12px; }
+.service-page .service-scope-grid article { padding:20px;border:1px solid var(--ux-edge);border-top:3px solid var(--ux-gold);background:#fff; }
+.service-page .service-scope-grid h3 { color:var(--ux-ink);font-size:21px;line-height:1.18;margin:9px 0; }
+.service-page .service-scope-grid p,.service-page .product-note,.service-page .service-faq .accordion p { color:var(--ux-text); }
+.service-page .service-scope-grid .step-number,.site-page.legal-page main .eyebrow,.site-page.error-page main .eyebrow { color:var(--ux-link); }
+.service-page .service-faq { border-top:1px solid var(--ux-edge); }
+.service-page .service-faq .section-heading { margin:0; }
+.service-page .service-faq .accordion,.service-page .service-faq .accordion details { border-color:var(--ux-edge); }
+.service-page .service-faq .accordion summary { color:var(--ux-ink);min-height:48px;padding-block:12px; }
+.service-page .service-faq .accordion summary span { color:var(--ux-link); }
+.service-page .service-contact { background:var(--ux-night);color:#fff; }
+.service-page .service-contact>div { align-items:start; }
+.service-page .service-contact p { color:#e5eaf0;margin-top:12px; }
+.service-page .service-prep { margin-top:13px;border-block:1px solid #ffffff40; }
+.service-page .service-prep summary { min-height:48px;padding-block:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none; }
+.service-page .service-prep summary::-webkit-details-marker { display:none; }
+.service-page .service-prep summary span { color:var(--ux-gold);font-size:19px; }
+.service-page .service-prep[open] summary span { transform:rotate(45deg); }
+.service-page .service-prep ul { padding:0 12px 14px 22px;color:#e1e6ec; }
+.service-page .contact-action>a:not(.button) { min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-align:center; }
+.service-page .related-services ul { list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:16px 0 0;padding:0; }
+.service-page .related-services a { display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:47px;border-top:1px solid var(--ux-edge);color:var(--ux-link);text-decoration:none; }
+.service-page .related-services a:hover { text-decoration:underline;text-underline-offset:4px; }
+.service-page.contato-principal-visivel .whatsapp-float { visibility:hidden;pointer-events:none;opacity:0; }
+.site-page.legal-page main p,.site-page.error-page main p { color:var(--ux-text); }
+.site-page.legal-page main h2 { margin-top:28px; }
+.site-page.legal-page main a.button,.site-page.error-page main a.button { margin-top:22px;min-height:48px; }
+@media(max-width:700px) {
+  .site-page { --ux-space:30px; }
+  .site-page .audience-help { margin-top:7px; }
+  .service-page .service-hero { padding-top:13px; }
+  .service-page .service-hero .service-hero-grid { gap:15px; }
+  .service-page .service-hero figure { aspect-ratio:2.32;overflow:hidden;padding:0; }
+  .service-page .service-hero figure img { aspect-ratio:2.32;object-fit:cover;object-position:50% 33%; }
+  .service-page .service-index .container { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .service-page .service-index a { min-height:44px; }
+  .service-page .service-audience-grid { grid-template-columns:minmax(0,1fr);gap:10px; }
+  .service-page .service-audience p { font-size:16px; }
+  .service-page .service-scope-grid { grid-template-columns:minmax(0,1fr); }
+  .service-page .service-scope-grid article { padding:13px 15px; }
+  .service-page .service-scope-grid h3 { margin:5px 0; }
+  .service-page .faq-grid,.service-page .contact-grid { gap:16px; }
+  .service-page .related-services ul { grid-template-columns:minmax(0,1fr); }
+}

@@ -87,3 +87,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* saldo negativo nos cartões de comparação */
 .compare-card strong.negative{color:#ff8a7d}
+
+/* Passos claros, retorno sem apagar a escolha e foco de teclado visível. */
+.game-shell .progress { display:grid;gap:3px;font-size:12px;color:var(--tinta-suave); }
+.game-shell progress { display:block;width:100%;min-width:57px;height:5px;accent-color:var(--gold); }
+.game-prev { display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:3px 0;border:0;background:none;color:var(--gold);font:inherit;cursor:pointer; }
+.game-prev:hover,.game-prev:focus-visible { text-decoration:underline;text-underline-offset:4px; }
+.game-shell .back { display:inline-flex;align-items:center;min-height:44px; }
+.game-shell .title[tabindex="-1"]:focus { outline:none; }
+.share-feedback { min-height:1.2em;font-size:14px;color:var(--tinta-suave); }
+@media(max-width:400px) {
+  .game-shell .topbar { gap:8px; }
+  .game-shell .topbar .brand img { width:92px; }
+  .game-shell .progress { font-size:11px; }
+}

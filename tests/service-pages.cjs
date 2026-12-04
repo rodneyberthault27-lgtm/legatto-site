@@ -29,7 +29,7 @@ const server=http.createServer((req,res)=>{
       for(const url of urls){
         const response=await page.goto(url,{waitUntil:'networkidle'});assert.equal(response.status(),200);
         assert.equal(await page.locator('h1').count(),1);
-        assert.ok(await page.locator('[data-service-contact]').isVisible(),'Contato específico deve estar visível');
+        assert.equal(await page.locator('[data-service-contact]:visible').count(),2,'Contatos específicos devem estar disponíveis no início e no final');
         const contact=new URL(await page.locator('[data-service-contact]').first().getAttribute('href'));
         assert.equal(contact.hostname,'wa.me');assert.equal(contact.pathname,'/5511971371823');assert.ok(contact.searchParams.get('text').length>20);
         await page.locator('.accordion summary').first().click();assert.ok(await page.locator('.accordion details[open]').isVisible());

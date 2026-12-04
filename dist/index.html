@@ -24,7 +24,8 @@
   <link rel="stylesheet" href="acabamento.css?v=20261204-assinatura">
   <link rel="stylesheet" href="identidade.css?v=20261204-marca">
   <link rel="stylesheet" href="consultoria.css?v=20261204-spacing">
-  <script src="script.js?v=20261204-marca" defer></script>
+  <link rel="stylesheet" href="ux.css?v=20261204-ux">
+  <script src="script.js?v=20261204-ux" defer></script>
   <script src="assets/vendor/gsap-3.15.0.min.js" defer></script>
   <script src="acabamento.js?v=20261204-assinatura" defer></script>
   <script src="consultoria.js?v=20261204-spacing" defer></script>
@@ -152,7 +153,7 @@
 }
   </script>
 </head>
-<body class="legatto-home">
+<body class="legatto-home site-page">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header class="site-header">
@@ -165,7 +166,7 @@
       </nav>
     </div>
   </header>
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <section class="intro" id="inicio" aria-labelledby="hero-title" data-intro-motion>
       <div class="intro-stage"><div class="container intro-grid">
         <div class="intro-copy">
@@ -219,6 +220,7 @@
             <ul><li><a data-service-details data-service="empresa" data-cta="servico-detalhe" data-cta-id="empresa" id="empresa" href="seguro-empresarial.html">Saúde e benefícios da equipe <span aria-hidden="true">↗</span></a></li></ul>
           </article>
         </div>
+        <p class="audience-help"><a href="#prioridades">Não sabe qual opção escolher? <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -304,7 +306,7 @@
 
     <section class="priorities panel-space" id="prioridades" aria-labelledby="priorities-title">
       <div class="container priorities-grid">
-        <div class="section-heading reveal"><p class="overline">Primeiro contato</p><h2 id="priorities-title">Não sabe por onde começar?</h2><p class="desktop-copy">Escolha um assunto para abrir uma conversa com a Legatto.</p></div>
+        <div class="section-heading reveal"><p class="overline">Primeiro contato</p><h2 id="priorities-title">Por onde começar?</h2><p>Escolha um assunto para preparar sua mensagem.</p></div>
         <div class="priorities-panel reveal"><p class="priority-question">O que pede atenção hoje?</p><div class="priority-options" role="group" aria-label="Escolha uma prioridade"><button type="button" data-priority="familia" aria-pressed="false">Família e renda</button><button type="button" data-priority="patrimonio" aria-pressed="false">Patrimônio e legado</button><button type="button" data-priority="saude" aria-pressed="false">Saúde</button><button type="button" data-priority="empresa" aria-pressed="false">Empresa</button></div><div class="priority-feedback"><p class="priority-result" id="priority-result" aria-live="polite">Sua escolha ajuda a dar contexto ao primeiro contato.</p><a class="button button-gold priority-link" id="priority-link" href="https://wa.me/5511971371823" target="_blank" rel="noopener">Conversar sobre minha prioridade</a></div></div>
       </div>
     </section>

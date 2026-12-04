@@ -15,7 +15,28 @@ menuButton.addEventListener('click', () => {
   navigation.classList.toggle('open', open);
   document.body.classList.toggle('menu-open', open);
 });
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  const wasOpen = menuButton.getAttribute('aria-expanded') === 'true';
+  closeMenu();
+  if (wasOpen && link.target === '_blank') menuButton.focus({ preventScroll:true });
+}));
+document.addEventListener('pointerdown', event => {
+  if (menuButton.getAttribute('aria-expanded') === 'true' && !event.target.closest('.site-header')) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (menuButton.getAttribute('aria-expanded') === 'true' && !event.target.closest('.site-header')) closeMenu();
+});
+// Um link interno transfere também o foco, sem impedir o salto nativo.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  const name = target.matches('details') ? 'summary' : 'h1,h2,h3';
+  const destination = target.id === 'conteudo' ? target : target.querySelector(name) || target;
+  if (!destination.matches('a,button,summary,[tabindex]')) destination.tabIndex = -1;
+  requestAnimationFrame(() => destination.focus({ preventScroll:true }));
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
     closeMenu();
@@ -29,6 +50,16 @@ window.matchMedia('(min-width: 961px)').addEventListener('change', event => {
 document.querySelectorAll('[data-whatsapp]').forEach(link => {
   link.href = 'https://wa.me/5511971371823?text=' + encodeURIComponent(link.dataset.whatsapp);
 });
+
+// Nas páginas internas, não repete o botão flutuante sobre um contato visível.
+if (document.body.classList.contains('service-page') && 'IntersectionObserver' in window) {
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
+    document.body.classList.toggle('contato-principal-visivel', visible.size > 0);
+  }, { threshold:.6 });
+  document.querySelectorAll('[data-service-contact]').forEach(link => observer.observe(link));
+}
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -124,7 +155,7 @@ document.querySelectorAll('[data-guide]').forEach(button => {
   var CHAVE = 'legatto:prioridade';
 
   function aplicarPrioridade(valor, comFoco) {
-    var botao = document.querySelector('[data-priority="' + valor + '"]');
+    var botao = Array.from(document.querySelectorAll('[data-priority]')).find(item => item.dataset.priority === valor);
     if (!botao) return false;
     botao.click();
     if (comFoco) botao.focus({ preventScroll: true });
