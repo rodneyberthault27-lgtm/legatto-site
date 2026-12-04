@@ -61,8 +61,10 @@ showMethodIfTarget();
     const progress = Math.min(1, Math.max(0, (stickyTop - top) / distance));
     opening.style.setProperty('--intro-progress', progress.toFixed(3));
     if (!Number.isFinite(clip.duration) || clip.seeking) return;
-    const next = first + progress * Math.max(0, clip.duration - first - .06);
-    if (Math.abs(next - last) < .035) return;
+    const goal = first + progress * Math.max(0, clip.duration - first - .06);
+    if (Math.abs(goal - last) < .035) return;
+    // Suaviza saltos grandes da roda; cada seek libera o próximo quadro.
+    const next = last < 0 || Math.abs(goal - last) < .09 ? goal : last + (goal - last) * .48;
     last = next;
     clip.currentTime = next;
   }

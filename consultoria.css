@@ -27,8 +27,6 @@
 .legatto-home :is(.intro-secondary,.intro-proof a,.inline-link) { min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:550;text-underline-offset:4px; }
 .legatto-home .intro-secondary { color:var(--white); }
 .legatto-home .intro-proof { margin-top:9px;font-size:14px;color:#d5dce7; }
-.legatto-home .intro-image { position:relative;border:1px solid #ffffff2c;margin:0;padding:8px; }
-.legatto-home .intro-image img { width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 48%;display:block; }
 .legatto-home :is(.audiences,.consultor,.market-brands,.explore,.faq) { background:var(--ivory);color:var(--ink);color-scheme:light; }
 .legatto-home .audiences { padding-top:clamp(32px,4vw,52px); }
 .legatto-home .audience-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
@@ -113,8 +111,6 @@
   .legatto-home .intro .hero-actions { justify-content:flex-start;margin-top:12px; }
   .legatto-home .intro .intro-secondary { display:none; }
   .legatto-home .intro .button { width:auto;min-height:46px;padding:8px 17px; }
-  .legatto-home .intro-image { padding:4px; }
-  .legatto-home .intro-image img { aspect-ratio:2.35;object-position:50% 12%; }
   .legatto-home .panel-heading { margin-bottom:16px; }
   .legatto-home .audience-grid { grid-template-columns:minmax(0,1fr);gap:9px; }
   .legatto-home .audience-card { padding:10px 12px;border-top:1px solid var(--paper-line);border-left:3px solid var(--leg-gold); }
@@ -137,33 +133,67 @@
 .legatto-home .audience-grid .audience-card:nth-child(n) { grid-column:auto; }
 .legatto-home .audience-card:focus-within { outline:2px solid var(--brown);outline-offset:2px; }
 
-/* O filme acompanha a mão de quem rola; o texto permanece à parte. */
-.legatto-home .intro { padding:0; }
-.legatto-home .intro-stage { padding-block:clamp(32px,4.1vw,60px);background:var(--night); }
-.legatto-home .intro-runway { display:none; }
-.legatto-home .intro-motion-on .intro-stage { position:sticky;top:var(--header-h); }
-.legatto-home .intro-motion-on .intro-runway { display:block;height:clamp(200px,34svh,350px); }
-.legatto-home .intro-screen { position:relative;isolation:isolate;overflow:hidden;background:#17283d; }
-.legatto-home .intro-screen img,.legatto-home .intro-screen video { width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;display:block; }
-.legatto-home .intro-screen video { position:absolute;inset:0;height:100%;visibility:hidden; }
-.legatto-home .intro-motion-frame video { visibility:visible; }
-.legatto-home .intro-skip { display:none; }
-.legatto-home .intro-motion-on .intro-skip {
-  position:absolute;right:7px;bottom:7px;z-index:2;min-height:44px;padding:5px 11px;
-  display:flex;align-items:center;gap:6px;color:#fff;background:#0a0e15f5;border:1px solid #ffffff60;
-  font-size:12px;text-decoration:none;
+/* A cena faz parte do fundo, sem borda nem controles sobre os personagens. */
+.legatto-home .intro {
+  padding:0;
+  background:#101a28;
+}
+.legatto-home .intro-stage {
+  padding-block:clamp(26px,3vw,44px);
+  background:radial-gradient(ellipse at 75% 44%,#1b2b3d 0, #152334 38%, #101a28 75%);
+}
+.legatto-home .intro-grid { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(18px,3vw,40px); }
+.legatto-home .intro-image { margin:0;position:relative;border:0;padding:0;min-width:0; }
+.legatto-home .intro-screen {
+  position:relative;isolation:isolate;aspect-ratio:1.38;
+  display:grid;place-items:center;background:transparent;
+}
+.legatto-home .intro-art {
+  height:100%;max-width:100%;aspect-ratio:760/714;position:relative;
+  -webkit-mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,#000 60%,#000e 69%,#0007 81%,transparent 90%);
+  mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,#000 60%,#000e 69%,#0007 81%,transparent 90%);
+}
+.legatto-home .intro-art picture,.legatto-home .intro-art video { position:absolute;inset:0;display:block;width:100%;height:100%; }
+.legatto-home .intro-art img { display:block;width:100%;height:100%;object-fit:contain; }
+.legatto-home .intro-art video { object-fit:contain;opacity:0;transition:opacity 150ms ease-out; }
+.legatto-home .intro-motion-frame .intro-art video { opacity:1; }
+.legatto-home .intro-film-caption { display:none; }
+.legatto-home .intro-motion-on .intro-film-caption {
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-size:12px;color:#ccd4de;
+}
+.legatto-home .intro-scroll-cue { display:inline-flex;align-items:center;gap:9px; }
+.legatto-home .intro-progress { display:block;position:relative;width:28px;height:1px;background:#cba66b50; }
+.legatto-home .intro-progress::after {
+  position:absolute;content:"";inset:0;background:var(--leg-gold);
+  transform:scaleX(var(--intro-progress,0));transform-origin:left;
+}
+.legatto-home .intro-skip {
+  display:inline-flex;min-height:44px;align-items:center;gap:7px;
+  color:#eef1f5;text-decoration:none;text-underline-offset:4px;
 }
 .legatto-home .intro-skip:hover,.legatto-home .intro-skip:focus-visible { text-decoration:underline; }
-.legatto-home .intro-progress { position:absolute;inset:auto 0 0;height:3px;background:var(--leg-gold);transform:scaleX(var(--intro-progress,0));transform-origin:left; }
+.legatto-home .intro-runway { display:none; }
+.legatto-home .intro-motion-on .intro-stage { position:sticky;top:var(--header-h); }
+.legatto-home .intro-motion-on .intro-runway { display:block;height:clamp(165px,29svh,285px); }
 @media(max-width:700px) {
-  .legatto-home .intro-stage { padding-block:22px; }
-  .legatto-home .intro-motion-on .intro-runway { height:clamp(145px,23svh,220px); }
-  .legatto-home .intro-screen :is(img,video) { aspect-ratio:1.86; }
+  .legatto-home .intro-stage {
+    padding-block:20px 10px;
+    background:radial-gradient(ellipse at 52% 72%,#1b2b3d 1%, #152334 41%, #101a28 78%);
+  }
+  .legatto-home .intro-grid { grid-template-columns:minmax(0,1fr);gap:8px; }
+  .legatto-home .intro-image { margin-inline:-12px; }
+  .legatto-home .intro-screen { aspect-ratio:1.83; }
+  .legatto-home .intro-art { aspect-ratio:640/438; }
+  .legatto-home .intro-film-caption { padding-inline:12px; }
+  .legatto-home .intro-motion-on .intro-runway { height:clamp(115px,18svh,165px); }
 }
 @media(max-height:610px) {
   .legatto-home .intro-motion-on .intro-stage { position:relative;top:auto; }
   .legatto-home .intro-motion-on .intro-runway { display:none; }
 }
-
+@media(prefers-reduced-motion:reduce) {
+  .legatto-home .intro-art video { transition:none; }
+}
 .legatto-home .intro-motion-on.intro-motion-flow .intro-stage { position:relative;top:auto; }
 .legatto-home .intro-motion-on.intro-motion-flow .intro-runway { display:none; }

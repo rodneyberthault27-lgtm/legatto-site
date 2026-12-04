@@ -17,6 +17,10 @@ const shot=process.env.MOTION_SHOTS;
       await page.goto(base);
       await page.locator('.intro-motion-frame').waitFor({timeout:15000});
       const query='[data-intro-motion] video';
+      assert.equal(await page.locator('.intro-image').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+      assert.match(await page.locator('.intro-art').evaluate(el=>getComputedStyle(el).maskImage),/radial-gradient/);
+      assert.ok(await page.locator('.intro-skip').evaluate(el=>!el.closest('.intro-screen')));
+
       const cta=page.locator('[data-cta=hero-primario]');
       const location=await cta.boundingBox();
       assert.ok(location.y+location.height<height);
