@@ -64,7 +64,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
         assert.ok(await page.locator('#guia-familia[open]').isVisible());
         await page.keyboard.press('Escape');
         await page.waitForFunction(()=>!document.querySelector('#guia-familia').open);
-        await page.locator('.audience-services summary').nth(1).click();
+        await page.locator('.audience-services summary').filter({hasText:'Ver opções de proteção familiar'}).click();
         await page.getByRole('link',{name:'Seguro de vida',exact:true}).click();
         assert.ok(new URL(page.url()).pathname.endsWith('/seguro-vida.html'));
       }

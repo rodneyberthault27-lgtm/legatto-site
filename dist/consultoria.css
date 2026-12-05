@@ -229,3 +229,7 @@
 .legatto-home .intro [data-cta=hero-primario] { inline-size:250px;max-inline-size:100%;padding-inline:12px;font-size:15px;line-height:1.3;flex-wrap:nowrap; }
 .legatto-home .intro [data-hero-contact-label] { white-space:nowrap; }
 @media(max-width:290px) { .legatto-home .intro [data-hero-contact-label] { white-space:normal; } }
+
+.legatto-home .audience-direct-links { margin:0; padding:0; list-style:none; }
+.legatto-home .audience-direct-links a { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:44px; color:#553c1c; font-size:15px; line-height:1.3; }
+.legatto-home .audience-direct-links a:focus-visible { outline:2px solid #775321; outline-offset:2px; }

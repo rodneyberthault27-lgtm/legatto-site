@@ -54,6 +54,16 @@ const server=http.createServer((req,res)=>{
         const box=await float.boundingBox();
         assert.ok(box&&box.y>0&&box.y+box.height<=830&&box.x+box.width<=width);
       }
+      const compare = page.getByRole('link',{name:'Comparar planos de saúde'});
+      assert.equal(await compare.isVisible(),true);
+      assert.match(await page.locator('.consultor-first').innerText(),/sem precisar enviar documentos/);
+      await compare.focus();
+      assert.ok(await compare.evaluate(el=>el===document.activeElement));
+      await page.keyboard.press('Enter');
+      await page.waitForURL('**/plano-saude.html');
+      assert.equal(await page.locator('#primeiro-plano').isVisible(),true);
+      assert.equal(await page.locator('#revisar-plano').isVisible(),true);
+      await page.goBack();
       assert.deepEqual(errors,[]);
       if(process.env.LEG_SHOTS&&[390,1440].includes(width)){
         await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
@@ -72,6 +82,7 @@ const server=http.createServer((req,res)=>{
     await plain.goto(base);
     assert.equal(await plain.locator('[data-scene-controls]').isVisible(),false);
     assert.equal(await plain.locator('.intro-image img:visible').count(),1);
+    assert.ok(await plain.getByRole('link',{name:'Comparar planos de saúde'}).isVisible());
     for(const f of ['plano-saude.html','privacidade.html','sobreviva.html']){
       await plain.goto(new URL(f,base).href);
       const float=plain.getByRole('link',{name:'Vamos conversar no WhatsApp com a Legatto'});
