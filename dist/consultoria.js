@@ -16,23 +16,6 @@ play.addEventListener('click', () => {
 });
 filmFold.addEventListener('toggle', () => { if (!filmFold.open) film.pause(); });
 
-const float = document.querySelector('.whatsapp-float');
-const guardedContacts = document.querySelectorAll('[data-cta="hero-primario"], [data-cta="cta-final"]');
-if (float && 'IntersectionObserver' in window) {
-  const visible = new Set();
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
-    document.body.classList.toggle('contato-principal-visivel', visible.size > 0);
-  }, { threshold: .45 });
-  guardedContacts.forEach(link => observer.observe(link));
-  const faq = document.querySelector('#duvidas .accordion');
-  if (faq) {
-    const faqObserver = new IntersectionObserver(([entry]) => {
-      document.body.classList.toggle('lendo-duvidas', entry.isIntersecting);
-    });
-    faqObserver.observe(faq);
-  }
-}
 const method = document.querySelector('#como-funciona');
 const onDesktop = matchMedia('(min-width: 961px)');
 function showMethodIfTarget() { if (location.hash === '#como-funciona') method.open = true; }
@@ -51,8 +34,8 @@ if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
 // A imagem acompanha apenas a rolagem natural, sem fixar a página nem buscar quadros de vídeo.
 (() => {
   const opening = document.querySelector('[data-intro-motion]');
-  const image = opening?.querySelector('.intro-screen img');
-  if (!image) return;
+  const images = Array.from(opening?.querySelectorAll('[data-scene]') || []);
+  if (!images.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const dataSaver = navigator.connection?.saveData === true;
   const staticPreview = new URLSearchParams(location.search).get('reduce') === '1';
@@ -66,15 +49,16 @@ if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
     const progress = Math.max(0, Math.min(1, window.scrollY / maxTravel));
     if (progress === previous) return;
     previous = progress;
-    image.style.transform = 'translate3d(0,' + (progress * distance).toFixed(2)
+    const transform = 'translate3d(0,' + (progress * distance).toFixed(2)
       + 'px,0) scale(' + (1 + progress * .022).toFixed(4) + ')';
+    images.forEach(image => image.style.transform = transform);
   }
   function queue() {
     if (!queued) queued = requestAnimationFrame(paint);
   }
   function measure() {
     maxTravel = Math.max(1, opening.offsetHeight);
-    distance = Math.min(56, maxTravel * .105);
+    distance = Math.min(innerWidth <= 700 ? 10 : 56, maxTravel * .105);
     previous = -1;
     queue();
   }
@@ -84,7 +68,7 @@ if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
     if (queued) cancelAnimationFrame(queued);
     queued = 0;
     if (reduced.matches || dataSaver || staticPreview) {
-      image.style.removeProperty('transform');
+      images.forEach(image => image.style.removeProperty('transform'));
       return;
     }
     addEventListener('scroll', queue, { passive: true });
@@ -93,4 +77,65 @@ if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
   }
   reduced.addEventListener('change', configure);
   configure();
+})();
+
+(() => {
+  const intro = document.querySelector('[data-intro-motion]');
+  const slides = [...intro.querySelectorAll('[data-scene]')];
+  const controls = intro.querySelector('[data-scene-controls]');
+  const label = controls.querySelector('output');
+  const topics = ['Família','Saúde','Renda','Equipe'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = new URLSearchParams(location.search).get('reduce') === '1';
+  let active = 0, desired = 0, revision = 0;
+  async function go(step) {
+    desired = (desired + step + slides.length) % slides.length;
+    const target = desired, current = ++revision;
+    if (target === active) return;
+    const next = slides[target];
+    if (!next.hasAttribute('src')) {
+      next.srcset = next.dataset.srcset;
+      next.src = next.dataset.src;
+    }
+    try { await next.decode(); } catch {
+      if (revision === current) {
+        desired = active;
+        label.textContent = 'Imagem indisponível';
+      }
+      return;
+    }
+    if (revision !== current) return;
+    slides[active].hidden = true;
+    next.hidden = false;
+    if (!reduce.matches && !still && next.animate) next.animate([{opacity:.25},{opacity:1}],{duration:360,easing:'ease-out'});
+    active = target;
+    label.textContent = topics[active] + ' · ' + (active + 1) + '/' + slides.length;
+  }
+  controls.querySelectorAll('[data-scene-step]').forEach(button => {
+    button.addEventListener('click', () => go(Number(button.dataset.sceneStep)));
+  });
+  controls.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    go(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  let touch;
+  const picture = intro.querySelector('.intro-image');
+  picture.addEventListener('touchstart', event => { touch = event.touches.length === 1 ? event.touches[0] : null; },{passive:true});
+  picture.addEventListener('touchend', event => {
+    if (!touch) return;
+    const end = event.changedTouches[0], dx = end.clientX-touch.clientX, dy = end.clientY-touch.clientY;
+    if (Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.35) go(dx<0?1:-1);
+    touch = null;
+  },{passive:true});
+  picture.addEventListener('touchcancel', () => { touch=null; },{passive:true});
+  controls.hidden = false;
+  const glimpse = document.querySelector('[data-glimpse]');
+  if (!glimpse || !('IntersectionObserver' in window) || reduce.matches || still) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    if (!reduce.matches) glimpse.classList.add('glimpse-play');
+    observer.disconnect();
+  },{threshold:.4});
+  observer.observe(glimpse);
 })();

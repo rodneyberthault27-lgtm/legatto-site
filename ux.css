@@ -54,7 +54,6 @@
 .service-page .related-services ul { list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:16px 0 0;padding:0; }
 .service-page .related-services a { display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:47px;border-top:1px solid var(--ux-edge);color:var(--ux-link);text-decoration:none; }
 .service-page .related-services a:hover { text-decoration:underline;text-underline-offset:4px; }
-.service-page.contato-principal-visivel .whatsapp-float { visibility:hidden;pointer-events:none;opacity:0; }
 .site-page.legal-page main p,.site-page.error-page main p { color:var(--ux-text); }
 .site-page.legal-page main h2 { margin-top:28px; }
 .site-page.legal-page main a.button,.site-page.error-page main a.button { margin-top:22px;min-height:48px; }

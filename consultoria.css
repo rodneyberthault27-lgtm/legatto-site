@@ -93,9 +93,6 @@
 .legatto-home .final-cta :is(h2,p:not(.eyebrow),.contact-action>span,.contact-schedule) { color:#201a12; }
 .legatto-home .final-cta .button { background:var(--night);color:var(--white);border-color:var(--night); }
 .legatto-home .final-cta .button:hover { background:#263a51; }
-.legatto-home:is(.contato-principal-visivel,.lendo-duvidas) .whatsapp-float { visibility:hidden;pointer-events:none;opacity:0; }
-.legatto-home .whatsapp-float { width:52px;height:52px;min-height:52px;padding:0;justify-content:center; }
-.legatto-home .whatsapp-float>span { display:none; }
 @media(max-width:960px) {
   .legatto-home .site-header .main-nav { gap:0; }
   .legatto-home .consultor-grid { grid-template-columns:minmax(85px,.52fr) minmax(0,1fr); }

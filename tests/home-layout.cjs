@@ -42,14 +42,15 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       const cta = page.locator('[data-cta=hero-primario]');
       assert.ok(await cta.evaluate(el=>el.getBoundingClientRect().bottom<innerHeight));
       assert.equal(new URL(await cta.getAttribute('href')).hostname,'wa.me');
-      await page.locator('.whatsapp-float').waitFor({state:'hidden',timeout:8000});
+      assert.equal(await page.locator('.whatsapp-float').isVisible(), true);
+      assert.match(await page.locator('.whatsapp-float').innerText(),/Vamos conversar/);
       assert.ok(await page.locator('#sobre').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
       const mobile = width<=700;
       const columns=await page.locator('.audience-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
       assert.equal(columns,mobile?1:3);
       assert.equal(await page.locator('#como-funciona').evaluate(el=>el.open),width>=961);
       if(mobile){
-        assert.ok((await page.locator('main').innerText()).trim().split(/\s+/).length < 360);
+        assert.ok((await page.locator('main').innerText()).trim().split(/\s+/).length < 390);
         assert.equal(await page.locator('.intro-secondary').isVisible(),false);
         const toggle=page.locator('.menu-toggle');
         await toggle.click();
