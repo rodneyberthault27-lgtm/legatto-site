@@ -11,7 +11,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       const errors = [];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base,{waitUntil:'load'});
-      assert.equal(await page.locator('main>section[id]').evaluateAll(xs=>xs.map(x=>x.id).join(',')),'inicio,sobre,solucoes,conteudo-editorial,duvidas,prioridades,contato');
+      assert.equal(await page.locator('main>section[id]').evaluateAll(xs=>xs.map(x=>x.id).join(',')),'inicio,sobre,solucoes,prioridades,duvidas,exemplos,conteudo-editorial,contato');
       assert.deepEqual(await page.locator('.audience-card h3').allTextContents(),['Quero rever meu plano ou proteger minha renda','Minha família depende da minha renda','Quero cuidar da saúde da minha equipe']);
       assert.equal(await page.locator('[data-service-details]').count(),5);
       assert.match(await page.locator('#sobre').innerText(),/Na primeira conversa/);
@@ -50,7 +50,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       assert.equal(columns,mobile?1:3);
       assert.equal(await page.locator('#como-funciona').evaluate(el=>el.open),width>=961);
       if(mobile){
-        assert.ok((await page.locator('main').innerText()).trim().split(/\s+/).length < 390);
+        assert.ok((await page.locator('main').innerText()).trim().split(/\s+/).length < 460);
         assert.equal(await page.locator('.intro-secondary').isVisible(),false);
         const toggle=page.locator('.menu-toggle');
         await toggle.click();

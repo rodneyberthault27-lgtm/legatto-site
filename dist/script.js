@@ -111,10 +111,11 @@ document.querySelectorAll('.accordion details').forEach(detail => {
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 const priorityCopy = {
-  familia: { text: 'Vamos entender quem depende da sua renda, quais compromissos precisam continuar e o que você já tem protegido.', message: 'Olá, quero conversar sobre proteção financeira para minha família e minha renda.' },
-  patrimonio: { text: 'Vamos conversar sobre seu patrimônio, seus objetivos de continuidade e as mudanças que podem pedir uma revisão.', message: 'Olá, quero conversar sobre proteção do meu patrimônio e planejamento sucessório.' },
-  saude: { text: 'Vamos avaliar sua região, a rede que faz parte da sua rotina e as condições de um plano que atenda às suas necessidades.', message: 'Olá, quero conversar sobre plano ou seguro de saúde para minha família.' },
-  empresa: { text: 'Vamos conhecer o perfil da equipe e as prioridades de saúde e benefícios.', message: 'Olá, quero conversar sobre saúde e benefícios para minha equipe.' }
+  familia: { text: 'Liste quem depende da sua renda e quais despesas precisariam continuar se algo mudasse.', page: 'seguro-vida.html', label: 'Ver proteção para minha família', message: 'Olá, quero conversar sobre proteção financeira para minha família e minha renda.' },
+  renda: { text: 'Liste as despesas essenciais e quanto tempo sua reserva cobriria se você ficasse sem trabalhar.', page: 'seguro-profissional.html', label: 'Ver proteção de renda', message: 'Olá, quero conversar sobre proteção de renda.' },
+  patrimonio: { text: 'Comece pelas pessoas e pelos bens que você quer proteger. Anote o que mudou desde o último planejamento.', page: 'seguro-patrimonio.html', label: 'Ver como planejar meu legado', message: 'Olá, quero conversar sobre proteção do meu patrimônio e planejamento sucessório.' },
+  saude: { text: 'Anote a sua cidade e os médicos, hospitais ou laboratórios que você quer manter. Compare rede, carência e coparticipação.', page: 'plano-saude.html', label: 'Comparar planos de saúde', message: 'Olá, quero conversar sobre plano ou seguro de saúde para minha família.' },
+  empresa: { text: 'Mapeie onde sua equipe precisa de atendimento e quanto a empresa pretende investir. Compare a rede e as condições de adesão.', page: 'seguro-empresarial.html', label: 'Ver benefícios para minha equipe', message: 'Olá, quero conversar sobre saúde e benefícios para minha equipe.' }
 };
 document.querySelectorAll('[data-priority]').forEach(button => {
   button.addEventListener('click', () => {
@@ -122,6 +123,10 @@ document.querySelectorAll('[data-priority]').forEach(button => {
     document.querySelectorAll('[data-priority]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     document.querySelector('#priority-result').textContent = choice.text;
     const link = document.querySelector('#priority-link');
+    const guide = document.querySelector('#priority-guide');
+    guide.href = choice.page;
+    guide.textContent = choice.label;
+    document.querySelector('#priority-feedback').hidden = false;
     link.href = 'https://wa.me/5511971371823?text=' + encodeURIComponent(choice.message);
     link.classList.add('active');
   });

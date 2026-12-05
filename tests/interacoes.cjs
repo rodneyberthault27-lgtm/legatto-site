@@ -54,7 +54,19 @@ const server=http.createServer((req,res)=>{
         const box=await float.boundingBox();
         assert.ok(box&&box.y>0&&box.y+box.height<=830&&box.x+box.width<=width);
       }
-      const compare = page.getByRole('link',{name:'Comparar planos de saúde'});
+      assert.ok(await page.locator('#duvidas').evaluate(faq=>Boolean(faq.compareDocumentPosition(document.querySelector('#conteudo-editorial')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      await page.locator('[data-priority=saude]').click();
+      assert.match(await page.locator('#priority-result').innerText(),/coparticipação/);
+      assert.equal(await page.locator('#priority-guide').getAttribute('href'),'plano-saude.html');
+      await page.locator('[data-priority=renda]').click();
+      assert.equal(await page.locator('#priority-guide').getAttribute('href'),'seguro-profissional.html');
+      await page.reload();
+      assert.equal(await page.locator('[data-priority=renda]').getAttribute('aria-pressed'),'true');
+      assert.match(await page.locator('#exemplos').innerText(),/Exemplos fictícios/);
+      assert.equal(await page.locator('#exemplos summary').count(),3);
+      await page.locator('#exemplos summary').first().click();
+      assert.ok(await page.locator('#exemplos').getByRole('link',{name:'Ver como revisar meu plano'}).isVisible());
+      const compare = page.locator('#solucoes').getByRole('link',{name:'Comparar planos de saúde'});
       assert.equal(await compare.isVisible(),true);
       assert.match(await page.locator('.consultor-first').innerText(),/sem precisar enviar documentos/);
       await compare.focus();

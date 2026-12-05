@@ -23,10 +23,10 @@
   <link rel="stylesheet" href="instrumento.css?v=20261019-jornada">
   <link rel="stylesheet" href="acabamento.css?v=20261204-assinatura">
   <link rel="stylesheet" href="identidade.css?v=20261204-marca">
-  <link rel="stylesheet" href="consultoria.css?v=20261205-links">
+  <link rel="stylesheet" href="consultoria.css?v=20261205-caminhos">
   <link rel="stylesheet" href="ux.css?v=20261204-ux">
   <link rel="stylesheet" href="interacoes.css?v=20261205">
-  <script src="script.js?v=20261204-ux" defer></script>
+  <script src="script.js?v=20261205-caminhos" defer></script>
   <script src="assets/vendor/gsap-3.15.0.min.js" defer></script>
   <script src="acabamento.js?v=20261204-assinatura" defer></script>
   <script src="consultoria.js?v=20261205" defer></script>
@@ -266,6 +266,42 @@
       <p class="brands-disclaimer">A presença das marcas não indica vínculo comercial específico. Disponibilidade e condições sob consulta.</p></div>
     </section>
 
+    <section class="priorities panel-space" id="prioridades" aria-labelledby="priorities-title">
+      <div class="container priorities-grid">
+        <div class="section-heading reveal"><p class="overline">Primeiro contato</p><h2 id="priorities-title">Por onde começar?</h2><p>Escolha o que você precisa. Veja o que comparar e por onde seguir, sem precisar iniciar uma conversa.</p></div>
+        <div class="priorities-panel reveal"><p class="priority-question">O que pede atenção hoje?</p><div class="priority-options" role="group" aria-label="Escolha uma prioridade"><button type="button" data-priority="familia" aria-pressed="false">Proteger minha família</button><button type="button" data-priority="renda" aria-pressed="false">Proteger minha renda</button><button type="button" data-priority="patrimonio" aria-pressed="false">Planejar meu legado</button><button type="button" data-priority="saude" aria-pressed="false">Escolher ou rever meu plano</button><button type="button" data-priority="empresa" aria-pressed="false">Cuidar da minha equipe</button></div><div class="priority-feedback" id="priority-feedback" hidden><p class="priority-result" id="priority-result" role="status"></p><div class="priority-next"><a class="button button-gold priority-link" id="priority-guide" href="plano-saude.html">Ver próximos passos</a><a class="priority-chat" id="priority-link" href="https://wa.me/5511971371823" target="_blank" rel="noopener">Prefiro conversar no WhatsApp <span aria-hidden="true">↗</span></a></div></div><noscript><p><a href="plano-saude.html">Comparar planos</a> · <a href="seguro-vida.html">Proteger minha família</a> · <a href="seguro-profissional.html">Proteger minha renda</a> · <a href="seguro-empresarial.html">Cuidar da minha equipe</a> · <a href="seguro-patrimonio.html">Planejar meu legado</a></p></noscript></div>
+      </div>
+    </section>
+
+    <section class="faq panel-space" id="duvidas" aria-labelledby="faq-title">
+      <div class="container faq-grid"><div class="section-heading"><p class="overline">Antes de conversar</p><h2 id="faq-title">Perguntas frequentes</h2><p>Toque ou clique em uma pergunta para ver a resposta.</p><a class="text-link" data-cta="servico-whatsapp" data-whatsapp="Olá, tenho uma dúvida sobre as soluções da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a></div>
+      <div class="accordion">
+        <details name="duvidas-legatto"><summary>Como começa o atendimento?<span aria-hidden="true">+</span></summary><p>Começa por uma conversa sobre seu momento, seus objetivos e o que você já tem contratado. A partir disso, definimos as informações necessárias e quais soluções vale analisar.</p></details>
+        <details name="duvidas-legatto"><summary>Preciso saber qual seguro quero contratar?<span aria-hidden="true">+</span></summary><p>Não. Você pode começar pelo que quer proteger: sua família, renda, saúde ou equipe. A consultoria ajuda a organizar as prioridades e explica as alternativas.</p></details>
+        <details name="duvidas-legatto"><summary>Já tenho seguros ou plano de saúde. Posso revisar?<span aria-hidden="true">+</span></summary><p>Sim. Podemos conversar sobre suas coberturas atuais e o que mudou na sua vida. A análise considera condições, necessidades e eventuais lacunas antes de avaliar alternativas.</p></details>
+        <details name="duvidas-legatto"><summary>A Legatto também atende empresas?<span aria-hidden="true">+</span></summary><p>Sim. A conversa é voltada a saúde, vida coletiva e benefícios, conforme o perfil e as necessidades da equipe.</p></details>
+        <details name="duvidas-legatto"><summary>Como vocês avaliam um plano de saúde?<span aria-hidden="true">+</span></summary><p>A avaliação considera perfil, região, rede desejada, abrangência, coberturas, carências, coparticipação e orçamento. A disponibilidade e as condições variam conforme o produto e o caso.</p></details>
+        <details name="duvidas-legatto"><summary>Vocês ajudam a entender coberturas e condições?<span aria-hidden="true">+</span></summary><p>Sim. Explicamos o que está sendo proposto, os limites, as condições e os pontos de atenção, para que a decisão seja feita com compreensão. As condições contratuais do produto orientam a análise.</p></details>
+        <details name="duvidas-legatto"><summary>O atendimento continua após a contratação?<span aria-hidden="true">+</span></summary><p>O acompanhamento faz parte da proposta da Legatto. Mudanças na família, no patrimônio ou no negócio podem indicar a necessidade de rever a proteção ao longo do tempo.</p></details>
+        <details name="duvidas-legatto"><summary>Quais informações levo para a primeira conversa?<span aria-hidden="true">+</span></summary><p>Comece pelos seus objetivos e pelas proteções que já possui. O consultor explica quais dados e documentos serão necessários para a análise. Você não precisa enviar documentos pessoais para navegar neste site.</p></details>
+      </div></div>
+    </section>
+
+    <section class="scenarios panel-space" id="exemplos" aria-labelledby="scenarios-title">
+      <div class="container">
+        <header class="panel-heading">
+          <p class="overline">Situações ilustrativas</p>
+          <h2 id="scenarios-title">Como começa a conversa</h2>
+          <p>Exemplos fictícios. Não são relatos de clientes nem mostram resultados reais.</p>
+        </header>
+        <div class="scenario-grid">
+          <details class="fold"><summary>Meu plano ainda atende à minha rotina? <span aria-hidden="true">+</span></summary><p>Uma família mudou de bairro e quer manter o pediatra. Antes de comparar preços, vale listar os médicos e hospitais que a família usa e conferir a rede e as condições de cada opção.</p><a href="plano-saude.html#revisar-plano">Ver como revisar meu plano <span aria-hidden="true">↗</span></a></details>
+          <details class="fold"><summary>E se eu ficar um tempo sem trabalhar? <span aria-hidden="true">+</span></summary><p>Uma profissional autônoma depende dos atendimentos da semana. A conversa começaria pelas despesas essenciais, pela reserva e por quanto tempo ela conseguiria manter as contas sem atender.</p><a href="seguro-profissional.html">Entender proteção de renda <span aria-hidden="true">↗</span></a></details>
+          <details class="fold"><summary>Como escolher um benefício para a equipe? <span aria-hidden="true">+</span></summary><p>Uma pequena empresa tem pessoas trabalhando em cidades diferentes. Antes de pedir propostas, vale mapear onde elas precisam de atendimento, o orçamento do negócio e o que a equipe mais usaria.</p><a href="seguro-empresarial.html">Ver opções para minha equipe <span aria-hidden="true">↗</span></a></details>
+        </div>
+      </div>
+    </section>
+
     <section class="explore panel-space" id="conteudo-editorial" aria-labelledby="editorial-title">
       <div class="container">
         <header class="panel-heading"><p class="overline">Conteúdos e ferramentas</p><h2 id="editorial-title">Explore no seu ritmo</h2></header>
@@ -301,27 +337,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="faq panel-space" id="duvidas" aria-labelledby="faq-title">
-      <div class="container faq-grid"><div class="section-heading"><p class="overline">Antes de conversar</p><h2 id="faq-title">Perguntas frequentes</h2><p>Toque ou clique em uma pergunta para ver a resposta.</p><a class="text-link" data-cta="servico-whatsapp" data-whatsapp="Olá, tenho uma dúvida sobre as soluções da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a></div>
-      <div class="accordion">
-        <details name="duvidas-legatto"><summary>Como começa o atendimento?<span aria-hidden="true">+</span></summary><p>Começa por uma conversa sobre seu momento, seus objetivos e o que você já tem contratado. A partir disso, definimos as informações necessárias e quais soluções vale analisar.</p></details>
-        <details name="duvidas-legatto"><summary>Preciso saber qual seguro quero contratar?<span aria-hidden="true">+</span></summary><p>Não. Você pode começar pelo que quer proteger: sua família, renda, saúde ou equipe. A consultoria ajuda a organizar as prioridades e explica as alternativas.</p></details>
-        <details name="duvidas-legatto"><summary>Já tenho seguros ou plano de saúde. Posso revisar?<span aria-hidden="true">+</span></summary><p>Sim. Podemos conversar sobre suas coberturas atuais e o que mudou na sua vida. A análise considera condições, necessidades e eventuais lacunas antes de avaliar alternativas.</p></details>
-        <details name="duvidas-legatto"><summary>A Legatto também atende empresas?<span aria-hidden="true">+</span></summary><p>Sim. A conversa é voltada a saúde, vida coletiva e benefícios, conforme o perfil e as necessidades da equipe.</p></details>
-        <details name="duvidas-legatto"><summary>Como vocês avaliam um plano de saúde?<span aria-hidden="true">+</span></summary><p>A avaliação considera perfil, região, rede desejada, abrangência, coberturas, carências, coparticipação e orçamento. A disponibilidade e as condições variam conforme o produto e o caso.</p></details>
-        <details name="duvidas-legatto"><summary>Vocês ajudam a entender coberturas e condições?<span aria-hidden="true">+</span></summary><p>Sim. Explicamos o que está sendo proposto, os limites, as condições e os pontos de atenção, para que a decisão seja feita com compreensão. As condições contratuais do produto orientam a análise.</p></details>
-        <details name="duvidas-legatto"><summary>O atendimento continua após a contratação?<span aria-hidden="true">+</span></summary><p>O acompanhamento faz parte da proposta da Legatto. Mudanças na família, no patrimônio ou no negócio podem indicar a necessidade de rever a proteção ao longo do tempo.</p></details>
-        <details name="duvidas-legatto"><summary>Quais informações levo para a primeira conversa?<span aria-hidden="true">+</span></summary><p>Comece pelos seus objetivos e pelas proteções que já possui. O consultor explica quais dados e documentos serão necessários para a análise. Você não precisa enviar documentos pessoais para navegar neste site.</p></details>
-      </div></div>
-    </section>
-
-    <section class="priorities panel-space" id="prioridades" aria-labelledby="priorities-title">
-      <div class="container priorities-grid">
-        <div class="section-heading reveal"><p class="overline">Primeiro contato</p><h2 id="priorities-title">Por onde começar?</h2><p>Escolha um assunto para preparar sua mensagem.</p></div>
-        <div class="priorities-panel reveal"><p class="priority-question">O que pede atenção hoje?</p><div class="priority-options" role="group" aria-label="Escolha uma prioridade"><button type="button" data-priority="familia" aria-pressed="false">Família e renda</button><button type="button" data-priority="patrimonio" aria-pressed="false">Patrimônio e legado</button><button type="button" data-priority="saude" aria-pressed="false">Saúde</button><button type="button" data-priority="empresa" aria-pressed="false">Empresa</button></div><div class="priority-feedback"><p class="priority-result" id="priority-result" aria-live="polite">Sua escolha ajuda a dar contexto ao primeiro contato.</p><a class="button button-gold priority-link" id="priority-link" href="https://wa.me/5511971371823" target="_blank" rel="noopener">Conversar sobre minha prioridade</a></div></div>
       </div>
     </section>
 
