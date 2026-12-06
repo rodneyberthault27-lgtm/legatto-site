@@ -13,7 +13,19 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       await page.goto(base,{waitUntil:'load'});
       assert.equal(await page.locator('main>section[id]').evaluateAll(xs=>xs.map(x=>x.id).join(',')),'inicio,sobre,solucoes,prioridades,duvidas,exemplos,conteudo-editorial,contato');
       assert.deepEqual(await page.locator('.audience-card h3').allTextContents(),['Quero rever meu plano ou proteger minha renda','Minha família depende da minha renda','Quero cuidar da saúde da minha equipe']);
-      assert.equal(await page.locator('[data-service-details]').count(),5);
+      assert.equal(await page.locator('[data-service-details]:visible').count(),5);
+      const cards = await page.locator('#solucoes .audience-card').evaluateAll(nodes=>nodes.map(card=>{
+        const box=el=>el.getBoundingClientRect();
+        const head=box(card.querySelector('header'));
+        const cta=box(card.querySelector('.audience-contact'));
+        return {structure:[...card.children].map(x=>x.tagName).join(','),height:box(card).height,head:head.height,cta:cta.top,list:box(card.querySelector('.audience-direct-links')).top};
+      }));
+      assert.ok(cards.every(card=>card.structure==='HEADER,A,UL'));
+      if(width>700){
+        for(const key of ['height','head','cta','list']){
+          assert.ok(Math.max(...cards.map(c=>c[key]))-Math.min(...cards.map(c=>c[key]))<2,key);
+        }
+      }
       assert.match(await page.locator('#sobre').innerText(),/Na primeira conversa/);
       const contacts = await page.locator('[data-cta=solucao-whatsapp]').evaluateAll(links => links.map(link => {
         const url = new URL(link.href);
@@ -72,7 +84,6 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
         assert.ok(await page.locator('#guia-familia[open]').isVisible());
         await page.keyboard.press('Escape');
         await page.waitForFunction(()=>!document.querySelector('#guia-familia').open);
-        await page.locator('.audience-services summary').filter({hasText:'Ver opções de proteção familiar'}).click();
         await page.getByRole('link',{name:'Seguro de vida',exact:true}).click();
         assert.ok(new URL(page.url()).pathname.endsWith('/seguro-vida.html'));
       }
@@ -98,7 +109,6 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
     await plain.goto(base);
     assert.equal(await plain.locator('.main-nav a[href="#solucoes"]').isVisible(),true);
     assert.equal(await plain.locator('.audience-contact:visible').count(),3);
-    for(const summary of await plain.locator('.audience-services summary').all()) await summary.click();
     assert.equal(await plain.locator('[data-service-details]:visible').count(),5);
     await plain.locator('.film-fold summary').click();
     assert.equal(await plain.getByRole('link',{name:'Abrir o filme'}).isVisible(),true);
