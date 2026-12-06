@@ -27,7 +27,10 @@ showMethodIfTarget();
 
 // Variantes explícitas para um teste moderado; sem sorteio, cookies ou coletor novo.
 const contactLabel = document.querySelector('[data-hero-contact-label]');
-if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
+const contactVariant = new URLSearchParams(location.search).get('teste');
+if (contactLabel && contactVariant === 'a') {
+  contactLabel.textContent = 'Falar no WhatsApp';
+} else if (contactLabel && contactVariant === 'b') {
   contactLabel.textContent = 'Conversar com o Vagner';
 }
 

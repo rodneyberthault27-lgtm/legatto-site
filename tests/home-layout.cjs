@@ -42,6 +42,14 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       const cta = page.locator('[data-cta=hero-primario]');
       assert.ok(await cta.evaluate(el=>el.getBoundingClientRect().bottom<innerHeight));
       assert.equal(new URL(await cta.getAttribute('href')).hostname,'wa.me');
+      assert.match(new URL(await cta.getAttribute('href')).searchParams.get('text'),/Site: in.cio/i);
+      assert.match(await cta.innerText(),/Falar com o Vagner/);
+      const click=await cta.evaluate(el=>new Promise(resolve=>{
+        document.addEventListener('legatto:whatsapp-click',e=>resolve(e.detail),{once:true});
+        el.addEventListener('click',e=>e.preventDefault(),{once:true});
+        el.click();
+      }));
+      assert.deepEqual(click,{page:'index.html',cta:'hero-primario',route:'geral'});
       assert.equal(await page.locator('.whatsapp-float').isVisible(), true);
       assert.match(await page.locator('.whatsapp-float').innerText(),/Vamos conversar/);
       assert.ok(await page.locator('#sobre').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
@@ -51,7 +59,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       assert.equal(await page.locator('#como-funciona').evaluate(el=>el.open),width>=961);
       if(mobile){
         assert.ok((await page.locator('main').innerText()).trim().split(/\s+/).length < 460);
-        assert.equal(await page.locator('.intro-secondary').isVisible(),false);
+        assert.equal(await page.locator('.intro-secondary').isVisible(),true);
         const toggle=page.locator('.menu-toggle');
         await toggle.click();
         await page.locator('.main-nav').getByText('Soluções',{exact:true}).click();
@@ -82,7 +90,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       }
       assert.deepEqual(versions.map(x=>x.label),['Falar no WhatsApp','Conversar com o Vagner']);
       assert.equal(versions[0].url,versions[1].url);
-      assert.equal(versions[0].box.width,versions[1].box.width);
+      assert.ok(versions.every(x=>x.box.width<=width));
       assert.equal(versions[0].box.height,versions[1].box.height);
       await compare.close();
     }

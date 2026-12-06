@@ -51,6 +51,40 @@ document.querySelectorAll('[data-whatsapp]').forEach(link => {
   link.href = 'https://wa.me/5511971371823?text=' + encodeURIComponent(link.dataset.whatsapp);
 });
 
+
+// Only public page labels: never collect query strings, messages or identifiers.
+(() => {
+  const origins = {
+    'index.html':'início', 'plano-saude.html':'planos de saúde',
+    'seguro-vida.html':'seguro de vida', 'seguro-profissional.html':'proteção de renda',
+    'seguro-patrimonio.html':'planejamento de legado', 'seguro-empresarial.html':'benefícios empresariais',
+    'privacidade.html':'privacidade'
+  };
+  const file = location.pathname.split('/').pop() || 'index.html';
+  const page = Object.hasOwn(origins, file) ? file : 'outra';
+  const parseWhatsApp = link => {
+    try {
+      const url = new URL(link.href);
+      return url.protocol === 'https:' && url.hostname === 'wa.me' && url.pathname === '/5511971371823' ? url : null;
+    } catch { return null; }
+  };
+  for (const link of document.querySelectorAll('a[href^="https://wa.me/"]')) {
+    const url = parseWhatsApp(link);
+    if (!url || page === 'outra') continue;
+    const message = url.searchParams.get('text') || 'Olá, quero conversar com a Legatto.';
+    url.searchParams.set('text', message + ' (Site: ' + origins[page] + '.)');
+    link.href = url.href;
+  }
+  const safeKey = (value, fallback) => /^[a-z0-9-]{1,48}$/.test(value || '') ? value : fallback;
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || !parseWhatsApp(link)) return;
+    const cta = safeKey(link.dataset.cta, link.classList.contains('whatsapp-float') ? 'flutuante' : 'whatsapp');
+    const route = safeKey(link.dataset.ctaId || link.dataset.service, 'geral');
+    // Local integration hook only: no collection endpoint, cookies or storage.
+    document.dispatchEvent(new CustomEvent('legatto:whatsapp-click', { detail: { page, cta, route } }));
+  });
+})();
 // Nas páginas internas, não repete o botão flutuante sobre um contato visível.
 if (document.body.classList.contains('service-page') && 'IntersectionObserver' in window) {
   const visible = new Set();

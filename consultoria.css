@@ -105,8 +105,8 @@
   .legatto-home .intro-grid { grid-template-columns:minmax(0,1fr);gap:17px; }
   .legatto-home .intro h1 { font-size:clamp(38px,11vw,57px);max-width:14ch; }
   .legatto-home .intro-lede { margin-top:10px;font-size:16px;max-width:31ch; }
-  .legatto-home .intro .hero-actions { justify-content:flex-start;margin-top:12px; }
-  .legatto-home .intro .intro-secondary { display:none; }
+  .legatto-home .intro .hero-actions { justify-content:flex-start;column-gap:14px;row-gap:0;margin-top:12px; }
+  .legatto-home .intro .intro-secondary { display:inline-flex; font-size:.9rem; }
   .legatto-home .intro .button { width:auto;min-height:46px;padding:8px 17px; }
   .legatto-home .panel-heading { margin-bottom:16px; }
   .legatto-home .audience-grid { grid-template-columns:minmax(0,1fr);gap:9px; }
