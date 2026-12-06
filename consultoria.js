@@ -84,11 +84,34 @@ if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
   const slides = [...intro.querySelectorAll('[data-scene]')];
   const controls = intro.querySelector('[data-scene-controls]');
   const label = controls.querySelector('output');
+  const toggle = controls.querySelector('[data-scene-toggle]');
   const topics = ['Família','Saúde','Renda','Equipe'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const still = new URLSearchParams(location.search).get('reduce') === '1';
   let active = 0, desired = 0, revision = 0;
-  async function go(step) {
+  let timer, inView = true, hovering = false, paused = false;
+  const dataSaver = navigator.connection?.saveData === true;
+  const canRotate = () => !reduce.matches && !still && !dataSaver;
+  const focusOnArrows = () => controls.contains(document.activeElement) && document.activeElement !== toggle;
+  function schedule() {
+    clearTimeout(timer);
+    if (canRotate() && !paused && inView && !hovering && !focusOnArrows() && !document.hidden) {
+      timer = setTimeout(async () => { await go(1, false); schedule(); }, 5000);
+    }
+  }
+  function configureRotation() {
+    toggle.hidden = !canRotate();
+    toggle.setAttribute('aria-label', paused ? 'Reproduzir carrossel' : 'Pausar carrossel');
+    toggle.firstElementChild.textContent = paused ? '▶' : '⏸';
+    schedule();
+  }
+  toggle.addEventListener('click', () => { paused = !paused; configureRotation(); });
+  controls.addEventListener('focusin', schedule);
+  controls.addEventListener('focusout', () => queueMicrotask(schedule));
+  document.addEventListener('visibilitychange', schedule);
+  reduce.addEventListener('change', configureRotation);
+  async function go(step, announce = true) {
+    label.setAttribute('aria-live', announce ? 'polite' : 'off');
     desired = (desired + step + slides.length) % slides.length;
     const target = desired, current = ++revision;
     if (target === active) return;
@@ -111,13 +134,14 @@ if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
     active = target;
     label.textContent = topics[active] + ' · ' + (active + 1) + '/' + slides.length;
   }
+  function manual(step) { clearTimeout(timer); return go(step).finally(schedule); }
   controls.querySelectorAll('[data-scene-step]').forEach(button => {
-    button.addEventListener('click', () => go(Number(button.dataset.sceneStep)));
+    button.addEventListener('click', () => manual(Number(button.dataset.sceneStep)));
   });
   controls.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    go(event.key === 'ArrowRight' ? 1 : -1);
+    manual(event.key === 'ArrowRight' ? 1 : -1);
   });
   let touch;
   const picture = intro.querySelector('.intro-image');
@@ -125,11 +149,20 @@ if (contactLabel && new URLSearchParams(location.search).get('teste') === 'b') {
   picture.addEventListener('touchend', event => {
     if (!touch) return;
     const end = event.changedTouches[0], dx = end.clientX-touch.clientX, dy = end.clientY-touch.clientY;
-    if (Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.35) go(dx<0?1:-1);
+    if (Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.35) manual(dx<0?1:-1);
     touch = null;
   },{passive:true});
   picture.addEventListener('touchcancel', () => { touch=null; },{passive:true});
   controls.hidden = false;
+  for (const target of [picture, controls]) {
+    target.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
+    target.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovering = false; schedule(); } });
+  }
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; schedule(); });
+    heroObserver.observe(intro);
+  }
+  configureRotation();
   const glimpse = document.querySelector('[data-glimpse]');
   if (!glimpse || !('IntersectionObserver' in window) || reduce.matches || still) return;
   const observer = new IntersectionObserver(entries => {

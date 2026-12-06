@@ -75,9 +75,27 @@
   .service-page .related-services ul { grid-template-columns:minmax(0,1fr); }
 }
 
-/* Email contact list: visible without JavaScript and wraps on narrow screens. */
-.contact-emails { margin-top: 24px; scroll-margin-top: 108px; }
-.contact-emails h3 { margin: 0 0 10px; }
-.contact-emails ul { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
-.contact-emails li { display: grid; gap: 2px; min-width: 0; }
-.contact-emails a { display: block; padding: 6px 0; width: fit-content; max-width: 100%; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+/* Home contact area: two clear channels without affecting service pages. */
+.legatto-home #contato .contact-layout { display: grid; gap: clamp(20px, 3vw, 34px); }
+.legatto-home #contato .contact-intro { max-width: 43rem; }
+.legatto-home #contato .contact-intro p { margin: .65rem 0 0; line-height: 1.45; }
+.legatto-home #contato .contact-channels { display: grid; gap: 16px; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.legatto-home #contato .contact-channel { min-width: 0; background: #fff8eb; border: 1px solid #8a612a55; border-radius: 16px; color: #201a12; padding: clamp(16px, 2.7vw, 30px); }
+.legatto-home #contato .contact-channel h3 { margin: 0; color: #201a12; font-size: 1.25rem; line-height: 1.2; }
+.legatto-home #contato .contact-action { align-items: flex-start; gap: 11px; }
+.legatto-home #contato .contact-action .button { margin-top: 5px; min-height: 44px; width: auto; max-width: 100%; text-align: center; }
+.legatto-home #contato .contact-action > span { font-size: .96rem; }
+.legatto-home #contato .contact-schedule { min-height: 44px; display: inline-flex; align-items: center; text-decoration-color: #8a612a; }
+.legatto-home #contato :is(.contact-emails a,.contact-schedule):focus-visible { outline: 2px solid #263a51; outline-offset: 3px; }
+.legatto-home #contato .contact-emails { scroll-margin-top: 108px; }
+.legatto-home #contato .contact-emails ul { padding: 0; margin: .55rem 0 0; list-style: none; }
+.legatto-home #contato .contact-emails li { display: grid; gap: 0; min-width: 0; padding: .45rem 0; }
+.legatto-home #contato .contact-emails li + li { border-top: 1px solid #8a612a30; }
+.legatto-home #contato .contact-emails li > span { font-size: .9rem; font-weight: 650; color: #60451f; }
+.legatto-home #contato .contact-emails a { display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: 44px; color: #182e44; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.legatto-home .intro-scenes [data-scene-toggle] { font: 18px/1 system-ui,sans-serif; }
+.legatto-home .intro-scenes [data-scene-toggle][hidden] { display: none; }
+@media (max-width: 700px) {
+  .legatto-home #contato .contact-channels { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .legatto-home #contato .contact-action .button { width: 100%; }
+}

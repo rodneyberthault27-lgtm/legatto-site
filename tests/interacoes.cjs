@@ -38,6 +38,16 @@ const server=http.createServer((req,res)=>{
       await page.keyboard.press('ArrowLeft');
       await page.waitForFunction(()=>document.querySelector('[data-scene-controls] output').textContent==='Equipe · 4/4');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      assert.equal(await scenes.locator('[data-scene-toggle]').isVisible(),false);
+      const channels=page.locator('#contato .contact-channel');
+      assert.equal(await channels.count(),2);
+      assert.equal(await page.locator('#emails-legatto a[href^="mailto:"]').count(),3);
+      await channels.first().scrollIntoViewIfNeeded();
+      const whatsappCard=await channels.first().boundingBox();
+      const emailCard=await channels.last().boundingBox();
+      assert.ok(whatsappCard && emailCard && emailCard.x+emailCard.width<=width);
+      if(width<=700) assert.ok(emailCard.y>=whatsappCard.y+whatsappCard.height);
+      else assert.ok(Math.abs(emailCard.y-whatsappCard.y)<2 && emailCard.x>=whatsappCard.x+whatsappCard.width);
       const groups=page.locator('.brand-grid');
       assert.equal(await groups.locator('img').count(),9);
       assert.ok(await groups.evaluateAll(grids=>grids.every(g=>Math.abs(g.getBoundingClientRect().right-g.lastElementChild.getBoundingClientRect().right)<2)));
@@ -87,6 +97,17 @@ const server=http.createServer((req,res)=>{
     }
     const moving=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'});
     await moving.goto(base);
+    const sceneLabel=moving.locator('[data-scene-controls] output');
+    const toggle=moving.locator('[data-scene-toggle]');
+    assert.equal(await toggle.getAttribute('aria-label'),'Pausar carrossel');
+    assert.match(await sceneLabel.textContent(),/1\/4$/);
+    await moving.waitForFunction(()=>document.querySelector('[data-scene-controls] output').textContent.endsWith('2/4'),null,{timeout:8500});
+    assert.equal(await sceneLabel.getAttribute('aria-live'),'off');
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-label'),'Reproduzir carrossel');
+    await moving.mouse.move(0,0);
+    await moving.waitForTimeout(5100);
+    assert.match(await sceneLabel.textContent(),/2\/4$/);
     await moving.locator('[data-glimpse]').scrollIntoViewIfNeeded();
     await moving.waitForFunction(()=>document.querySelector('[data-glimpse]').classList.contains('glimpse-play'));
     await moving.close();
