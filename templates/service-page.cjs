@@ -1,10 +1,10 @@
-module.exports = function servicePage(s, { head, header, footer, services, esc, wa }) {
+module.exports = function servicePage(s, { head, header, footer, services, esc, wa, breadcrumb }) {
   const { name, intro, file, image, id } = s;
   const contact = wa(s.message);
   const options = services.filter(option => option.id !== id);
   const routes = s.paths || [];
   const hasRoutes = routes.length > 0;
-  const pageHead = head(name,intro,file,image);
+  const pageHead = head(name,intro,file,image).replace('</head>',breadcrumb(name,file)+'</head>');
   return `${hasRoutes ? pageHead.replace('</head>', '<link rel="stylesheet" href="saude.css?v=20261204-planos"></head>') : pageHead}
 <body class="site-page service-page${hasRoutes ? ' plano-saude-page' : ''}">
   ${header}

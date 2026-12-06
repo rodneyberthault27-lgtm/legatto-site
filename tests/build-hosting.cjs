@@ -13,7 +13,7 @@ try {
   fs.mkdirSync(path.join(root, 'dist'), {recursive:true});
   fs.writeFileSync(path.join(root, 'dist/seguro-auto.html'), 'stale page');
   build('https://rodneyberthault27-lgtm.github.io/legatto-site/');
-  for (const file of ['index.html', 'seguro-vida.html', 'privacidade.html']) {
+  for (const file of ['index.html', 'seguro-vida.html', 'privacidade.html', 'sobreviva.html']) {
     const html = read(file);
     const suffix = file === 'index.html' ? '' : file;
     assert.ok(html.includes(`rel="canonical" href="https://rodneyberthault27-lgtm.github.io/legatto-site/${suffix}"`), 'Canonical must use deployment URL: ' + file);
@@ -32,6 +32,25 @@ try {
   assert.equal(new Set(logos).size, 9, 'All nine listed brands must have distinct logo files');
   for (const logo of logos) assert.ok(fs.statSync(path.join(root, 'dist', logo)).size > 0, logo);
   assert.match(market, /não indica vínculo comercial específico/);
+  assert.match(read('index.html'), /<h1[^>]*>Seguro de vida e<br><em[^>]*>planos de saúde/);
+  const canonicalHost = 'https://www.legattoseguros.com.br';
+  build(canonicalHost);
+  const titles = new Set();
+  for(const route of ['', 'seguro-vida.html', 'plano-saude.html', 'seguro-empresarial.html', 'seguro-profissional.html', 'seguro-patrimonio.html', 'privacidade.html', 'sobreviva.html']){
+    const html = read(route || 'index.html');
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(title && !titles.has(title), 'unique title: '+route);
+    titles.add(title);
+    assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1, 'one H1: '+route);
+    assert.ok(html.includes('rel="canonical" href="'+canonicalHost+'/'+route+'"'), 'canonical: '+route);
+    assert.ok(html.includes('content="'+canonicalHost+'/assets/'), 'share image: '+route);
+    assert.ok(read('sitemap.xml').includes('<loc>'+canonicalHost+'/'+route+'</loc>'), 'sitemap: '+route);
+    if(route.startsWith('seguro-')||route==='plano-saude.html'){
+      assert.match(html, /"@type":"BreadcrumbList"/);
+      assert.ok(html.includes('"item":"'+canonicalHost+'/'+route+'"'));
+    }
+  }
+  build('https://rodneyberthault27-lgtm.github.io/legatto-site/');
   const errorPage = read('404.html');
   assert.ok(errorPage.includes('href="/legatto-site/styles.css?'));
   assert.ok(errorPage.includes('href="/legatto-site/index.html#solucoes"'));
