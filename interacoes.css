@@ -46,3 +46,11 @@ html{scroll-padding-bottom:70px}
 .legatto-home .market-brands .brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,91px),1fr));list-style:none;margin:0;padding:0}
 .legatto-home .market-brands .brand-card span{overflow-wrap:anywhere}
 @media(max-width:900px){.legatto-home .market-brands .brand-groups{grid-template-columns:minmax(0,1fr)}.legatto-home .market-brands .brand-group:first-child .brand-grid{max-width:160px}}
+
+.legatto-home .intro-shortcuts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.legatto-home .intro-shortcuts a{display:inline-flex;align-items:center;min-height:44px;color:#f2d09a;font-size:13px;font-weight:650;text-underline-offset:4px}
+.legatto-home .intro-shortcuts a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.legatto-home .consultor-steps{margin:8px 0 12px;padding-inline-start:1.4rem;display:grid;gap:3px}
+.legatto-home .consultor-steps li::marker{font-weight:700}
+.legatto-home .priorities-inline{margin-top:clamp(24px,4vw,50px);padding:clamp(16px,3vw,32px);border:1px solid var(--paper-line,#ddd2bf);border-radius:12px}
+.legatto-home .priorities-inline .section-heading h3{margin:0;font-size:clamp(24px,3vw,36px)}

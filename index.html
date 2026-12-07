@@ -25,11 +25,11 @@
   <link rel="stylesheet" href="identidade.css?v=20261204-marca">
   <link rel="stylesheet" href="consultoria.css?v=20261206-solucoes">
   <link rel="stylesheet" href="ux.css?v=20261206-contato2">
-  <link rel="stylesheet" href="interacoes.css?v=20261207-marcas">
+  <link rel="stylesheet" href="interacoes.css?v=20261207-jornada">
   <script src="script.js?v=20261206-origem" defer></script>
   <script src="assets/vendor/gsap-3.15.0.min.js" defer></script>
   <script src="acabamento.js?v=20261204-assinatura" defer></script>
-  <script src="consultoria.js?v=20261206-contato" defer></script>
+  <script src="consultoria.js?v=20261207-jornada" defer></script>
   <noscript><style>[data-play]{display:none!important}@media(max-width:960px){.menu-toggle{display:none!important}.legatto-home .main-nav{position:static;display:flex;flex-direction:row;gap:12px;padding:6px 0;max-height:none;overflow:visible}.legatto-home .main-nav>a:not(.button){font-size:13px;padding:4px 0;border:0}.legatto-home .main-nav .button{display:none}.legatto-home .site-header{position:relative}.legatto-home .header-inner{height:auto;flex-wrap:wrap}}</style></noscript>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Legatto","url":"https://legatto-consultoria.rodead.chatgpt.site/"}
@@ -182,6 +182,11 @@
             <a class="intro-secondary" data-cta="hero-secundario" href="#solucoes">Ver soluções <span aria-hidden="true">↓</span></a>
           </div>
           <p class="intro-proof"><a href="#sobre">Atendimento direto com Vagner Junior</a></p>
+          <nav class="intro-shortcuts" aria-label="Atalhos para soluções">
+            <a href="seguro-vida.html" aria-label="Ver seguro de vida">Seguro de vida</a>
+            <a href="plano-saude.html">Planos de saúde</a>
+            <a href="seguro-empresarial.html">Benefícios para empresas</a>
+          </nav>
         </div>
         <figure class="intro-image">
           <div class="intro-screen">
@@ -206,13 +211,15 @@
           <p class="overline">Quem atende você</p>
           <h2 id="specialist-title">Vagner Junior</h2>
           <p>Fundador da Legatto. Mais de 20 anos no mercado de seguros.</p>
-          <p class="consultor-first">Na primeira conversa, você conta o que quer proteger. O Vagner explica o que vale comparar, sem precisar enviar documentos agora.</p>
+          <p class="consultor-first" id="como-funciona">Na primeira conversa, não precisa enviar documentos.</p>
+          <ol class="consultor-steps" aria-label="Etapas do atendimento">
+            <li>Você conta o que quer proteger.</li>
+            <li>Vagner explica o que vale comparar.</li>
+            <li>Vocês combinam o próximo passo.</li>
+          </ol>
           <a class="inline-link" data-cta="servico-whatsapp" data-whatsapp="Olá, Vagner! Quero conhecer o atendimento da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Conversar com o Vagner <span aria-hidden="true">↗</span></a>
         </div>
-        <details class="fold consultor-method" id="como-funciona">
-          <summary>Como funciona o atendimento <span aria-hidden="true">+</span></summary>
-          <ol><li><strong>Escutamos.</strong> Entendemos seu momento e o que você já tem protegido.</li><li><strong>Comparamos.</strong> Explicamos coberturas, custos e condições.</li><li><strong>Acompanhamos.</strong> Orientamos a contratação e futuras revisões.</li></ol>
-        </details>
+
       </div>
     </section>
 
@@ -247,6 +254,12 @@
           </article>
         </div>
         <p class="audience-help"><a class="audience-uncertain" data-cta="solucao-whatsapp" data-cta-id="orientacao" href="https://wa.me/5511971371823?text=Ol%C3%A1%2C%20Vagner%21%20N%C3%A3o%20sei%20por%20onde%20come%C3%A7ar%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener">Não sei por onde começar <span aria-hidden="true">↗</span></a></p>
+    <section class="priorities priorities-inline" id="prioridades" aria-labelledby="priorities-title">
+      <div class="priorities-grid">
+        <div class="section-heading reveal"><h3 id="priorities-title">Ainda em dúvida?</h3><p>Escolha sua prioridade para ver o que vale comparar.</p></div>
+        <div class="priorities-panel reveal"><p class="priority-question">O que pede atenção hoje?</p><div class="priority-options" role="group" aria-label="Escolha uma prioridade"><button type="button" data-priority="familia" aria-pressed="false">Proteger minha família</button><button type="button" data-priority="renda" aria-pressed="false">Proteger minha renda</button><button type="button" data-priority="patrimonio" aria-pressed="false">Planejar meu legado</button><button type="button" data-priority="saude" aria-pressed="false">Escolher ou rever meu plano</button><button type="button" data-priority="empresa" aria-pressed="false">Cuidar da minha equipe</button></div><div class="priority-feedback" id="priority-feedback" hidden><p class="priority-result" id="priority-result" role="status"></p><div class="priority-next"><a class="button button-gold priority-link" id="priority-guide" href="plano-saude.html">Ver próximos passos</a><a class="priority-chat" id="priority-link" href="https://wa.me/5511971371823" target="_blank" rel="noopener">Prefiro conversar no WhatsApp <span aria-hidden="true">↗</span></a></div></div><noscript><p><a href="plano-saude.html">Comparar planos</a> · <a href="seguro-vida.html">Proteger minha família</a> · <a href="seguro-profissional.html">Proteger minha renda</a> · <a href="seguro-empresarial.html">Cuidar da minha equipe</a> · <a href="seguro-patrimonio.html">Planejar meu legado</a></p></noscript></div>
+      </div>
+    </section>
       </div>
     </section>
 
@@ -281,12 +294,7 @@
       </div>
     </section>
 
-    <section class="priorities panel-space" id="prioridades" aria-labelledby="priorities-title">
-      <div class="container priorities-grid">
-        <div class="section-heading reveal"><p class="overline">Primeiro contato</p><h2 id="priorities-title">Por onde começar?</h2><p>Escolha o que você precisa. Veja o que comparar e por onde seguir, sem precisar iniciar uma conversa.</p></div>
-        <div class="priorities-panel reveal"><p class="priority-question">O que pede atenção hoje?</p><div class="priority-options" role="group" aria-label="Escolha uma prioridade"><button type="button" data-priority="familia" aria-pressed="false">Proteger minha família</button><button type="button" data-priority="renda" aria-pressed="false">Proteger minha renda</button><button type="button" data-priority="patrimonio" aria-pressed="false">Planejar meu legado</button><button type="button" data-priority="saude" aria-pressed="false">Escolher ou rever meu plano</button><button type="button" data-priority="empresa" aria-pressed="false">Cuidar da minha equipe</button></div><div class="priority-feedback" id="priority-feedback" hidden><p class="priority-result" id="priority-result" role="status"></p><div class="priority-next"><a class="button button-gold priority-link" id="priority-guide" href="plano-saude.html">Ver próximos passos</a><a class="priority-chat" id="priority-link" href="https://wa.me/5511971371823" target="_blank" rel="noopener">Prefiro conversar no WhatsApp <span aria-hidden="true">↗</span></a></div></div><noscript><p><a href="plano-saude.html">Comparar planos</a> · <a href="seguro-vida.html">Proteger minha família</a> · <a href="seguro-profissional.html">Proteger minha renda</a> · <a href="seguro-empresarial.html">Cuidar da minha equipe</a> · <a href="seguro-patrimonio.html">Planejar meu legado</a></p></noscript></div>
-      </div>
-    </section>
+
 
     <section class="faq panel-space" id="duvidas" aria-labelledby="faq-title">
       <div class="container faq-grid"><div class="section-heading"><p class="overline">Antes de conversar</p><h2 id="faq-title">Perguntas frequentes</h2><p>Toque ou clique em uma pergunta para ver a resposta.</p><a class="text-link" data-cta="servico-whatsapp" data-whatsapp="Olá, tenho uma dúvida sobre as soluções da Legatto." href="https://wa.me/5511971371823" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a></div>

@@ -42,7 +42,14 @@ if (!base) throw new Error('Set SITE_TEST_URL to the built site.');
         await page.locator('.service-prep summary').click();
         assert.equal(await page.locator('.service-prep li:visible').count(),3);
         const contacts=await page.locator('[data-service-contact]').evaluateAll(xs=>xs.map(a=>a.href));
-        assert.equal(contacts[0],contacts[1]);
+        if (url.includes('plano-saude')) {
+          assert.equal(contacts.length,1);
+          assert.equal(await page.locator('.service-introduction .button').getAttribute('href'),'#para-quem');
+          assert.equal(await page.locator('.saude-route-link').count(),2);
+        } else {
+          assert.equal(contacts.length,2);
+          assert.equal(contacts[0],contacts[1]);
+        }
         assert.equal(new URL(contacts[0]).hostname,'wa.me');
       }
       if (width<=960) {

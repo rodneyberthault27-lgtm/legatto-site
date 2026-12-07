@@ -16,15 +16,6 @@ play.addEventListener('click', () => {
 });
 filmFold.addEventListener('toggle', () => { if (!filmFold.open) film.pause(); });
 
-const method = document.querySelector('#como-funciona');
-const onDesktop = matchMedia('(min-width: 961px)');
-function showMethodIfTarget() { if (location.hash === '#como-funciona') method.open = true; }
-method.open = onDesktop.matches;
-onDesktop.addEventListener('change', event => { method.open = event.matches || location.hash === '#como-funciona'; });
-addEventListener('hashchange', showMethodIfTarget);
-showMethodIfTarget();
-
-
 // Variantes explícitas para um teste moderado; sem sorteio, cookies ou coletor novo.
 const contactLabel = document.querySelector('[data-hero-contact-label]');
 const contactVariant = new URLSearchParams(location.search).get('teste');
