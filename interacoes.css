@@ -40,3 +40,9 @@
 }
 .legatto-home .game-glimpse{flex:1;align-content:center;margin-top:10px;padding:12px 10px;border-radius:4px;background:#f0e5d1}
 html{scroll-padding-bottom:70px}
+
+/* Grupos independentes: Vida não se mistura com Seguros ou Saúde. */
+.legatto-home .market-brands .brand-groups{grid-template-columns:minmax(120px,1fr) minmax(0,2.6fr) minmax(0,2.8fr);align-items:start}
+.legatto-home .market-brands .brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,91px),1fr));list-style:none;margin:0;padding:0}
+.legatto-home .market-brands .brand-card span{overflow-wrap:anywhere}
+@media(max-width:900px){.legatto-home .market-brands .brand-groups{grid-template-columns:minmax(0,1fr)}.legatto-home .market-brands .brand-group:first-child .brand-grid{max-width:160px}}

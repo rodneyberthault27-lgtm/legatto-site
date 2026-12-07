@@ -29,7 +29,14 @@ try {
   assert.match(read('index.html'), /class="particle-label" src="assets\/legatto-assinatura\.webp"/);
   const market = read('index.html').match(/<section class="market-brands[\s\S]*?<\/section>/)?.[0] || '';
   const logos = [...market.matchAll(/<img class="official-logo" src="([^"]+)"/g)].map(x => x[1]);
-  assert.equal(new Set(logos).size, 9, 'All nine listed brands must have distinct logo files');
+  const groups = [...market.matchAll(/<h3>([^<]+)<\/h3><ul class="brand-grid">([\s\S]+?)<\/ul>/g)].map(([, label, cards])=>[
+    label, [...cards.matchAll(/<span>([^<]+)<\/span>/g)].map(([, name])=>name)
+  ]);
+  assert.deepEqual(groups, [
+    ['Vida', ['Porto']],
+    ['Seguros', ['Zurich','MetLife','Azos','SulAmérica','Porto Seguro','Omint','MAG']],
+    ['Saúde', ['Amil','SulAmérica','Bradesco Saúde','Unimed Seguros','Alice','Hapvida','Porto Saúde','Omint']]
+  ]);
   for (const logo of logos) assert.ok(fs.statSync(path.join(root, 'dist', logo)).size > 0, logo);
   assert.match(market, /não indica vínculo comercial específico/);
   assert.match(read('index.html'), /<h1[^>]*>Seguro de vida e<br><em[^>]*>planos de saúde/);
