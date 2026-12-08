@@ -62,3 +62,43 @@ html{scroll-padding-bottom:70px}
 .legatto-home .consultor-steps li::marker{font-weight:700}
 .legatto-home .priorities-inline{margin-top:clamp(24px,4vw,50px);padding:clamp(16px,3vw,32px);border:1px solid var(--paper-line,#ddd2bf);border-radius:12px}
 .legatto-home .priorities-inline .section-heading h3{margin:0;font-size:clamp(24px,3vw,36px)}
+
+/* Leitura e toque em telas menores, sem comprimir o texto ao lado da foto. */
+.legatto-home .priorities-inline .section-heading h3{color:#fff}
+.legatto-home .priorities-inline .priority-result{color:#e4e8ec}
+@media(max-width:960px){
+  .legatto-home .priorities-inline .priorities-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .legatto-home .priorities-inline .section-heading>p{margin:10px 0 0;line-height:1.5}
+  .legatto-home .priorities-inline .priorities-panel{min-width:0;padding:0;border:0;background:transparent}
+  .legatto-home .priorities-inline .priority-options button{min-height:50px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.4}
+  .legatto-home .priorities-inline .priority-options button:hover{transform:none}
+}
+@media(max-width:700px){
+  .legatto-home .intro .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:16px}
+  .legatto-home .intro [data-cta=hero-primario]{inline-size:100%;min-height:50px}
+  .legatto-home .intro .intro-secondary{justify-content:center;min-height:44px}
+  .legatto-home .intro-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:8px 0 12px}
+  .legatto-home .intro-shortcuts a{justify-content:center;min-width:0;text-align:center;line-height:1.4}
+  .legatto-home .intro-shortcuts a:last-child{grid-column:1/-1}
+
+  .legatto-home .consultor.panel-space{padding-block:28px}
+  .legatto-home .consultor-grid{grid-template-columns:88px minmax(0,1fr);gap:16px 20px;align-items:center}
+  .legatto-home .consultor-copy{display:contents}
+  .legatto-home .consultor-photo{grid-column:1;grid-row:1;box-shadow:5px 5px 0 #a2855840}
+  .legatto-home .consultor-heading{grid-column:2;grid-row:1;min-width:0}
+  .legatto-home .consultor-heading .overline{font-size:10px;line-height:1.4;margin-bottom:6px}
+  .legatto-home .consultor-copy h2{font-size:clamp(26px,7.2vw,32px);line-height:1.12}
+  .legatto-home .consultor-copy>:not(.consultor-heading){grid-column:1/-1}
+  .legatto-home .consultor-copy>p:not(.overline){margin:0;max-width:none;font-size:16px;line-height:1.5}
+  .legatto-home .consultor-copy .consultor-first{border-top:1px solid #c6bca9;padding-top:16px}
+  .legatto-home .consultor-steps{margin:0;padding-inline-start:1.25rem;gap:6px;font-size:16px;line-height:1.5}
+  .legatto-home .consultor-copy .inline-link{justify-self:start;margin:0;min-height:44px;font-size:15px}
+
+  .legatto-home .priorities-inline{padding:20px 16px}
+  .legatto-home .priorities-inline .priority-options{grid-template-columns:minmax(0,1fr);gap:8px}
+  .legatto-home .priorities-inline .priority-feedback{margin-top:20px}
+  .legatto-home .priorities-inline .priority-result{font-size:15px;line-height:1.5}
+  .legatto-home .priorities-inline .priority-next{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .legatto-home .priorities-inline .priority-link{margin-top:14px;min-height:48px;padding:12px;font-size:14px;white-space:normal}
+  .legatto-home .priorities-inline .priority-chat{font-size:14px;line-height:1.4}
+}
