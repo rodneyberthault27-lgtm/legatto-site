@@ -32,25 +32,20 @@ try {
     label, [...cards.matchAll(/<span>([^<]+)<\/span>/g)].map(([, name])=>name)
   ]);
   assert.deepEqual(groups, [
-    ['Vida', ['Zurich','MetLife','Azos','SulAmérica','Porto Seguro','Omint','MAG Seguros']],
-    ['Saúde', ['Amil','SulAmérica','Bradesco Saúde','Seguros Unimed','Alice','Hapvida','Porto Saúde','Omint']]
+    ['Vida', ['Zurich','Azos','MetLife','MAG Seguros']],
+    ['Saúde', ['Omint','Alice','SulAmérica','Bradesco Saúde','Amil','Seguros Unimed']]
   ]);
-  const providers = new Set(['edge.sitecorecloud.io','www.metlife.com.br','cadastro.azos.com.br','www.portoseguro.com.br',
-    'www.omint.com.br','d1vy2sr8ouui8f.cloudfront.net','midias.segurosunimed.com.br']);
+  const cards = [...market.matchAll(/<li class="brand-card"[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.equal(cards.length, 10, 'A seção deve conter as dez marcas selecionadas');
+  for (const [, card] of cards) {
+    assert.equal((card.match(/<img class="official-logo" /g) || []).length, 1, 'Cada cartão deve ter um logotipo');
+  }
   const logoTags = [...market.matchAll(/<img class="official-logo" src="([^"]+)"[^>]*>/g)];
-  assert.equal(logoTags.length, 15, 'Cada cartão deve ter uma marca');
-  for (const [tag, logo] of logoTags) {
-    assert.match(tag, /referrerpolicy="no-referrer"/);
-    if (logo.startsWith('assets/brands/')) {
-      assert.ok(fs.statSync(path.join(root, 'dist', logo)).size > 0, logo);
-    } else if (logo.startsWith('data:image/svg+xml,')) {
-      const vector = decodeURIComponent(logo.slice('data:image/svg+xml,'.length));
-      assert.match(vector, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 56 40" fill="#000">(?:<path d="[MCZLHVQSTA0-9e.,+\- ]+"\/>){2}<\/svg>$/i);
-    } else {
-      const url = new URL(logo.replace(/&amp;/g, '&'));
-      assert.equal(url.protocol, 'https:');
-      assert.ok(providers.has(url.hostname), url.hostname);
-    }
+  assert.equal(logoTags.length, 10, 'Cada cartão deve carregar sua marca localmente');
+  for (const [, logo] of logoTags) {
+    assert.match(logo, /^assets\/brands\/[a-z0-9][a-z0-9-]*\.(?:svg|png|webp)$/, 'Logotipo deve ser um arquivo local: ' + logo);
+    const file = fs.statSync(path.join(root, 'dist', logo));
+    assert.ok(file.isFile() && file.size > 0, logo);
   }
   assert.match(market, /não indica vínculo comercial específico/);
   assert.match(read('index.html'), /<h1[^>]*>Seguro de vida e<br><em[^>]*>planos de saúde/);

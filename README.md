@@ -10,7 +10,7 @@ Execute `node scripts/build-static.cjs`. O resultado em `dist/` é gerado do zer
 
 Cada push em `main` executa `.github/workflows/pages.yml`: valida o build, prepara o site com o endereço retornado pelo GitHub e publica somente `dist/`. O repositório é público por autorização do responsável.
 
-Endereço: https://rodneyberthault27-lgtm.github.io/legatto-site/
+Endereço público: https://www.legattoseguros.com.br/ . O endereço do GitHub Pages redireciona para esse domínio.
 
 O build aceita `SITE_URL` para gerar canonical, imagens de compartilhamento, sitemap e links da página 404 com o subdiretório correto. Sem essa variável, mantém o endereço original do Sites. Teste: `node tests/build-hosting.cjs`.
 
@@ -50,6 +50,8 @@ Teste: `node tests/guide-effects.cjs`; `TEST_DIST=1` valida a saída de produç�
 - A simulação Sobreviva ao Mês funciona localmente, sem cadastro de contato e sem POST para API. O usuário decide quando abrir o WhatsApp.
 
 ## Fontes dos logos
+
+A seleção atual tem dez marcas, organizadas apenas em Vida e Saúde. Os arquivos são servidos pelo próprio site; a lista e a procedência de cada um estão em [docs/fontes-logos.md](docs/fontes-logos.md). Os registros abaixo documentam os ativos de versões anteriores.
 
 Arquivos públicos de cabeçalhos oficiais, consultados em 13/10/2026:
 
