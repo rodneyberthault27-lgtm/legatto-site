@@ -28,16 +28,30 @@ try {
   }
   assert.match(read('index.html'), /class="particle-label" src="assets\/legatto-assinatura\.webp"/);
   const market = read('index.html').match(/<section class="market-brands[\s\S]*?<\/section>/)?.[0] || '';
-  const logos = [...market.matchAll(/<img class="official-logo" src="([^"]+)"/g)].map(x => x[1]);
   const groups = [...market.matchAll(/<h3>([^<]+)<\/h3><ul class="brand-grid">([\s\S]+?)<\/ul>/g)].map(([, label, cards])=>[
     label, [...cards.matchAll(/<span>([^<]+)<\/span>/g)].map(([, name])=>name)
   ]);
   assert.deepEqual(groups, [
-    ['Vida', ['Porto']],
-    ['Seguros', ['Zurich','MetLife','Azos','SulAmérica','Porto Seguro','Omint','MAG']],
-    ['Saúde', ['Amil','SulAmérica','Bradesco Saúde','Unimed Seguros','Alice','Hapvida','Porto Saúde','Omint']]
+    ['Vida', ['Zurich','MetLife','Azos','SulAmérica','Porto Seguro','Omint','MAG Seguros']],
+    ['Saúde', ['Amil','SulAmérica','Bradesco Saúde','Seguros Unimed','Alice','Hapvida','Porto Saúde','Omint']]
   ]);
-  for (const logo of logos) assert.ok(fs.statSync(path.join(root, 'dist', logo)).size > 0, logo);
+  const providers = new Set(['edge.sitecorecloud.io','www.metlife.com.br','cadastro.azos.com.br','www.portoseguro.com.br',
+    'www.omint.com.br','d1vy2sr8ouui8f.cloudfront.net','midias.segurosunimed.com.br']);
+  const logoTags = [...market.matchAll(/<img class="official-logo" src="([^"]+)"[^>]*>/g)];
+  assert.equal(logoTags.length, 15, 'Cada cartão deve ter uma marca');
+  for (const [tag, logo] of logoTags) {
+    assert.match(tag, /referrerpolicy="no-referrer"/);
+    if (logo.startsWith('assets/brands/')) {
+      assert.ok(fs.statSync(path.join(root, 'dist', logo)).size > 0, logo);
+    } else if (logo.startsWith('data:image/svg+xml,')) {
+      const vector = decodeURIComponent(logo.slice('data:image/svg+xml,'.length));
+      assert.match(vector, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 56 40" fill="#000">(?:<path d="[MCZLHVQSTA0-9e.,+\- ]+"\/>){2}<\/svg>$/i);
+    } else {
+      const url = new URL(logo.replace(/&amp;/g, '&'));
+      assert.equal(url.protocol, 'https:');
+      assert.ok(providers.has(url.hostname), url.hostname);
+    }
+  }
   assert.match(market, /não indica vínculo comercial específico/);
   assert.match(read('index.html'), /<h1[^>]*>Seguro de vida e<br><em[^>]*>planos de saúde/);
   const canonicalHost = 'https://www.legattoseguros.com.br';
