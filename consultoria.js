@@ -166,3 +166,21 @@ if (contactLabel && contactVariant === 'a') {
   },{threshold:.4});
   observer.observe(glimpse);
 })();
+
+(() => {
+  const portrait = document.querySelector('#sobre .consultor-photo');
+  if (!portrait || !('IntersectionObserver' in window)) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || new URLSearchParams(location.search).get('reduce') === '1') return;
+  const image = portrait.querySelector('img');
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    const reveal = () => {
+      if (!reduced.matches && image?.naturalWidth) portrait.classList.add('portrait-enter');
+    };
+    if (image?.complete) reveal();
+    else image?.addEventListener('load', reveal, {once:true});
+  }, {threshold:.38});
+  observer.observe(portrait);
+})();

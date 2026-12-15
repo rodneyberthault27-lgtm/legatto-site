@@ -102,3 +102,26 @@ html{scroll-padding-bottom:70px}
   .legatto-home .priorities-inline .priority-link{margin-top:14px;min-height:48px;padding:12px;font-size:14px;white-space:normal}
   .legatto-home .priorities-inline .priority-chat{font-size:14px;line-height:1.4}
 }
+
+/* Retrato do consultor: o conteúdo nunca depende da animação para aparecer. */
+.legatto-home .consultor.panel-space{padding-block:clamp(34px,4.7vw,64px)}
+.legatto-home .consultor-grid{grid-template-columns:clamp(180px,23vw,264px) minmax(0,1fr);column-gap:clamp(32px,6vw,78px);max-width:1000px}
+.legatto-home .consultor-photo{position:relative;isolation:isolate;border-radius:7px;background:#d1c4b3;box-shadow:7px 7px 0 #a2855840}
+.legatto-home .consultor-photo img{width:100%;height:auto;aspect-ratio:8 / 9;object-position:center 30%}
+.legatto-home .consultor-photo::after{
+  content:"";position:absolute;inset:auto 0 0;height:3px;
+  background:linear-gradient(90deg,#8d6736,#dfc08a 65%,#b18b52);
+  transform-origin:left center;pointer-events:none;
+}
+.legatto-home .consultor-copy .inline-link{min-height:44px}
+@media(max-width:700px){
+  .legatto-home .consultor.panel-space{padding-block:32px}
+  .legatto-home .consultor-grid{grid-template-columns:clamp(104px,34vw,148px) minmax(0,1fr);column-gap:clamp(14px,4vw,22px)}
+  .legatto-home .consultor-photo{box-shadow:5px 5px 0 #a2855840}
+}
+@media(prefers-reduced-motion:no-preference){
+  .legatto-home .consultor-photo.portrait-enter img{animation:portrait-in .72s cubic-bezier(.2,.7,.25,1)}
+  .legatto-home .consultor-photo.portrait-enter::after{animation:portrait-signature .66s .1s cubic-bezier(.2,.7,.25,1) both}
+}
+@keyframes portrait-in{from{transform:scale(1.065);opacity:.82}to{transform:scale(1);opacity:1}}
+@keyframes portrait-signature{from{transform:scaleX(.12);opacity:.5}to{transform:scaleX(1);opacity:1}}
