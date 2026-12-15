@@ -23,13 +23,13 @@
   <link rel="stylesheet" href="instrumento.css?v=20261019-jornada">
   <link rel="stylesheet" href="acabamento.css?v=20261204-assinatura">
   <link rel="stylesheet" href="identidade.css?v=20261204-marca">
-  <link rel="stylesheet" href="consultoria.css?v=20261206-solucoes">
+  <link rel="stylesheet" href="consultoria.css?v=20261215-filme">
   <link rel="stylesheet" href="ux.css?v=20261206-contato2">
   <link rel="stylesheet" href="interacoes.css?v=20261215-retrato">
   <script src="script.js?v=20261206-origem" defer></script>
   <script src="assets/vendor/gsap-3.15.0.min.js" defer></script>
   <script src="acabamento.js?v=20261204-assinatura" defer></script>
-  <script src="consultoria.js?v=20261215-retrato" defer></script>
+  <script src="consultoria.js?v=20261215-filme" defer></script>
   <noscript><style>[data-play]{display:none!important}@media(max-width:960px){.menu-toggle{display:none!important}.legatto-home .main-nav{position:static;display:flex;flex-direction:row;gap:12px;padding:6px 0;max-height:none;overflow:visible}.legatto-home .main-nav>a:not(.button){font-size:13px;padding:4px 0;border:0}.legatto-home .main-nav .button{display:none}.legatto-home .site-header{position:relative}.legatto-home .header-inner{height:auto;flex-wrap:wrap}}</style></noscript>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Legatto","url":"https://legatto-consultoria.rodead.chatgpt.site/"}
@@ -339,14 +339,24 @@
                 <li><button type="button" data-guide="guia-saude">Como comparar planos de saúde <span aria-hidden="true">↗</span></button></li>
               </ul>
             </details>
-            <details class="fold film-fold">
+            <details class="fold film-fold" id="filme">
               <summary>Ver o filme da Legatto <span aria-hidden="true">+</span></summary>
+              <p class="film-meta"><strong>O que você quer ver continuar</strong> · 38 segundos</p>
               <div class="film-player" data-film>
-                <img src="assets/hero-filme-poster.webp" width="1920" height="1080" alt="Uma família caminha de mãos dadas, cercada por um traço dourado." loading="lazy">
-                <button type="button" class="button button-gold" data-play>Reproduzir filme <span aria-hidden="true">▶</span></button>
-                <noscript><a class="button button-gold" href="assets/hero-filme.mp4">Abrir o filme</a></noscript>
-                <video controls playsinline muted preload="none" aria-label="Filme ilustrativo da Legatto, sem fala" data-landscape="assets/hero-filme.mp4" data-portrait="assets/hero-filme-m.mp4" hidden></video>
+                <img src="assets/legatto-filme-20261215-capa.webp" width="1280" height="720" alt="Um pai amarra o tênis da filha antes de ela ir para a escola." loading="lazy">
+                <button type="button" class="button button-gold" data-play hidden>Reproduzir com som <span aria-hidden="true">▶</span></button>
+                <video controls playsinline preload="none" aria-label="Filme da Legatto: O que você quer ver continuar. Texto em tela e trilha instrumental." data-landscape="assets/legatto-filme-20261215.mp4" data-portrait="assets/legatto-filme-20261215-mobile.mp4" hidden></video>
               </div>
+              <noscript><p><a href="assets/legatto-filme-20261215.mp4">Abrir o filme</a></p></noscript>
+              <details class="film-transcript">
+                <summary>Ler o texto do filme</summary>
+                <p>Todo dia, alguém conta com você. Antes da escola, ele se abaixa para amarrar o tênis da filha. Um gesto pequeno que diz muito.</p>
+                <p><strong>Proteção de renda.</strong> E se amanhã mudar de ritmo? Uma pausa no trabalho não pausa as contas da casa. Vale planejar como manter a rotina.</p>
+                <p><strong>Plano de saúde.</strong> Escolhas feitas com tempo. Antes de precisar, compare a rede, as carências e o que o plano cobre.</p>
+                <p><strong>Seguro de vida.</strong> Cuidar vai além de hoje. O seguro de vida ajuda a proteger financeiramente quem depende de você.</p>
+                <p>Começa com uma conversa. Vagner Junior ajuda você a comparar opções e decidir o que faz sentido para sua rotina.</p>
+                <p>Proteja o que você quer ver continuar. Converse com a Legatto.</p>
+              </details>
             </details>
             <div class="game-glimpse" data-glimpse>
               <p>Imagine um mês com menos renda. O que você priorizaria?</p>

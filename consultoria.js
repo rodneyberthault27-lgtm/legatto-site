@@ -1,20 +1,24 @@
 'use strict';
 
 const viewer = document.querySelector('[data-film]');
-const film = viewer.querySelector('video');
-const play = viewer.querySelector('[data-play]');
-const filmFold = viewer.closest('details');
-play.addEventListener('click', () => {
-  if (!film.getAttribute('src')) {
-    film.src = window.matchMedia('(max-width: 700px)').matches ? film.dataset.portrait : film.dataset.landscape;
-    film.classList.toggle('film-portrait', film.src.endsWith('hero-filme-m.mp4'));
-  }
-  film.hidden = false;
-  viewer.classList.add('film-playing');
-  film.play().catch(() => {});
-  film.focus({ preventScroll: true });
-});
-filmFold.addEventListener('toggle', () => { if (!filmFold.open) film.pause(); });
+if (viewer) {
+  const film = viewer.querySelector('video');
+  const play = viewer.querySelector('[data-play]');
+  const filmFold = viewer.closest('details');
+  play.hidden = false;
+  play.addEventListener('click', () => {
+    if (!film.getAttribute('src')) {
+      const portrait = matchMedia('(max-width: 700px)').matches;
+      film.src = portrait ? film.dataset.portrait : film.dataset.landscape;
+      film.classList.toggle('film-portrait', portrait);
+    }
+    film.hidden = false;
+    viewer.classList.add('film-playing');
+    film.play().catch(() => {});
+    film.focus({ preventScroll: true });
+  });
+  filmFold.addEventListener('toggle', () => { if (!filmFold.open) film.pause(); });
+}
 
 // Variantes explícitas para um teste moderado; sem sorteio, cookies ou coletor novo.
 const contactLabel = document.querySelector('[data-hero-contact-label]');
