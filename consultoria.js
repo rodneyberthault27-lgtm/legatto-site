@@ -26,7 +26,7 @@ const contactVariant = new URLSearchParams(location.search).get('teste');
 if (contactLabel && contactVariant === 'a') {
   contactLabel.textContent = 'Falar no WhatsApp';
 } else if (contactLabel && contactVariant === 'b') {
-  contactLabel.textContent = 'Conversar com o Vagner';
+  contactLabel.textContent = 'Falar com a Legatto';
 }
 
 // A imagem acompanha apenas a rolagem natural, sem fixar a página nem buscar quadros de vídeo.
