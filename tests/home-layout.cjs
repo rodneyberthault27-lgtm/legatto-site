@@ -11,7 +11,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       const errors = [];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base,{waitUntil:'load'});
-      assert.equal(await page.locator('main>section[id]').evaluateAll(xs=>xs.map(x=>x.id).join(',')),'inicio,sobre,solucoes,duvidas,exemplos,conteudo-editorial,contato');
+      assert.equal(await page.locator('main>section[id]').evaluateAll(xs=>xs.map(x=>x.id).join(',')),'inicio,solucoes,duvidas,exemplos,conteudo-editorial,contato');
       assert.deepEqual(await page.locator('.audience-card h3').allTextContents(),['Quero rever meu plano ou proteger minha renda','Minha família depende da minha renda','Quero cuidar da saúde da minha equipe']);
       assert.equal(await page.locator('[data-service-details]:visible').count(),5);
       const cards = await page.locator('#solucoes .audience-card').evaluateAll(nodes=>nodes.map(card=>{
@@ -56,7 +56,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
       assert.ok(await cta.evaluate(el=>el.getBoundingClientRect().bottom<innerHeight));
       assert.equal(new URL(await cta.getAttribute('href')).hostname,'wa.me');
       assert.match(new URL(await cta.getAttribute('href')).searchParams.get('text'),/Site: in.cio/i);
-      assert.match(await cta.innerText(),/Falar com o Vagner/);
+      assert.match(await cta.innerText(),/Falar com a equipe/);
       const click=await cta.evaluate(el=>new Promise(resolve=>{
         document.addEventListener('legatto:whatsapp-click',e=>resolve(e.detail),{once:true});
         el.addEventListener('click',e=>e.preventDefault(),{once:true});
@@ -100,7 +100,7 @@ if (!base) throw new Error('Set SITE_TEST_URL to the root of the built site.');
         const contact=compare.locator('[data-cta=hero-primario]');
         versions.push({label:await contact.locator('[data-hero-contact-label]').innerText(),url:await contact.getAttribute('href'),box:await contact.boundingBox()});
       }
-      assert.deepEqual(versions.map(x=>x.label),['Falar no WhatsApp','Conversar com o Vagner']);
+      assert.deepEqual(versions.map(x=>x.label),['Falar no WhatsApp']);
       assert.equal(versions[0].url,versions[1].url);
       assert.ok(versions.every(x=>x.box.width<=width));
       assert.equal(versions[0].box.height,versions[1].box.height);

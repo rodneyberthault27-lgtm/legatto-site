@@ -17,7 +17,7 @@ module.exports = function servicePage(s, { head, header, footer, services, esc, 
           <h1 id="service-title">${esc(name)}</h1>
           <p class="service-intro">${esc(intro)}</p>
           ${hasRoutes ? '<a class="button button-gold" href="#para-quem">Escolher por onde começar <span aria-hidden="true">↓</span></a>' : `<a class="button button-gold" data-cta="contato-solucao" data-service-contact data-service="${esc(id)}" href="${contact}" target="_blank" rel="noopener">Falar no WhatsApp <span aria-hidden="true">↗</span></a>`}
-          <p class="service-note">${hasRoutes ? 'Na primeira conversa, o Vagner entende sua rotina e explica o que vale comparar. Não precisa enviar documentos.' : 'Abre uma mensagem sugerida. Você decide se quer enviar.'}</p>
+          <p class="service-note">${hasRoutes ? 'Na primeira conversa, nossa equipe entende sua rotina e explica o que vale comparar. Não precisa enviar documentos.' : 'Abre uma mensagem sugerida. Você decide se quer enviar.'}</p>
         </div>
         <figure><img src="assets/${image}" srcset="assets/${image.replace('.webp','-600.webp')} 600w, assets/${image} 1200w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) 45vw, 530px" width="1200" height="800" alt="${esc(s.alt)}" fetchpriority="high"></figure>
       </div>
@@ -60,7 +60,7 @@ module.exports = function servicePage(s, { head, header, footer, services, esc, 
           <details class="service-prep"><summary>O que ajuda na primeira conversa <span aria-hidden="true">+</span></summary><ul>${s.prepare.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></details>
         </div>
         <div class="contact-action">${hasRoutes ? '\n          <a class="saude-return" href="#para-quem">Escolher: primeiro plano ou revisão <span aria-hidden="true">↑</span></a>' : ''}
-          <a class="button button-gold" data-cta="contato-solucao-final" data-service-contact data-service="${esc(id)}" href="${hasRoutes ? wa('Olá, Vagner! Quero conversar sobre planos de saúde.') : contact}" target="_blank" rel="noopener">${hasRoutes ? 'Conversar sobre planos de saúde' : 'Falar no WhatsApp'} <span aria-hidden="true">↗</span></a>
+          <a class="button button-gold" data-cta="contato-solucao-final" data-service-contact data-service="${esc(id)}" href="${hasRoutes ? wa('Olá! Quero conversar sobre planos de saúde.') : contact}" target="_blank" rel="noopener">${hasRoutes ? 'Conversar sobre planos de saúde' : 'Falar no WhatsApp'} <span aria-hidden="true">↗</span></a>
           <a href="privacidade.html">Como funciona o contato e a privacidade</a>
         </div>
       </div>

@@ -135,3 +135,6 @@ footer .footer-grid a{display:inline-flex;align-items:center;min-height:24px}
 .legatto-home .intro .intro-shortcuts a:hover{background:rgba(225,189,129,.14);border-color:#e1bd81}
 @media(max-width:700px){.legatto-home .intro .intro-shortcuts{justify-content:center}}
 .legatto-home .scenario-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.legatto-home .final-cta .consultor-card{grid-column:1/-1;background:#fff9ec;border-radius:18px;padding:clamp(20px,3vw,36px);margin-bottom:16px}
+.legatto-home .consultor-card .consultor-grid{max-width:none;margin:0}
+.legatto-home .final-cta .consultor-card h2{font-size:clamp(28px,3.4vw,42px);margin:0 0 6px}
