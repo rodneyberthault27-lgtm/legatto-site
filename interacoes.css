@@ -130,3 +130,7 @@ footer .footer-grid a{display:inline-flex;align-items:center;min-height:24px}
 .legatto-home .consultor-copy>p:not(.overline),.legatto-home .consultor-copy li{color:#2f3b4a;font-weight:400}
 @media(max-width:700px){.legatto-home .intro .intro-secondary{display:none}}
 .site-page:is(.service-page,.legal-page,.error-page) main :is(h1,h2,h3){font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.legatto-home .intro .intro-shortcuts{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin-top:22px}
+.legatto-home .intro .intro-shortcuts a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 18px;border:1px solid rgba(225,189,129,.55);border-radius:999px;text-decoration:none}
+.legatto-home .intro .intro-shortcuts a:hover{background:rgba(225,189,129,.14);border-color:#e1bd81}
+@media(max-width:700px){.legatto-home .intro .intro-shortcuts{justify-content:center}}
