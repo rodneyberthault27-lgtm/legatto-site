@@ -262,3 +262,4 @@
 .legatto-home .film-transcript{margin:0 0 12px}
 .legatto-home .film-transcript summary{display:list-item;padding:6px 0;min-height:44px;font-size:14px}
 .legatto-home .film-transcript p{margin:4px 0 9px;font-size:14px;line-height:1.48}
+.legatto-home .faq .section-heading p.overline { color:var(--brown); }

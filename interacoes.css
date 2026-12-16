@@ -125,3 +125,4 @@ html{scroll-padding-bottom:70px}
 }
 @keyframes portrait-in{from{transform:scale(1.065);opacity:.82}to{transform:scale(1);opacity:1}}
 @keyframes portrait-signature{from{transform:scaleX(.12);opacity:.5}to{transform:scaleX(1);opacity:1}}
+footer .footer-grid a{display:inline-flex;align-items:center;min-height:24px}
