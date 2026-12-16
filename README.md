@@ -46,7 +46,7 @@ Teste: `node tests/guide-effects.cjs`; `TEST_DIST=1` valida a saída de produç�
 - As imagens de contexto são ilustrativas. Não representam clientes ou casos reais.
 - Logos são referências de mercado, não comprovação de parcerias.
 - Depoimentos, CNPJ, registro profissional, endereço, horário e vídeo real só devem ser adicionados quando fornecidos e confirmados.
-- Analytics e pixels permanecem desativados por decisão do responsável. Plano da segunda etapa em `docs/measurement.md`.
+- Medição de visitas e cliques no WhatsApp com Umami, sem cookies, em `medicao.js` (ativa somente em www.legattoseguros.com.br). Google Analytics e pixels permanecem desativados. Ver `docs/measurement.md`.
 - A simulação Sobreviva ao Mês funciona localmente, sem cadastro de contato e sem POST para API. O usuário decide quando abrir o WhatsApp.
 
 ## Fontes dos logos

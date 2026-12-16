@@ -1,6 +1,6 @@
 # Plano de medição — segunda etapa
 
-Por decisão do responsável, Analytics e pixels permanecem desativados. Não existe coleta de eventos ou envio de dados de medição nesta versão.
+Primeira medição: Umami (sem cookies), em `medicao.js`, com visitas e o evento `whatsapp_clicked` (pagina, botao, servico). Só funciona em www.legattoseguros.com.br e com `SITE_ID` preenchido. Google Analytics e pixels permanecem desativados. O restante deste plano é uma etapa futura.
 
 Quando houver uma propriedade GA4 e decisão sobre privacidade/consentimento, medir:
 
